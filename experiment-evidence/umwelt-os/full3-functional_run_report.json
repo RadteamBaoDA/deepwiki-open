@@ -1,0 +1,181 @@
+{
+  "functional": {
+    "engine": "functional",
+    "depth": "comprehensive",
+    "pages": 250,
+    "use_cases": 462,
+    "failed": [],
+    "templates_used": 2706,
+    "phrase_errors": 0,
+    "steps_total": 2481,
+    "removed_sentences": 100,
+    "leaks_fixed": 4,
+    "leaks_replaced": 726,
+    "unknowns": {
+      "capability_naming": {
+        "open": 11,
+        "resolved": 0,
+        "report_only": 0
+      },
+      "unresolved_contract": {
+        "open": 54,
+        "resolved": 1,
+        "report_only": 0
+      },
+      "component_purpose": {
+        "open": 3,
+        "resolved": 1,
+        "report_only": 0
+      },
+      "entity_meaning": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 175
+      },
+      "orphan_entry": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 78
+      },
+      "state_gap": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 264
+      },
+      "ui_only_permission": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 15
+      },
+      "truncated_flow": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 75
+      },
+      "rule_inconsistency": {
+        "open": 20,
+        "resolved": 0,
+        "report_only": 0
+      }
+    },
+    "meter": {
+      "rollup.component": {
+        "calls": 94,
+        "in_total": 177048,
+        "out_total": 104703,
+        "max_in": 8903,
+        "max_out": 1987
+      },
+      "rollup.component.repair": {
+        "calls": 2,
+        "in_total": 2575,
+        "out_total": 1945,
+        "max_in": 1299,
+        "max_out": 986
+      },
+      "rollup.repo": {
+        "calls": 1,
+        "in_total": 22001,
+        "out_total": 652,
+        "max_in": 22001,
+        "max_out": 652
+      },
+      "brief.capability": {
+        "calls": 75,
+        "in_total": 211564,
+        "out_total": 8501,
+        "max_in": 7549,
+        "max_out": 142
+      },
+      "brief.entity": {
+        "calls": 42,
+        "in_total": 46641,
+        "out_total": 29317,
+        "max_in": 1343,
+        "max_out": 818
+      },
+      "brief.purpose": {
+        "calls": 3,
+        "in_total": 4884,
+        "out_total": 345,
+        "max_in": 1628,
+        "max_out": 135
+      },
+      "brief.question": {
+        "calls": 20,
+        "in_total": 27812,
+        "out_total": 444,
+        "max_in": 6288,
+        "max_out": 76
+      },
+      "rule.phrase": {
+        "calls": 198,
+        "in_total": 828369,
+        "out_total": 123957,
+        "max_in": 11937,
+        "max_out": 879
+      },
+      "uc.phrase": {
+        "calls": 394,
+        "in_total": 1237681,
+        "out_total": 158449,
+        "max_in": 4000,
+        "max_out": 1057
+      },
+      "fn.page": {
+        "calls": 62,
+        "in_total": 112021,
+        "out_total": 12213,
+        "max_in": 3631,
+        "max_out": 595
+      },
+      "repair": {
+        "calls": 4,
+        "in_total": 315,
+        "out_total": 139,
+        "max_in": 80,
+        "max_out": 41
+      }
+    },
+    "totals": {
+      "calls": 895,
+      "in_total": 2670911,
+      "out_total": 440665
+    },
+    "stats": {
+      "extract_calls": 0,
+      "chunked_files": 545,
+      "partial_files": 2,
+      "extract_degraded": 0,
+      "code_summaries": 56,
+      "facts_kept": 12996,
+      "facts_dropped_ungrounded": 159,
+      "facts_dropped_short_quote": 109,
+      "facts_dropped_kind": 50,
+      "functions_kept": 10225,
+      "functions_dropped": 262,
+      "extract_truncated": 0,
+      "extract_failed": 0,
+      "extract_empty": 0,
+      "extract_cache_hits": 1435,
+      "ranges_extended_py": 432,
+      "ranges_extended_ts": 145,
+      "range_calls_added": 4300,
+      "calls_exact": 8429,
+      "calls_inferred": 10488,
+      "calls_ambiguous": 3261,
+      "calls_unknown": 28979,
+      "entries": 482,
+      "actors": 10,
+      "capabilities": 25,
+      "entities": 201,
+      "external_systems": 44,
+      "glossary_candidates": 0,
+      "removed_sentences": 740,
+      "files": 3047,
+      "functions": 10218,
+      "facts": 33491,
+      "edges": 19142
+    }
+  }
+}

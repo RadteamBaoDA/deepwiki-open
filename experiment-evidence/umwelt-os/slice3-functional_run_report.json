@@ -1,0 +1,149 @@
+{
+  "functional": {
+    "engine": "functional",
+    "depth": "comprehensive",
+    "pages": 57,
+    "use_cases": 31,
+    "failed": [],
+    "templates_used": 42,
+    "phrase_errors": 0,
+    "steps_total": 78,
+    "removed_sentences": 22,
+    "leaks_fixed": 0,
+    "leaks_replaced": 54,
+    "unknowns": {
+      "capability_naming": {
+        "open": 1,
+        "resolved": 0,
+        "report_only": 0
+      },
+      "entity_meaning": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 5
+      },
+      "orphan_entry": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 8
+      },
+      "state_gap": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 10
+      },
+      "ui_only_permission": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 3
+      },
+      "rule_inconsistency": {
+        "open": 12,
+        "resolved": 0,
+        "report_only": 0
+      }
+    },
+    "meter": {
+      "rollup.component": {
+        "calls": 7,
+        "in_total": 7047,
+        "out_total": 8762,
+        "max_in": 1620,
+        "max_out": 1763
+      },
+      "rollup.repo": {
+        "calls": 1,
+        "in_total": 1797,
+        "out_total": 437,
+        "max_in": 1797,
+        "max_out": 437
+      },
+      "brief.capability": {
+        "calls": 21,
+        "in_total": 6910,
+        "out_total": 2023,
+        "max_in": 518,
+        "max_out": 123
+      },
+      "brief.entity": {
+        "calls": 3,
+        "in_total": 1701,
+        "out_total": 893,
+        "max_in": 567,
+        "max_out": 307
+      },
+      "brief.purpose": {
+        "calls": 3,
+        "in_total": 1512,
+        "out_total": 291,
+        "max_in": 504,
+        "max_out": 106
+      },
+      "brief.question": {
+        "calls": 1,
+        "in_total": 182,
+        "out_total": 18,
+        "max_in": 182,
+        "max_out": 18
+      },
+      "rule.phrase": {
+        "calls": 9,
+        "in_total": 9483,
+        "out_total": 6867,
+        "max_in": 1200,
+        "max_out": 936
+      },
+      "uc.phrase": {
+        "calls": 27,
+        "in_total": 52046,
+        "out_total": 7986,
+        "max_in": 3801,
+        "max_out": 705
+      },
+      "fn.page": {
+        "calls": 17,
+        "in_total": 9839,
+        "out_total": 3323,
+        "max_in": 995,
+        "max_out": 474
+      }
+    },
+    "totals": {
+      "calls": 89,
+      "in_total": 90517,
+      "out_total": 30600
+    },
+    "stats": {
+      "extract_calls": 0,
+      "chunked_files": 13,
+      "partial_files": 0,
+      "extract_degraded": 0,
+      "code_summaries": 3,
+      "facts_kept": 688,
+      "facts_dropped_ungrounded": 10,
+      "facts_dropped_short_quote": 4,
+      "facts_dropped_kind": 4,
+      "functions_kept": 376,
+      "functions_dropped": 1,
+      "extract_truncated": 0,
+      "extract_failed": 0,
+      "extract_empty": 0,
+      "extract_cache_hits": 64,
+      "calls_exact": 0,
+      "calls_inferred": 434,
+      "calls_ambiguous": 33,
+      "calls_unknown": 1297,
+      "entries": 32,
+      "actors": 3,
+      "capabilities": 7,
+      "entities": 6,
+      "external_systems": 3,
+      "glossary_candidates": 0,
+      "removed_sentences": 42,
+      "files": 129,
+      "functions": 376,
+      "facts": 6507,
+      "edges": 447
+    }
+  }
+}

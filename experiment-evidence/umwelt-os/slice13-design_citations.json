@@ -1,0 +1,181 @@
+{
+  "wiki": "slice13-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 217220,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 906,
+    "no_range": 134,
+    "range_ok": 772,
+    "with_names": 61,
+    "names_supported": 53
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8521,
+    "names_supported": 0.8689
+  },
+  "problems": [
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/google.py:11-25",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_userinfo_valid"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/routes.py:335-417",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_userinfo_valid"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/routes.py:651-651",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_recent_reauthentication"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/seed.py:35-35",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "AccountErasureOwner",
+        "ensure_demo_goals"
+      ]
+    },
+    {
+      "page": "component--modules-tasks",
+      "cite": "modules/tasks/public.py:412-426",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_task_in_uow"
+      ]
+    },
+    {
+      "page": "component--modules-tasks",
+      "cite": "modules/tasks/public.py:680-681",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "get_task"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-goals",
+      "cite": "apps/web/src/modules/goals/api.ts:13-13",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "fetchGoals"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-tasks",
+      "cite": "apps/web/src/modules/tasks/api.ts:29-29",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "fetchTasks"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 214
+    },
+    "overview": {
+      "citations": 71,
+      "no_range": 10,
+      "range_ok": 61,
+      "with_names": 1,
+      "names_supported": 1,
+      "chars": 16913
+    },
+    "index--architecture": {
+      "chars": 269
+    },
+    "architecture": {
+      "citations": 170,
+      "no_range": 14,
+      "range_ok": 156,
+      "with_names": 13,
+      "names_supported": 13,
+      "chars": 36571
+    },
+    "index--components": {
+      "chars": 1398
+    },
+    "component--core-auth": {
+      "citations": 135,
+      "no_range": 19,
+      "range_ok": 116,
+      "with_names": 17,
+      "names_supported": 14,
+      "chars": 30152
+    },
+    "component--modules-goals": {
+      "citations": 89,
+      "no_range": 9,
+      "range_ok": 80,
+      "with_names": 12,
+      "names_supported": 11,
+      "chars": 22151
+    },
+    "component--modules-tasks": {
+      "citations": 101,
+      "no_range": 9,
+      "range_ok": 92,
+      "with_names": 7,
+      "names_supported": 5,
+      "chars": 24513
+    },
+    "component--apps-web-modules-account": {
+      "citations": 43,
+      "no_range": 12,
+      "range_ok": 31,
+      "chars": 13203
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 70,
+      "no_range": 11,
+      "range_ok": 59,
+      "with_names": 6,
+      "names_supported": 5,
+      "chars": 17216
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 50,
+      "no_range": 8,
+      "range_ok": 42,
+      "with_names": 5,
+      "names_supported": 4,
+      "chars": 14209
+    },
+    "index--flows": {
+      "chars": 233
+    },
+    "key_flows": {
+      "citations": 140,
+      "no_range": 22,
+      "range_ok": 118,
+      "chars": 32824
+    },
+    "index--operations": {
+      "chars": 157
+    },
+    "configuration": {
+      "citations": 37,
+      "no_range": 20,
+      "range_ok": 17,
+      "chars": 7197
+    }
+  }
+}

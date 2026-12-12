@@ -1,0 +1,17 @@
+{
+  "repo_url": "https://github.com/RadteamBaoDA/Umwelt-OS",
+  "type": "github",
+  "owner": "RadteamBaoDA",
+  "repo": "Umwelt-OS",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "language": "en",
+  "engine": "v2",
+  "wiki_type": "functional",
+  "included_dirs": [
+    "tasks",
+    "goals",
+    "auth",
+    "account"
+  ]
+}

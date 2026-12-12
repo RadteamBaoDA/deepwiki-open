@@ -1,0 +1,129 @@
+# Test Scenarios: Authentication and account lifecycle
+
+> The Coverage column lists the tests whose names match a scenario. A cell with — means no test was linked here; it does not say that none exists.
+
+## UC-AUT-08: Revoke another login session
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-AUT-08-01 | `DELETE /api/v1/auth/sessions/{session_id}:` main flow [auth/routes.py:1256-1257](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1256-L1257) | the postconditions hold | — |
+| TS-UC-AUT-08-02 | Exception E1: guard [auth/routes.py:1256-1257](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1256-L1257) | Session not found; no data changed | — |
+| TS-UC-AUT-08-03 | Exception E2: guard [auth/routes.py:1256-1257](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1256-L1257) | Use logout to end the current session; no data changed | — |
+| TS-UC-AUT-08-04 | Exception E3: guard [auth/routes.py:1256-1257](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1256-L1257) | Session not found | — |
+
+## UC-AUT-03: Check Google sign-in status
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-AUT-03-01 | GET /api/v1/auth/google/status: main flow [auth/routes.py:617-618](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L617-L618) | the postconditions hold | — |
+| TS-UC-AUT-03-02 | Exception E1: guard [auth/routes.py:617-618](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L617-L618) | Authentication required; no data changed | — |
+| TS-UC-AUT-03-03 | Exception E2: guard [auth/routes.py:617-618](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L617-L618) | Authentication required; no data changed | — |
+| TS-UC-AUT-03-04 | Exception E3: guard (only when `isinstance(idle_hours, int) and not isinstance(idle_hours, bool) and seen is not None`) [auth/routes.py:617-618](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L617-L618) | Authentication required; no data changed | — |
+
+## UC-AUT-01: Check the current signed-in session
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-AUT-01-01 | GET /api/v1/auth/session: main flow [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | the postconditions hold | — |
+| TS-UC-AUT-01-02 | Exception E1: guard [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | Authentication required; no data changed | — |
+| TS-UC-AUT-01-03 | Exception E2: guard [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | Authentication required; no data changed | — |
+| TS-UC-AUT-01-04 | Exception E3: guard [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | CSRF protection is not configured | — |
+| TS-UC-AUT-01-05 | Exception E4: guard [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | Authentication state changed; retry the request | — |
+| TS-UC-AUT-01-06 | Exception E5: guard [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | Authentication required | — |
+| TS-UC-AUT-01-07 | Exception E6: guard [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | Authentication required | — |
+| TS-UC-AUT-01-08 | Exception E7: guard [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | Authentication required | — |
+| TS-UC-AUT-01-09 | Exception E8: guard (only when `isinstance(idle_hours, int) and not isinstance(idle_hours, bool) and seen is not None`) [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | Authentication required; no data changed | — |
+| TS-UC-AUT-01-10 | Exception E9: guard (only when `csrf_is_current`) [auth/routes.py:1153-1154](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1153-L1154) | The request could not be completed | — |
+
+## UC-AUT-02: Start Google sign-in
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-AUT-02-01 | POST /api/v1/auth/google/start: main flow [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | the postconditions hold | — |
+| TS-UC-AUT-02-02 | Exception E1: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Google sign-in is not configured; no data changed | — |
+| TS-UC-AUT-02-03 | Exception E2: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | CSRF protection is not configured; no data changed | — |
+| TS-UC-AUT-02-04 | Exception E3: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Too many authentication attempts; no data changed | — |
+| TS-UC-AUT-02-05 | Exception E4: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Origin is not allowed; no data changed | — |
+| TS-UC-AUT-02-06 | Exception E5: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Authentication required; no data changed | — |
+| TS-UC-AUT-02-07 | Exception E6: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Authentication required; no data changed | — |
+| TS-UC-AUT-02-08 | Exception E7: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | CSRF token is invalid | — |
+| TS-UC-AUT-02-09 | Exception E8: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Authentication required | — |
+| TS-UC-AUT-02-10 | Exception E9: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Authentication state changed; retry the request | — |
+| TS-UC-AUT-02-11 | Exception E10: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Authentication required | — |
+| TS-UC-AUT-02-12 | Exception E11: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Authentication required | — |
+| TS-UC-AUT-02-13 | Exception E12: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Authentication required | — |
+| TS-UC-AUT-02-14 | Exception E13: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | CSRF token is invalid | — |
+| TS-UC-AUT-02-15 | Exception E14: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Reauthentication required | — |
+| TS-UC-AUT-02-16 | Exception E15: guard [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Authentication is temporarily unavailable | — |
+| TS-UC-AUT-02-17 | Exception E16: guard (only when `body.purpose in {"login", "invitation"}`) [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | CSRF token is invalid; no data changed | — |
+| TS-UC-AUT-02-18 | Exception E17: guard (only when `body.purpose in {"login", "invitation"} and body.purpose == "invitation"`) [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Invitation acceptance is not enabled; no data changed | — |
+| TS-UC-AUT-02-19 | Exception E18: guard (only when `body.purpose in {"login", "invitation"} and body.purpose == "invitation"`) [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Invitation enrollment requires anonymous bearer proof; no data changed | — |
+| TS-UC-AUT-02-20 | Exception E19: guard (only when `isinstance(idle_hours, int) and not isinstance(idle_hours, bool) and seen is not None`) [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | Authentication required; no data changed | — |
+| TS-UC-AUT-02-21 | Boundary values of Google start invitation token [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) | values inside the bounds are accepted, values outside are rejected | — |
+
+### Boundary values of Google start invitation token
+
+| Value | Result |
+|---|---|
+| 39 | rejected [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) |
+| 40 | accepted [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) |
+| 256 | accepted [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) |
+| 257 | rejected [auth/routes.py:698-699](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L698-L699) |
+
+## UC-AUT-04: POST /api/v1/auth/login Login Session
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-AUT-04-01 | POST /api/v1/auth/login: main flow [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | the postconditions hold | — |
+| TS-UC-AUT-04-02 | Exception E1: guard [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | Origin is not allowed; no data changed | — |
+| TS-UC-AUT-04-03 | Exception E2: guard [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | CSRF token is invalid; no data changed | — |
+| TS-UC-AUT-04-04 | Exception E3: guard [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | CSRF protection is not configured; no data changed | — |
+| TS-UC-AUT-04-05 | Exception E4: guard [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | Too many authentication attempts; no data changed | — |
+| TS-UC-AUT-04-06 | Exception E5: guard [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | Too many authentication attempts; no data changed | — |
+| TS-UC-AUT-04-07 | Exception E6: guard [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | Sign-in is temporarily busy; retry shortly; no data changed | — |
+| TS-UC-AUT-04-08 | Exception E7: guard [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | Email or password is incorrect; no data changed | — |
+| TS-UC-AUT-04-09 | Exception E8: guard [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | Email or password is incorrect; no data changed | — |
+| TS-UC-AUT-04-10 | Exception E9: guard [auth/routes.py:294-295](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L294-L295) | Email or password is incorrect; no data changed | — |
+
+## UC-AUT-05: POST /api/v1/auth/logout Login Session
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-AUT-05-01 | POST /api/v1/auth/logout: main flow [auth/routes.py:1186-1187](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1186-L1187) | the postconditions hold | — |
+| TS-UC-AUT-05-02 | Exception E1: guard [auth/routes.py:1186-1187](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1186-L1187) | Authentication state changed; retry the request; no data changed | — |
+| TS-UC-AUT-05-03 | Exception E2: guard [auth/routes.py:1186-1187](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1186-L1187) | Authentication required; no data changed | — |
+| TS-UC-AUT-05-04 | Exception E3: guard [auth/routes.py:1186-1187](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1186-L1187) | Authentication required; no data changed | — |
+| TS-UC-AUT-05-05 | Exception E4: guard [auth/routes.py:1186-1187](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1186-L1187) | Authentication required; no data changed | — |
+| TS-UC-AUT-05-06 | Exception E5: guard [auth/routes.py:1186-1187](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1186-L1187) | CSRF token is invalid; no data changed | — |
+| TS-UC-AUT-05-07 | Exception E6: guard [auth/routes.py:1186-1187](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1186-L1187) | CSRF protection is not configured; no data changed | — |
+
+## UC-AUT-06: Reauthenticate signed-in account with password
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-AUT-06-01 | POST /api/v1/auth/reauthenticate: main flow [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | the postconditions hold | — |
+| TS-UC-AUT-06-02 | Exception E1: guard [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | Too many authentication attempts; no data changed | — |
+| TS-UC-AUT-06-03 | Exception E2: guard [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | Authentication state changed; retry the request; no data changed | — |
+| TS-UC-AUT-06-04 | Exception E3: guard [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | Authentication required; no data changed | — |
+| TS-UC-AUT-06-05 | Exception E4: guard [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | Authentication required; no data changed | — |
+| TS-UC-AUT-06-06 | Exception E5: guard [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | Authentication required; no data changed | — |
+| TS-UC-AUT-06-07 | Exception E6: guard [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | CSRF token is invalid; no data changed | — |
+| TS-UC-AUT-06-08 | Exception E7: guard [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | CSRF protection is not configured; no data changed | — |
+| TS-UC-AUT-06-09 | Exception E8: guard [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | Password is incorrect; no data changed | — |
+| TS-UC-AUT-06-10 | Boundary values of Reauthenticate password [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) | values inside the bounds are accepted, values outside are rejected | — |
+
+### Boundary values of Reauthenticate password
+
+| Value | Result |
+|---|---|
+|  | rejected [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) |
+| 1 | accepted [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) |
+| 128 | accepted [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) |
+| 129 | rejected [auth/routes.py:630-631](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L630-L631) |
+
+## UC-AUT-07: Revoke other login sessions
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-AUT-07-01 | POST /api/v1/auth/sessions/revoke-others: main flow [auth/routes.py:1237-1238](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/core/auth/routes.py#L1237-L1238) | the postconditions hold | — |
+

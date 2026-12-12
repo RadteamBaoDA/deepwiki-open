@@ -1,0 +1,2331 @@
+{
+  "id": "github_RadteamBaoDA_Umwelt-OS",
+  "owner": "RadteamBaoDA",
+  "repo": "Umwelt-OS",
+  "repo_type": "github",
+  "language": "en",
+  "status": "completed",
+  "pages_done": 250,
+  "pages_total": 250,
+  "current_page_ids": [],
+  "error": null,
+  "submitted_at": 1796898054179,
+  "wiki_structure": {
+    "id": "wiki",
+    "title": "Umwelt-OS",
+    "description": "Umwelt-OS is a self-hosted, workspace-scoped personal intelligence platform. It collects data from external providers and uploads, normalizes it into documents and a knowledge graph, and provides AI chat, dashboards, agents, automations, and observability through a web app and background workers.",
+    "pages": [
+      {
+        "id": "fn-overview",
+        "title": "System Overview",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-d0941e68",
+        "title": "Personal Knowledge and Data Collection",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-d5724cc0",
+        "title": "Data Ingestion and Dashboard Gadgets",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-323e93ee",
+        "title": "External data source connectors and ingestion",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-5fb87755",
+        "title": "Timeline event management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-f165507e",
+        "title": "External Source Data Collection and Ingestion",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-9056fbe1",
+        "title": "Connected knowledge ingestion and grounded querying",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-3f0d8680",
+        "title": "Owner goal, task, and dashboard planning",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-863f9963",
+        "title": "Dashboard and gadget configuration",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-3be06f84",
+        "title": "Knowledge Entity Management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-fc749882",
+        "title": "Manage account sessions and workspace access",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-76e1076d",
+        "title": "Owner-scoped selective memory and privacy management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-2cba8aae",
+        "title": "Owner-scoped AI chat and conversation management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-6ca3832b",
+        "title": "Content Translation",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-10e20e47",
+        "title": "Scheduled Automation and Task Management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-262f19d2",
+        "title": "Manage connected sources and knowledge workspace",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-ac507a41",
+        "title": "Manage dashboards, daily briefs and data sources",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-f32c4c08",
+        "title": "System Health and Operations Monitoring",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-1867d346",
+        "title": "External data source collection and connectors",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-d2248c61",
+        "title": "Upload and ingest source documents",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-4a5a0a8e",
+        "title": "AI Model and Privacy Settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-a5615052",
+        "title": "Automations and specialist agent orchestration",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-cb91648b",
+        "title": "AI Settings, Integrations and Privacy Configuration",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-5762cd69",
+        "title": "Workspace Knowledge Graph and Document Management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-993b77b9",
+        "title": "Manage AI model providers and privacy settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-eeecd959",
+        "title": "Workspace access and account lifecycle",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-gen",
+        "title": "General functions",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CON-07",
+        "title": "UC-CON-07: Delete chat template",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CON-03",
+        "title": "UC-CON-03: DELETE /api/v1/conversations/{conversation_id}/pending-template Conversation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MEM-04",
+        "title": "UC-MEM-04: Delete a memory",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-WOR-06",
+        "title": "UC-WOR-06: Revoke a workspace invitation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-24",
+        "title": "UC-REP-24: DELETE /{source_id}/credentials/provider ConnectorRestCredential",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-14",
+        "title": "UC-AUTH-14: GET /api/v1/agent-browser-jobs/{job_id} Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-WOR-03",
+        "title": "UC-WOR-03: GET /api/v1/auth/google/callback Linked Google Account",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-01",
+        "title": "UC-AUTH-01: GET /api/v1/auth/session Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-08",
+        "title": "UC-REP-08: GET /api/v1/connectors/oauth/google/callback ConnectorOAuthAttempt",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-09",
+        "title": "UC-REP-09: GET /api/v1/connectors/oauth/reddit/callback ConnectorOAuthAttempt",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-13",
+        "title": "UC-AUTH-13: Retrieve agent browser access grant for a connector source",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-15",
+        "title": "UC-REP-15: GET /api/v1/connectors/{source_id}/oauth/google/{provider}/resources ConnectorOAuthGrant",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-05",
+        "title": "UC-GOA-05: GET /api/v1/context/current Daily Brief Source Evidence",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-12",
+        "title": "UC-OWN-12: Retrieve the live map configuration for a workspace",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-08",
+        "title": "UC-OWN-08: Read live map events for a workspace",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-16",
+        "title": "UC-OWN-16: GET /api/v1/live-map/weather/{layer}/{z}/{x}/{y} Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-09",
+        "title": "UC-OWN-09: GET /api/v1/realtime/snapshot Account owner",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-15",
+        "title": "UC-AUTH-15: GET /api/v1/settings/onboarding Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MOD-07",
+        "title": "UC-MOD-07: View privacy settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-07",
+        "title": "UC-REP-07: GET /github/oauth/callback GithubOAuthAttempt",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-05",
+        "title": "UC-AUTH-05: GET /github/oauth/callback/{source_id}/github/status Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-03",
+        "title": "UC-AUTH-03: GET /n8n/workflows/catalog Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OTH-29",
+        "title": "UC-OTH-29: GET /n8n/workflows/{source_id}/coingecko/coins shared quota deferral",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-04",
+        "title": "UC-AUTH-04: Retrieve managed connector configuration for a source",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-09",
+        "title": "UC-AUTH-09: GET /{source_id}/github/peers Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MOD-04",
+        "title": "UC-MOD-04: Update workspace model settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MOD-05",
+        "title": "UC-MOD-05: Update privacy settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-20",
+        "title": "UC-AUT-20: Update workspace name",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-08",
+        "title": "UC-AUTH-08: POST /api/v1/agent-browser-jobs/invoke Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-01",
+        "title": "UC-AUTO-01: Cancel agent browser job",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-03",
+        "title": "UC-OWN-03: POST /api/v1/approvals/{approval_id}/approve Agent Action Approval",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-07",
+        "title": "UC-OWN-07: Deny a pending agent action approval",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-16",
+        "title": "UC-AUTH-16: POST /api/v1/auth/reauthenticate Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-19",
+        "title": "UC-REP-19: Trigger an automation through an inbound webhook",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT2-07",
+        "title": "UC-AUT2-07: Record browser job event",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AIS-03",
+        "title": "UC-AIS-03: Admit source collection requests",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-06",
+        "title": "UC-REP-06: Collect external source data on request",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AIS-15",
+        "title": "UC-AIS-15: POST /api/v1/connectors/sources/{source_id}/sync AISettingsRecord",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AIS-18",
+        "title": "UC-AIS-18: Validate connector source configuration",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-06",
+        "title": "UC-OWN-06: Upload document to workspace",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MEM-09",
+        "title": "UC-MEM-09: Invalidate a memory",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MEM-14",
+        "title": "UC-MEM-14: POST /api/v1/memories/{memory_id}/supersede Memory",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-SET-02",
+        "title": "UC-SET-02: Test a model role connection",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-20",
+        "title": "UC-REP-20: POST /api/v1/system/graph/reconcile Graph Reconcile Run",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-WOR-04",
+        "title": "UC-WOR-04: Invite a user to a workspace",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-23",
+        "title": "UC-REP-23: POST /github/oauth/callback/{source_id}/github/oauth/refresh GithubOAuthGrant",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-35",
+        "title": "UC-REP-35: POST /github/oauth/callback/{source_id}/github/oauth/start ReplayHead",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-04",
+        "title": "UC-REP-04: POST /github/oauth/callback/{source_id}/github/reconcile/reconnect GithubOAuthGrant",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OTH-23",
+        "title": "UC-OTH-23: POST /github/webhook",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-05",
+        "title": "UC-REP-05: Activate data source",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-34",
+        "title": "UC-REP-34: POST /{source_id}/backend-transition ReplayHead",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-25",
+        "title": "UC-REP-25: POST /{source_id}/backend-transition/resolve ReplayHead",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-10",
+        "title": "UC-REP-10: POST /{source_id}/deactivate ReplayHead",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-27",
+        "title": "UC-REP-27: Disconnect GitHub source",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-17",
+        "title": "UC-AUT-17: Grant agent browser access for a data source",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-26",
+        "title": "UC-REP-26: Record operator review of provider terms",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-12",
+        "title": "UC-AUT-12: Record live map terms review",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-18",
+        "title": "UC-REP-18: Update the workflow configuration of a data source",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-22",
+        "title": "UC-REP-22: PUT /{source_id}/credentials/native-rest ConnectorRestCredential",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-WOR-08",
+        "title": "UC-WOR-08: every thirty seconds Account Deletion Request",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OTH-16",
+        "title": "UC-OTH-16: every 15 s Connector Admission Slot",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OTH-28",
+        "title": "UC-OTH-28: Record hourly maintenance summary",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CONN-01",
+        "title": "UC-CONN-01: Translate workspace content into a chosen language",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-01",
+        "title": "UC-GOA-01: Review and mark notifications as read",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-02",
+        "title": "UC-GOA-02: Update notification read state",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-04",
+        "title": "UC-AUTO-04: Cancel automation rule deletion",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-05",
+        "title": "UC-AUTO-05: Delete automation rule",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-06",
+        "title": "UC-AUTO-06: Delete automation rule",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CON-06",
+        "title": "UC-CON-06: Delete conversation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-07",
+        "title": "UC-GOA-07: Delete task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT2-01",
+        "title": "UC-AUT2-01: Handle browser read requests",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-01",
+        "title": "UC-OWN-01: Create owner Account owner",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AIS-17",
+        "title": "UC-AIS-17: Save retention settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OTH-07",
+        "title": "UC-OTH-07: drive snapshot phase",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MCP-09",
+        "title": "UC-MCP-09: Update agent profile",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-09",
+        "title": "UC-AUTO-09: Save Brief task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-10",
+        "title": "UC-AUTO-10: Save topic watch rule",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-11",
+        "title": "UC-AUTO-11: Edit automation rule",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-12",
+        "title": "UC-AUTO-12: Move automation rule down",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CON-09",
+        "title": "UC-CON-09: Cancel conversation update",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT2-08",
+        "title": "UC-AUT2-08: Update a chat to-do item",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MEM-13",
+        "title": "UC-MEM-13: Save MCP connection",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CONN-11",
+        "title": "UC-CONN-11: Save translation settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-15",
+        "title": "UC-GOA-15: Mark task state",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-16",
+        "title": "UC-GOA-16: Update task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT2-02",
+        "title": "UC-AUT2-02: Recover failed browser read job dispatch",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-29",
+        "title": "UC-REP-29: Start agent run ReplayHead",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-WOR-01",
+        "title": "UC-WOR-01: Accept account deletion request",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-11",
+        "title": "UC-AUTH-11: mutation fn Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-25",
+        "title": "UC-AUTH-25: Sign in as the owner account Login session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-24",
+        "title": "UC-AUTH-24: Change account password",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-02",
+        "title": "UC-AUTO-02: Create a blank scheduled task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTO-03",
+        "title": "UC-AUTO-03: Add condition to automation rule",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CON-11",
+        "title": "UC-CON-11: Save a template to the template library",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CON-12",
+        "title": "UC-CON-12: Request today's news update for a chosen topic",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-11",
+        "title": "UC-REP-11: Connect a source",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-13",
+        "title": "UC-REP-13: Disconnect Google account",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-14",
+        "title": "UC-REP-14: Disconnect Reddit connection",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CON-04",
+        "title": "UC-CON-04: Create conversation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-02",
+        "title": "UC-REP-02: accept plan ReplayHead (Proposal review)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-03",
+        "title": "UC-REP-03: Create a new goal",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-12",
+        "title": "UC-REP-12: Disable MCP connection",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MEM-05",
+        "title": "UC-MEM-05: Discover external tool capabilities for an MCP connection",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-16",
+        "title": "UC-REP-16: Enable ReplayHead",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MEM-06",
+        "title": "UC-MEM-06: forget memory",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CON-02",
+        "title": "UC-CON-02: Cancel chat response",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-12",
+        "title": "UC-GOA-12: Search or run a command",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-13",
+        "title": "UC-GOA-13: Add selected context items",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-MEM-10",
+        "title": "UC-MEM-10: Purge selected memory data",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-04",
+        "title": "UC-GOA-04: Create task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-15",
+        "title": "UC-OWN-15: Accept workspace invitation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OTH-09",
+        "title": "UC-OTH-09: Send messaging bot call",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-02",
+        "title": "UC-OWN-02: Collect web job for Source Observation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-28",
+        "title": "UC-REP-28: Save MCP collection configuration",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CONN-12",
+        "title": "UC-CONN-12: Remove saved provider credential",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CONN-13",
+        "title": "UC-CONN-13: Save and test source fetch",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT2-09",
+        "title": "UC-AUT2-09: Replace the chat to-do list",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-19",
+        "title": "UC-AUT-19: Save provider settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-REP-01",
+        "title": "UC-REP-01: Resume ConnectorProviderTerms",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CON-01",
+        "title": "UC-CON-01: Use template",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-CONN-16",
+        "title": "UC-CONN-16: Request content translation batch",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-d0941e68",
+        "title": "Business Rules: Personal Knowledge and Data Collection",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-d5724cc0",
+        "title": "Business Rules: Data Ingestion and Dashboard Gadgets",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-323e93ee",
+        "title": "Business Rules: External data source connectors and ingestion",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-5fb87755",
+        "title": "Business Rules: Timeline event management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-f165507e",
+        "title": "Business Rules: External Source Data Collection and Ingestion",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-9056fbe1",
+        "title": "Business Rules: Connected knowledge ingestion and grounded querying",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-3f0d8680",
+        "title": "Business Rules: Owner goal, task, and dashboard planning",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-863f9963",
+        "title": "Business Rules: Dashboard and gadget configuration",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-3be06f84",
+        "title": "Business Rules: Knowledge Entity Management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-fc749882",
+        "title": "Business Rules: Manage account sessions and workspace access",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-76e1076d",
+        "title": "Business Rules: Owner-scoped selective memory and privacy management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-2cba8aae",
+        "title": "Business Rules: Owner-scoped AI chat and conversation management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-6ca3832b",
+        "title": "Business Rules: Content Translation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-10e20e47",
+        "title": "Business Rules: Scheduled Automation and Task Management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-262f19d2",
+        "title": "Business Rules: Manage connected sources and knowledge workspace",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-ac507a41",
+        "title": "Business Rules: Manage dashboards, daily briefs and data sources",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-f32c4c08",
+        "title": "Business Rules: System Health and Operations Monitoring",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-1867d346",
+        "title": "Business Rules: External data source collection and connectors",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-d2248c61",
+        "title": "Business Rules: Upload and ingest source documents",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-4a5a0a8e",
+        "title": "Business Rules: AI Model and Privacy Settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-a5615052",
+        "title": "Business Rules: Automations and specialist agent orchestration",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-cb91648b",
+        "title": "Business Rules: AI Settings, Integrations and Privacy Configuration",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-5762cd69",
+        "title": "Business Rules: Workspace Knowledge Graph and Document Management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-993b77b9",
+        "title": "Business Rules: Manage AI model providers and privacy settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-eeecd959",
+        "title": "Business Rules: Workspace access and account lifecycle",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-gen",
+        "title": "Business Rules: General functions",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AccountDeletionOperation-status",
+        "title": "Lifecycle: Account Deletion Request (status)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AccountDeletionOperation-phase",
+        "title": "Lifecycle: Account Deletion Request (phase)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AgentApproval",
+        "title": "Lifecycle: Agent Action Approval",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AgentEffect",
+        "title": "Lifecycle: Agent Action Effect",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AgentEvidenceCleanup",
+        "title": "Lifecycle: Agent Evidence Cleanup",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AgentRun",
+        "title": "Lifecycle: Agent Run",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AgentToolCall",
+        "title": "Lifecycle: AgentToolCall",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AutomationTrigger",
+        "title": "Lifecycle: Automation Trigger",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--ChatTodo",
+        "title": "Lifecycle: Chat To-Do Item",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--CollectionRequestRead",
+        "title": "Lifecycle: Collection Request Status",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--CollectionState",
+        "title": "Lifecycle: CollectionState",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--CollectionStateUpdate",
+        "title": "Lifecycle: Collection Progress Update",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--ConnectorManagedCredential",
+        "title": "Lifecycle: Connector-Managed Credential",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--ConnectorProvisioning-transition_phase",
+        "title": "Lifecycle: ConnectorProvisioning (transition_phase)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--ConnectorProvisioning-state",
+        "title": "Lifecycle: ConnectorProvisioning (state)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--ContentTranslation",
+        "title": "Lifecycle: Content translation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--DailyBrief-status",
+        "title": "Lifecycle: Daily Brief (status)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--DailyBrief-evidence_capture_status",
+        "title": "Lifecycle: Daily Brief (evidence_capture_status)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--Document",
+        "title": "Lifecycle: Document",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--EntityExtractionWork",
+        "title": "Lifecycle: Entity Extraction Job",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--EventOutbox",
+        "title": "Lifecycle: Persist domain events until queued delivery succeeds or is terminally failed.",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--GithubOAuthCoordinator",
+        "title": "Lifecycle: GitHub Authorization Coordinator",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--GithubOAuthOperation",
+        "title": "Lifecycle: GithubOAuthOperation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--GithubWebhookOutbox",
+        "title": "Lifecycle: GithubWebhookOutbox",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--Goal",
+        "title": "Lifecycle: Goal",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--GraphMapping-status",
+        "title": "Lifecycle: Graph Mapping (status)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--GraphMapping-canonical_state",
+        "title": "Lifecycle: Graph Mapping (canonical_state)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--GraphMapping-external_state",
+        "title": "Lifecycle: Graph Mapping (external_state)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--GraphOperation-status",
+        "title": "Lifecycle: Graph Rebuild Task (status)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--GraphOperation-phase",
+        "title": "Lifecycle: Graph Rebuild Task (phase)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--GraphReconcileRun",
+        "title": "Lifecycle: Graph Reconcile Run",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--IngestionRun",
+        "title": "Lifecycle: Ingestion Run",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--IngestionStage",
+        "title": "Lifecycle: Ingestion Step",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--LiveMapTerms",
+        "title": "Lifecycle: Live Map Terms Agreement",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--Memory",
+        "title": "Lifecycle: Memory",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--MemoryCandidate",
+        "title": "Lifecycle: Memory",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--Owner",
+        "title": "Lifecycle: Account owner",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--ResponseRun",
+        "title": "Lifecycle: ResponseRun",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--Source",
+        "title": "Lifecycle: Data Source",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--SourcePurgeOperation-documents_status",
+        "title": "Lifecycle: Source Purge Operation (documents_status)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--SourcePurgeOperation-memory_status",
+        "title": "Lifecycle: Source Purge Operation (memory_status)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--SourcePurgeOperation-status",
+        "title": "Lifecycle: Source Purge Operation (status)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--Task",
+        "title": "Lifecycle: Task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--TimelineExtractionWork",
+        "title": "Lifecycle: Timeline Extraction Job",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--automation_run_actions",
+        "title": "Lifecycle: Persisted outcome of one ordered action in a run;",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--data.entity:ConnectorRestCredential",
+        "title": "Lifecycle: ConnectorRestCredential",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--data.entity:IndexGeneration",
+        "title": "Lifecycle: IndexGeneration",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--data.entity:RemoteHeavyGuard",
+        "title": "Lifecycle: RemoteHeavyGuard",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--data.entity:SearchIndexItem",
+        "title": "Lifecycle: SearchIndexItem",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--entity:BrowserReadJob",
+        "title": "Lifecycle: BrowserReadJob",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-d0941e68",
+        "title": "Test Scenarios: Personal Knowledge and Data Collection",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-d5724cc0",
+        "title": "Test Scenarios: Data Ingestion and Dashboard Gadgets",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-323e93ee",
+        "title": "Test Scenarios: External data source connectors and ingestion",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-5fb87755",
+        "title": "Test Scenarios: Timeline event management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-f165507e",
+        "title": "Test Scenarios: External Source Data Collection and Ingestion",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-9056fbe1",
+        "title": "Test Scenarios: Connected knowledge ingestion and grounded querying",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-3f0d8680",
+        "title": "Test Scenarios: Owner goal, task, and dashboard planning",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-863f9963",
+        "title": "Test Scenarios: Dashboard and gadget configuration",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-3be06f84",
+        "title": "Test Scenarios: Knowledge Entity Management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-fc749882",
+        "title": "Test Scenarios: Manage account sessions and workspace access",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-76e1076d",
+        "title": "Test Scenarios: Owner-scoped selective memory and privacy management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-2cba8aae",
+        "title": "Test Scenarios: Owner-scoped AI chat and conversation management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-6ca3832b",
+        "title": "Test Scenarios: Content Translation",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-10e20e47",
+        "title": "Test Scenarios: Scheduled Automation and Task Management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-262f19d2",
+        "title": "Test Scenarios: Manage connected sources and knowledge workspace",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-ac507a41",
+        "title": "Test Scenarios: Manage dashboards, daily briefs and data sources",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-f32c4c08",
+        "title": "Test Scenarios: System Health and Operations Monitoring",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-1867d346",
+        "title": "Test Scenarios: External data source collection and connectors",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-d2248c61",
+        "title": "Test Scenarios: Upload and ingest source documents",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-4a5a0a8e",
+        "title": "Test Scenarios: AI Model and Privacy Settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-a5615052",
+        "title": "Test Scenarios: Automations and specialist agent orchestration",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-cb91648b",
+        "title": "Test Scenarios: AI Settings, Integrations and Privacy Configuration",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-5762cd69",
+        "title": "Test Scenarios: Workspace Knowledge Graph and Document Management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-993b77b9",
+        "title": "Test Scenarios: Manage AI model providers and privacy settings",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-eeecd959",
+        "title": "Test Scenarios: Workspace access and account lifecycle",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-open-questions",
+        "title": "Open Questions",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      }
+    ],
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "System",
+        "pages": [
+          "fn-overview"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-2",
+        "title": "Features",
+        "pages": [
+          "fn-feature--cap-d0941e68",
+          "fn-feature--cap-d5724cc0",
+          "fn-feature--cap-323e93ee",
+          "fn-feature--cap-5fb87755",
+          "fn-feature--cap-f165507e",
+          "fn-feature--cap-9056fbe1",
+          "fn-feature--cap-3f0d8680",
+          "fn-feature--cap-863f9963",
+          "fn-feature--cap-3be06f84",
+          "fn-feature--cap-fc749882",
+          "fn-feature--cap-76e1076d",
+          "fn-feature--cap-2cba8aae",
+          "fn-feature--cap-6ca3832b",
+          "fn-feature--cap-10e20e47",
+          "fn-feature--cap-262f19d2",
+          "fn-feature--cap-ac507a41",
+          "fn-feature--cap-f32c4c08",
+          "fn-feature--cap-1867d346",
+          "fn-feature--cap-d2248c61",
+          "fn-feature--cap-4a5a0a8e",
+          "fn-feature--cap-a5615052",
+          "fn-feature--cap-cb91648b",
+          "fn-feature--cap-5762cd69",
+          "fn-feature--cap-993b77b9",
+          "fn-feature--cap-eeecd959",
+          "fn-feature--cap-gen"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-3",
+        "title": "Use Cases",
+        "pages": [
+          "fn-uc--UC-CON-07",
+          "fn-uc--UC-CON-03",
+          "fn-uc--UC-MEM-04",
+          "fn-uc--UC-WOR-06",
+          "fn-uc--UC-REP-24",
+          "fn-uc--UC-AUTH-14",
+          "fn-uc--UC-WOR-03",
+          "fn-uc--UC-AUTH-01",
+          "fn-uc--UC-REP-08",
+          "fn-uc--UC-REP-09",
+          "fn-uc--UC-AUTH-13",
+          "fn-uc--UC-REP-15",
+          "fn-uc--UC-GOA-05",
+          "fn-uc--UC-OWN-12",
+          "fn-uc--UC-OWN-08",
+          "fn-uc--UC-OWN-16",
+          "fn-uc--UC-OWN-09",
+          "fn-uc--UC-AUTH-15",
+          "fn-uc--UC-MOD-07",
+          "fn-uc--UC-REP-07",
+          "fn-uc--UC-AUTH-05",
+          "fn-uc--UC-AUTH-03",
+          "fn-uc--UC-OTH-29",
+          "fn-uc--UC-AUTH-04",
+          "fn-uc--UC-AUTH-09",
+          "fn-uc--UC-MOD-04",
+          "fn-uc--UC-MOD-05",
+          "fn-uc--UC-AUT-20",
+          "fn-uc--UC-AUTH-08",
+          "fn-uc--UC-AUTO-01",
+          "fn-uc--UC-OWN-03",
+          "fn-uc--UC-OWN-07",
+          "fn-uc--UC-AUTH-16",
+          "fn-uc--UC-REP-19",
+          "fn-uc--UC-AUT2-07",
+          "fn-uc--UC-AIS-03",
+          "fn-uc--UC-REP-06",
+          "fn-uc--UC-AIS-15",
+          "fn-uc--UC-AIS-18",
+          "fn-uc--UC-OWN-06",
+          "fn-uc--UC-MEM-09",
+          "fn-uc--UC-MEM-14",
+          "fn-uc--UC-SET-02",
+          "fn-uc--UC-REP-20",
+          "fn-uc--UC-WOR-04",
+          "fn-uc--UC-REP-23",
+          "fn-uc--UC-REP-35",
+          "fn-uc--UC-REP-04",
+          "fn-uc--UC-OTH-23",
+          "fn-uc--UC-REP-05",
+          "fn-uc--UC-REP-34",
+          "fn-uc--UC-REP-25",
+          "fn-uc--UC-REP-10",
+          "fn-uc--UC-REP-27",
+          "fn-uc--UC-AUT-17",
+          "fn-uc--UC-REP-26",
+          "fn-uc--UC-AUT-12",
+          "fn-uc--UC-REP-18",
+          "fn-uc--UC-REP-22",
+          "fn-uc--UC-WOR-08",
+          "fn-uc--UC-OTH-16",
+          "fn-uc--UC-OTH-28",
+          "fn-uc--UC-CONN-01",
+          "fn-uc--UC-GOA-01",
+          "fn-uc--UC-GOA-02",
+          "fn-uc--UC-AUTO-04",
+          "fn-uc--UC-AUTO-05",
+          "fn-uc--UC-AUTO-06",
+          "fn-uc--UC-CON-06",
+          "fn-uc--UC-GOA-07",
+          "fn-uc--UC-AUT2-01",
+          "fn-uc--UC-OWN-01",
+          "fn-uc--UC-AIS-17",
+          "fn-uc--UC-OTH-07",
+          "fn-uc--UC-MCP-09",
+          "fn-uc--UC-AUTO-09",
+          "fn-uc--UC-AUTO-10",
+          "fn-uc--UC-AUTO-11",
+          "fn-uc--UC-AUTO-12",
+          "fn-uc--UC-CON-09",
+          "fn-uc--UC-AUT2-08",
+          "fn-uc--UC-MEM-13",
+          "fn-uc--UC-CONN-11",
+          "fn-uc--UC-GOA-15",
+          "fn-uc--UC-GOA-16",
+          "fn-uc--UC-AUT2-02",
+          "fn-uc--UC-REP-29",
+          "fn-uc--UC-WOR-01",
+          "fn-uc--UC-AUTH-11",
+          "fn-uc--UC-AUTH-25",
+          "fn-uc--UC-AUTH-24",
+          "fn-uc--UC-AUTO-02",
+          "fn-uc--UC-AUTO-03",
+          "fn-uc--UC-CON-11",
+          "fn-uc--UC-CON-12",
+          "fn-uc--UC-REP-11",
+          "fn-uc--UC-REP-13",
+          "fn-uc--UC-REP-14",
+          "fn-uc--UC-CON-04",
+          "fn-uc--UC-REP-02",
+          "fn-uc--UC-REP-03",
+          "fn-uc--UC-REP-12",
+          "fn-uc--UC-MEM-05",
+          "fn-uc--UC-REP-16",
+          "fn-uc--UC-MEM-06",
+          "fn-uc--UC-CON-02",
+          "fn-uc--UC-GOA-12",
+          "fn-uc--UC-GOA-13",
+          "fn-uc--UC-MEM-10",
+          "fn-uc--UC-GOA-04",
+          "fn-uc--UC-OWN-15",
+          "fn-uc--UC-OTH-09",
+          "fn-uc--UC-OWN-02",
+          "fn-uc--UC-REP-28",
+          "fn-uc--UC-CONN-12",
+          "fn-uc--UC-CONN-13",
+          "fn-uc--UC-AUT2-09",
+          "fn-uc--UC-AUT-19",
+          "fn-uc--UC-REP-01",
+          "fn-uc--UC-CON-01",
+          "fn-uc--UC-CONN-16"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-4",
+        "title": "Business Rules",
+        "pages": [
+          "fn-rules--cap-d0941e68",
+          "fn-rules--cap-d5724cc0",
+          "fn-rules--cap-323e93ee",
+          "fn-rules--cap-5fb87755",
+          "fn-rules--cap-f165507e",
+          "fn-rules--cap-9056fbe1",
+          "fn-rules--cap-3f0d8680",
+          "fn-rules--cap-863f9963",
+          "fn-rules--cap-3be06f84",
+          "fn-rules--cap-fc749882",
+          "fn-rules--cap-76e1076d",
+          "fn-rules--cap-2cba8aae",
+          "fn-rules--cap-6ca3832b",
+          "fn-rules--cap-10e20e47",
+          "fn-rules--cap-262f19d2",
+          "fn-rules--cap-ac507a41",
+          "fn-rules--cap-f32c4c08",
+          "fn-rules--cap-1867d346",
+          "fn-rules--cap-d2248c61",
+          "fn-rules--cap-4a5a0a8e",
+          "fn-rules--cap-a5615052",
+          "fn-rules--cap-cb91648b",
+          "fn-rules--cap-5762cd69",
+          "fn-rules--cap-993b77b9",
+          "fn-rules--cap-eeecd959",
+          "fn-rules--cap-gen"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-5",
+        "title": "Lifecycles",
+        "pages": [
+          "fn-lifecycle--AccountDeletionOperation-status",
+          "fn-lifecycle--AccountDeletionOperation-phase",
+          "fn-lifecycle--AgentApproval",
+          "fn-lifecycle--AgentEffect",
+          "fn-lifecycle--AgentEvidenceCleanup",
+          "fn-lifecycle--AgentRun",
+          "fn-lifecycle--AgentToolCall",
+          "fn-lifecycle--AutomationTrigger",
+          "fn-lifecycle--ChatTodo",
+          "fn-lifecycle--CollectionRequestRead",
+          "fn-lifecycle--CollectionState",
+          "fn-lifecycle--CollectionStateUpdate",
+          "fn-lifecycle--ConnectorManagedCredential",
+          "fn-lifecycle--ConnectorProvisioning-transition_phase",
+          "fn-lifecycle--ConnectorProvisioning-state",
+          "fn-lifecycle--ContentTranslation",
+          "fn-lifecycle--DailyBrief-status",
+          "fn-lifecycle--DailyBrief-evidence_capture_status",
+          "fn-lifecycle--Document",
+          "fn-lifecycle--EntityExtractionWork",
+          "fn-lifecycle--EventOutbox",
+          "fn-lifecycle--GithubOAuthCoordinator",
+          "fn-lifecycle--GithubOAuthOperation",
+          "fn-lifecycle--GithubWebhookOutbox",
+          "fn-lifecycle--Goal",
+          "fn-lifecycle--GraphMapping-status",
+          "fn-lifecycle--GraphMapping-canonical_state",
+          "fn-lifecycle--GraphMapping-external_state",
+          "fn-lifecycle--GraphOperation-status",
+          "fn-lifecycle--GraphOperation-phase",
+          "fn-lifecycle--GraphReconcileRun",
+          "fn-lifecycle--IngestionRun",
+          "fn-lifecycle--IngestionStage",
+          "fn-lifecycle--LiveMapTerms",
+          "fn-lifecycle--Memory",
+          "fn-lifecycle--MemoryCandidate",
+          "fn-lifecycle--Owner",
+          "fn-lifecycle--ResponseRun",
+          "fn-lifecycle--Source",
+          "fn-lifecycle--SourcePurgeOperation-documents_status",
+          "fn-lifecycle--SourcePurgeOperation-memory_status",
+          "fn-lifecycle--SourcePurgeOperation-status",
+          "fn-lifecycle--Task",
+          "fn-lifecycle--TimelineExtractionWork",
+          "fn-lifecycle--automation_run_actions",
+          "fn-lifecycle--data.entity:ConnectorRestCredential",
+          "fn-lifecycle--data.entity:IndexGeneration",
+          "fn-lifecycle--data.entity:RemoteHeavyGuard",
+          "fn-lifecycle--data.entity:SearchIndexItem",
+          "fn-lifecycle--entity:BrowserReadJob"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-6",
+        "title": "Test Scenarios",
+        "pages": [
+          "fn-tests--cap-d0941e68",
+          "fn-tests--cap-d5724cc0",
+          "fn-tests--cap-323e93ee",
+          "fn-tests--cap-5fb87755",
+          "fn-tests--cap-f165507e",
+          "fn-tests--cap-9056fbe1",
+          "fn-tests--cap-3f0d8680",
+          "fn-tests--cap-863f9963",
+          "fn-tests--cap-3be06f84",
+          "fn-tests--cap-fc749882",
+          "fn-tests--cap-76e1076d",
+          "fn-tests--cap-2cba8aae",
+          "fn-tests--cap-6ca3832b",
+          "fn-tests--cap-10e20e47",
+          "fn-tests--cap-262f19d2",
+          "fn-tests--cap-ac507a41",
+          "fn-tests--cap-f32c4c08",
+          "fn-tests--cap-1867d346",
+          "fn-tests--cap-d2248c61",
+          "fn-tests--cap-4a5a0a8e",
+          "fn-tests--cap-a5615052",
+          "fn-tests--cap-cb91648b",
+          "fn-tests--cap-5762cd69",
+          "fn-tests--cap-993b77b9",
+          "fn-tests--cap-eeecd959"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-7",
+        "title": "Open Questions",
+        "pages": [
+          "fn-open-questions"
+        ],
+        "subsections": null
+      }
+    ],
+    "rootSections": [
+      "section-1",
+      "section-2",
+      "section-3",
+      "section-4",
+      "section-5",
+      "section-6",
+      "section-7"
+    ]
+  },
+  "name": "RadteamBaoDA/Umwelt-OS"
+}

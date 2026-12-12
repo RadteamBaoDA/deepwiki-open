@@ -1,0 +1,144 @@
+{
+  "wiki": "slice14-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 209455,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 918,
+    "no_range": 112,
+    "range_ok": 806,
+    "with_names": 41,
+    "names_supported": 38
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.878,
+    "names_supported": 0.9268
+  },
+  "problems": [
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/deletion_routes.py:126-126",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "AccountDeletionOperation",
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-account",
+      "cite": "apps/web/src/modules/account/preferences-dialog.tsx:75-105",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account",
+        "api",
+        "apps",
+        "deletion",
+        "modules",
+        "src",
+        "web"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-tasks",
+      "cite": "apps/web/src/modules/tasks/api.ts:29-29",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "fetchTasks"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 214
+    },
+    "overview": {
+      "citations": 43,
+      "no_range": 6,
+      "range_ok": 37,
+      "chars": 9988
+    },
+    "index--architecture": {
+      "chars": 214
+    },
+    "architecture": {
+      "citations": 201,
+      "no_range": 13,
+      "range_ok": 188,
+      "with_names": 10,
+      "names_supported": 10,
+      "chars": 39269
+    },
+    "index--components": {
+      "chars": 1299
+    },
+    "component--core-auth": {
+      "citations": 131,
+      "no_range": 18,
+      "range_ok": 113,
+      "with_names": 7,
+      "names_supported": 6,
+      "chars": 29192
+    },
+    "component--modules-goals": {
+      "citations": 107,
+      "no_range": 9,
+      "range_ok": 98,
+      "with_names": 12,
+      "names_supported": 12,
+      "chars": 24533
+    },
+    "component--modules-tasks": {
+      "citations": 105,
+      "no_range": 9,
+      "range_ok": 96,
+      "chars": 25719
+    },
+    "component--apps-web-modules-account": {
+      "citations": 53,
+      "no_range": 13,
+      "range_ok": 40,
+      "with_names": 1,
+      "chars": 15516
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 77,
+      "no_range": 14,
+      "range_ok": 63,
+      "with_names": 6,
+      "names_supported": 6,
+      "chars": 18087
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 55,
+      "no_range": 8,
+      "range_ok": 47,
+      "with_names": 5,
+      "names_supported": 4,
+      "chars": 14028
+    },
+    "index--flows": {
+      "chars": 226
+    },
+    "key_flows": {
+      "citations": 116,
+      "no_range": 15,
+      "range_ok": 101,
+      "chars": 24506
+    },
+    "index--operations": {
+      "chars": 163
+    },
+    "configuration": {
+      "citations": 30,
+      "no_range": 7,
+      "range_ok": 23,
+      "chars": 6501
+    }
+  }
+}

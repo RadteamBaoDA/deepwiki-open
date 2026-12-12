@@ -1,0 +1,244 @@
+{
+  "wiki": "slice4-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 225929,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 980,
+    "no_range": 121,
+    "range_ok": 859,
+    "with_names": 77,
+    "names_supported": 63
+  },
+  "distinct_cited_files": 68,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8765,
+    "names_supported": 0.8182
+  },
+  "problems": [
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:1240-1251",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "list_deadlines_within"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/schemas.py:37-37",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalCreate"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/schemas.py:40-40",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalCreate"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:548-549",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalCreate",
+        "create_goal"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:550-551",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalCreate",
+        "create_goal"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:737-738",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "ValueError",
+        "active",
+        "require_active_goal_link"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:239-240",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "limit",
+        "validate_export_fences"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:247-250",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "limit",
+        "validate_export_fences"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/tasks/public.py:240-243",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "limit",
+        "validate_export_fences"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/schemas.py:249-249",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "limit",
+        "validate_export_fences"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/schemas.py:250-250",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "limit",
+        "validate_export_fences"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/schemas.py:261-261",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "limit",
+        "validate_export_fences"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/schemas.py:262-262",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "limit",
+        "validate_export_fences"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/schemas.py:263-263",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "limit",
+        "validate_export_fences"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 263
+    },
+    "overview": {
+      "citations": 105,
+      "no_range": 10,
+      "range_ok": 95,
+      "chars": 22358
+    },
+    "index--architecture": {
+      "chars": 269
+    },
+    "architecture": {
+      "citations": 170,
+      "no_range": 14,
+      "range_ok": 156,
+      "with_names": 1,
+      "names_supported": 1,
+      "chars": 36156
+    },
+    "index--components": {
+      "chars": 1503
+    },
+    "component--core-auth": {
+      "citations": 136,
+      "no_range": 18,
+      "range_ok": 118,
+      "chars": 29620
+    },
+    "component--modules-goals": {
+      "citations": 128,
+      "no_range": 9,
+      "range_ok": 119,
+      "with_names": 55,
+      "names_supported": 41,
+      "chars": 24930
+    },
+    "component--modules-tasks": {
+      "citations": 98,
+      "no_range": 9,
+      "range_ok": 89,
+      "with_names": 5,
+      "names_supported": 5,
+      "chars": 23117
+    },
+    "component--apps-web-modules-account": {
+      "citations": 60,
+      "no_range": 12,
+      "range_ok": 48,
+      "chars": 17916
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 76,
+      "no_range": 12,
+      "range_ok": 64,
+      "with_names": 8,
+      "names_supported": 8,
+      "chars": 18785
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 48,
+      "no_range": 9,
+      "range_ok": 39,
+      "chars": 14013
+    },
+    "index--flows": {
+      "chars": 249
+    },
+    "key_flows": {
+      "citations": 125,
+      "no_range": 18,
+      "range_ok": 107,
+      "with_names": 8,
+      "names_supported": 8,
+      "chars": 29797
+    },
+    "index--operations": {
+      "chars": 173
+    },
+    "configuration": {
+      "citations": 34,
+      "no_range": 10,
+      "range_ok": 24,
+      "chars": 6780
+    }
+  }
+}

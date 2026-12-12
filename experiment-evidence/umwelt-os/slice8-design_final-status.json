@@ -1,0 +1,376 @@
+{
+  "id": "github_RadteamBaoDA_Umwelt-OS",
+  "owner": "RadteamBaoDA",
+  "repo": "Umwelt-OS",
+  "repo_type": "github",
+  "language": "en",
+  "status": "completed",
+  "pages_done": 15,
+  "pages_total": 15,
+  "current_page_ids": [],
+  "error": null,
+  "submitted_at": 1796973028536,
+  "wiki_structure": {
+    "id": "wiki",
+    "title": "Umwelt-OS",
+    "description": "Owner-scoped platform for managing goals and tasks, with a web UI for viewing, creating, editing, and deleting them, AI-proposed goal plan acceptance, account settings, and an authentication and account-lifecycle layer. The text does not describe the apps/web component's function beyond it being a user-interface component.",
+    "pages": [
+      {
+        "id": "index--overview",
+        "title": "Overview",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "overview",
+        "title": "Platform Overview",
+        "content": "",
+        "filePaths": [
+          "modules/goals/public.py",
+          "modules/goals/routes.py",
+          "modules/tasks/routes.py",
+          "modules/tasks/public.py",
+          "core/auth/routes.py",
+          "core/auth/dependencies.py",
+          "core/auth/deletion_routes.py",
+          "core/auth/deletion_worker.py",
+          "core/auth/deletion_cleanup.py",
+          "apps/web/src/modules/goals/goal-detail.tsx",
+          "apps/web/src/modules/goals/proposal-review.tsx",
+          "apps/web/src/modules/account/account-deletion.tsx"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "architecture"
+        ]
+      },
+      {
+        "id": "index--architecture",
+        "title": "Architecture",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "architecture",
+        "title": "Architecture",
+        "content": "",
+        "filePaths": [
+          "modules/goals/public.py",
+          "modules/tasks/public.py",
+          "core/auth/public.py",
+          "core/auth/dependencies.py",
+          "modules/goals/routes.py",
+          "modules/tasks/routes.py",
+          "modules/goals/models.py",
+          "modules/tasks/models.py",
+          "core/auth/models.py",
+          "modules/goals/descriptor.py",
+          "modules/tasks/descriptor.py",
+          "modules/goals/erasure.py",
+          "modules/tasks/erasure.py",
+          "core/auth/deletion_cleanup.py",
+          "apps/web/src/modules/goals/api.ts",
+          "apps/web/src/modules/tasks/api.ts"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "overview"
+        ]
+      },
+      {
+        "id": "index--components",
+        "title": "Components",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "component--core-auth",
+        "title": "Core Auth Package (core/auth)",
+        "content": "",
+        "filePaths": [
+          "core/auth/routes.py",
+          "core/auth/dependencies.py",
+          "core/auth/public.py",
+          "core/auth/deletion_cleanup.py",
+          "core/auth/deletion_service.py",
+          "core/auth/deletion_routes.py",
+          "core/auth/deletion_worker.py",
+          "core/auth/deletion_auxiliary.py",
+          "core/auth/schemas.py",
+          "core/auth/models.py",
+          "core/auth/recovery.py",
+          "core/auth/deletion_models.py",
+          "core/auth/deletion_schemas.py",
+          "core/auth/google_schemas.py",
+          "core/auth/service.py",
+          "core/auth/google.py",
+          "core/auth/erasure_contracts.py",
+          "core/auth/__init__.py"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "key_flows",
+          "architecture",
+          "overview",
+          "configuration"
+        ]
+      },
+      {
+        "id": "component--modules-goals",
+        "title": "Goals Module (modules/goals)",
+        "content": "",
+        "filePaths": [
+          "modules/goals/public.py",
+          "modules/goals/routes.py",
+          "modules/goals/tools.py",
+          "modules/goals/seed.py",
+          "modules/goals/schemas.py",
+          "modules/goals/models.py",
+          "modules/goals/descriptor.py",
+          "modules/goals/erasure.py",
+          "modules/goals/__init__.py"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "key_flows",
+          "architecture",
+          "overview",
+          "component--modules-tasks",
+          "configuration"
+        ]
+      },
+      {
+        "id": "component--modules-tasks",
+        "title": "Tasks Module (modules/tasks)",
+        "content": "",
+        "filePaths": [
+          "modules/tasks/public.py",
+          "modules/tasks/routes.py",
+          "modules/tasks/seed.py",
+          "modules/tasks/tools.py",
+          "modules/tasks/schemas.py",
+          "modules/tasks/models.py",
+          "modules/tasks/descriptor.py",
+          "modules/tasks/erasure.py",
+          "modules/tasks/__init__.py"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "key_flows",
+          "architecture",
+          "overview",
+          "component--modules-goals",
+          "component--apps-web-modules-tasks"
+        ]
+      },
+      {
+        "id": "component--apps-web-modules-account",
+        "title": "Web Account Feature (apps/web/modules/account)",
+        "content": "",
+        "filePaths": [
+          "apps/web/src/modules/account/preferences-dialog.tsx",
+          "apps/web/src/modules/account/change-password-dialog.tsx",
+          "apps/web/src/modules/account/deletion-api.ts",
+          "apps/web/src/modules/account/account-deletion.tsx",
+          "apps/web/src/modules/account/google-link.tsx",
+          "apps/web/src/modules/account/user-menu.tsx",
+          "apps/web/src/modules/account/deletion-status.tsx",
+          "apps/web/src/modules/account/appearance-control.tsx",
+          "apps/web/src/modules/account/skin-picker.css",
+          "apps/web/src/modules/account/skin-picker.tsx",
+          "apps/web/src/modules/account/accent-picker.tsx",
+          "apps/web/src/modules/account/index.ts"
+        ],
+        "importance": "medium",
+        "relatedPages": [
+          "architecture",
+          "key_flows",
+          "configuration",
+          "overview"
+        ]
+      },
+      {
+        "id": "component--apps-web-modules-goals",
+        "title": "Web Goals Feature (apps/web/modules/goals)",
+        "content": "",
+        "filePaths": [
+          "apps/web/src/modules/goals/goal-detail.tsx",
+          "apps/web/src/modules/goals/proposal-review.tsx",
+          "apps/web/src/modules/goals/api.ts",
+          "apps/web/src/modules/goals/goal-form.tsx",
+          "apps/web/src/modules/goals/goal-current-review.tsx",
+          "apps/web/src/modules/goals/goal-progress-bar.ts",
+          "apps/web/src/modules/goals/goal-list.tsx",
+          "apps/web/src/modules/goals/types.ts",
+          "apps/web/src/modules/goals/goal-skin.css",
+          "apps/web/src/modules/goals/index.ts",
+          "apps/web/src/modules/goals/public-api.ts"
+        ],
+        "importance": "medium",
+        "relatedPages": [
+          "architecture",
+          "key_flows",
+          "configuration",
+          "overview"
+        ]
+      },
+      {
+        "id": "component--apps-web-modules-tasks",
+        "title": "Web Tasks Feature (apps/web/modules/tasks)",
+        "content": "",
+        "filePaths": [
+          "apps/web/src/modules/tasks/api.ts",
+          "apps/web/src/modules/tasks/task-form.tsx",
+          "apps/web/src/modules/tasks/types.ts",
+          "apps/web/src/modules/tasks/task-list.tsx",
+          "apps/web/src/modules/tasks/task-detail.tsx",
+          "apps/web/src/modules/tasks/due-label.ts",
+          "apps/web/src/modules/tasks/index.ts",
+          "apps/web/src/modules/tasks/public-api.ts"
+        ],
+        "importance": "medium",
+        "relatedPages": [
+          "architecture",
+          "key_flows",
+          "component--modules-tasks",
+          "configuration",
+          "overview"
+        ]
+      },
+      {
+        "id": "index--flows",
+        "title": "Flows",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "key_flows",
+        "title": "Key Flows",
+        "content": "",
+        "filePaths": [
+          "modules/goals/public.py",
+          "core/auth/routes.py",
+          "modules/tasks/public.py",
+          "core/auth/dependencies.py",
+          "core/auth/public.py",
+          "modules/goals/routes.py",
+          "modules/tasks/routes.py",
+          "apps/web/src/modules/goals/proposal-review.tsx",
+          "core/auth/deletion_routes.py",
+          "core/auth/deletion_cleanup.py",
+          "core/auth/deletion_service.py",
+          "core/auth/deletion_worker.py",
+          "apps/web/src/modules/account/deletion-api.ts",
+          "apps/web/src/modules/account/deletion-status.tsx"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "configuration"
+        ]
+      },
+      {
+        "id": "index--operations",
+        "title": "Operations",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "configuration",
+        "title": "Configuration",
+        "content": "",
+        "filePaths": [
+          "core/auth/dependencies.py",
+          "core/auth/deletion_routes.py",
+          "modules/goals/descriptor.py",
+          "modules/tasks/descriptor.py",
+          "modules/goals/erasure.py",
+          "modules/tasks/erasure.py",
+          "modules/goals/routes.py",
+          "modules/tasks/routes.py",
+          "core/auth/service.py",
+          "core/auth/google.py",
+          "core/auth/deletion_cleanup.py",
+          "core/auth/deletion_service.py",
+          "core/auth/deletion_worker.py",
+          "core/auth/deletion_auxiliary.py",
+          "modules/goals/tools.py",
+          "modules/tasks/tools.py"
+        ],
+        "importance": "medium",
+        "relatedPages": [
+          "key_flows"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Overview",
+        "pages": [
+          "index--overview",
+          "overview"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-2",
+        "title": "Architecture",
+        "pages": [
+          "index--architecture",
+          "architecture"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-3",
+        "title": "Components",
+        "pages": [
+          "index--components",
+          "component--core-auth",
+          "component--modules-goals",
+          "component--modules-tasks",
+          "component--apps-web-modules-account",
+          "component--apps-web-modules-goals",
+          "component--apps-web-modules-tasks"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-4",
+        "title": "Flows",
+        "pages": [
+          "index--flows",
+          "key_flows"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-5",
+        "title": "Operations",
+        "pages": [
+          "index--operations",
+          "configuration"
+        ],
+        "subsections": null
+      }
+    ],
+    "rootSections": [
+      "section-1",
+      "section-2",
+      "section-3",
+      "section-4",
+      "section-5"
+    ]
+  },
+  "name": "RadteamBaoDA/Umwelt-OS"
+}

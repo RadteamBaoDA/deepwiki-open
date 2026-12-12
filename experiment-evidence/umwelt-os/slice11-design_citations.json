@@ -1,0 +1,252 @@
+{
+  "wiki": "slice11-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 195945,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 799,
+    "no_range": 118,
+    "range_ok": 681,
+    "with_names": 83,
+    "names_supported": 68
+  },
+  "distinct_cited_files": 68,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8523,
+    "names_supported": 0.8193
+  },
+  "problems": [
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/routes.py:414-414",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "AuthSession",
+        "Owner",
+        "_login_verify"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/deletion_worker.py:123-152",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/deletion_cleanup.py:115-151",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/deletion_worker.py:182-195",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "Owner",
+        "recover_account_deletions",
+        "recover_bootstrap_account_in_uow"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:690-691",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "MAX_REVISION",
+        "expected_revision",
+        "status",
+        "title",
+        "update_goal"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:737-738",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "active",
+        "get_goal",
+        "require_active_goal_link"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:400-401",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_goal",
+        "lock_owned_goal_links",
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:432-433",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_goal",
+        "lock_owned_goal_links",
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:449-450",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_goal",
+        "lock_owned_goal_links",
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:497-498",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_goal",
+        "lock_owned_goal_links",
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:529-534",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_goal",
+        "lock_owned_goal_links",
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:905-906",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:919-925",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds"
+      ]
+    },
+    {
+      "page": "component--modules-goals",
+      "cite": "modules/goals/public.py:930-938",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-tasks",
+      "cite": "apps/web/src/modules/tasks/task-form.tsx:284-289",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskForm"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 210
+    },
+    "overview": {
+      "citations": 54,
+      "no_range": 9,
+      "range_ok": 45,
+      "with_names": 1,
+      "names_supported": 1,
+      "chars": 12591
+    },
+    "index--architecture": {
+      "chars": 318
+    },
+    "architecture": {
+      "citations": 139,
+      "no_range": 13,
+      "range_ok": 126,
+      "chars": 31584
+    },
+    "index--components": {
+      "chars": 1432
+    },
+    "component--core-auth": {
+      "citations": 119,
+      "no_range": 18,
+      "range_ok": 101,
+      "with_names": 17,
+      "names_supported": 13,
+      "chars": 25776
+    },
+    "component--modules-goals": {
+      "citations": 93,
+      "no_range": 9,
+      "range_ok": 84,
+      "with_names": 36,
+      "names_supported": 26,
+      "chars": 22919
+    },
+    "component--modules-tasks": {
+      "citations": 95,
+      "no_range": 9,
+      "range_ok": 86,
+      "chars": 24658
+    },
+    "component--apps-web-modules-account": {
+      "citations": 45,
+      "no_range": 12,
+      "range_ok": 33,
+      "chars": 13913
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 56,
+      "no_range": 11,
+      "range_ok": 45,
+      "chars": 15988
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 40,
+      "no_range": 9,
+      "range_ok": 31,
+      "with_names": 13,
+      "names_supported": 12,
+      "chars": 11649
+    },
+    "index--flows": {
+      "chars": 193
+    },
+    "key_flows": {
+      "citations": 111,
+      "no_range": 15,
+      "range_ok": 96,
+      "chars": 26216
+    },
+    "index--operations": {
+      "chars": 162
+    },
+    "configuration": {
+      "citations": 47,
+      "no_range": 13,
+      "range_ok": 34,
+      "with_names": 16,
+      "names_supported": 16,
+      "chars": 8336
+    }
+  }
+}

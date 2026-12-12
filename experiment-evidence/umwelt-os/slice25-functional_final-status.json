@@ -1,0 +1,585 @@
+{
+  "id": "github_RadteamBaoDA_Umwelt-OS",
+  "owner": "RadteamBaoDA",
+  "repo": "Umwelt-OS",
+  "repo_type": "github",
+  "language": "en",
+  "status": "completed",
+  "pages_done": 56,
+  "pages_total": 56,
+  "current_page_ids": [],
+  "error": null,
+  "submitted_at": 1797002442263,
+  "wiki_structure": {
+    "id": "wiki",
+    "title": "Umwelt-OS",
+    "description": "The system lets signed-in users create, update, and track goals and tasks, and review and accept AI-proposed goal plans [C1]. It also provides Google or password sign-in, session management, and account settings with account deletion [C2][C3].",
+    "pages": [
+      {
+        "id": "fn-overview",
+        "title": "System Overview",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-3f0d8680",
+        "title": "Goal and task management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-fc749882",
+        "title": "Account sign-in and session management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-b5c9ffed",
+        "title": "Account deletion and erasure",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-0a5fe730",
+        "title": "Google sign-in and identity linking",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-9056fbe1",
+        "title": "Owner bootstrap and authentication",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-d0941e68",
+        "title": "Account and preferences management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-e4115d2f",
+        "title": "Authentication and session management",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-feature--cap-gen",
+        "title": "General functions",
+        "content": "",
+        "filePaths": [],
+        "importance": "high",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-08",
+        "title": "UC-AUT-08: Revoke another account session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-ACC-03",
+        "title": "UC-ACC-03: Preview account deletion effects",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-ACC-02",
+        "title": "UC-ACC-02: Check account deletion status",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-01",
+        "title": "UC-AUTH-01: Issue CSRF token",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOO-01",
+        "title": "UC-GOO-01: GET /api/v1/auth/google/callback Google Sign-In Link",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-03",
+        "title": "UC-AUT-03: Check Google sign-in status",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-01",
+        "title": "UC-AUT-01: Check sign-in session status",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUTH-02",
+        "title": "UC-AUTH-02: Check signed-in session status",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-02",
+        "title": "UC-OWN-02: Check owner account setup status",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-02",
+        "title": "UC-AUT-02: POST /api/v1/auth/google/start Sign-In Session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOO-02",
+        "title": "UC-GOO-02: Unlink Google sign-in from account",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-04",
+        "title": "UC-AUT-04: Sign in with a password",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-05",
+        "title": "UC-AUT-05: Sign out of the current session",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-06",
+        "title": "UC-AUT-06: Reauthenticate account owner with password",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-AUT-07",
+        "title": "UC-AUT-07: Revoke other sign-in sessions",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-01",
+        "title": "UC-OWN-01: Set up first owner account",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-ACC-04",
+        "title": "UC-ACC-04: Process scheduled account deletions",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-04",
+        "title": "UC-GOA-04: Delete goal",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-05",
+        "title": "UC-GOA-05: Delete task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-06",
+        "title": "UC-GOA-06: Update goal",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-07",
+        "title": "UC-GOA-07: Mark task state",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-08",
+        "title": "UC-GOA-08: Update task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-ACC-01",
+        "title": "UC-ACC-01: Accept account deletion",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OWN-03",
+        "title": "UC-OWN-03: Change Account Owner password",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-02",
+        "title": "UC-GOA-02: Create goal",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-01",
+        "title": "UC-GOA-01: Accept plan Goal",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-GOA-03",
+        "title": "UC-GOA-03: Create task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-uc--UC-OTH-01",
+        "title": "UC-OTH-01: Save user preferences",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-3f0d8680",
+        "title": "Business Rules: Goal and task management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-fc749882",
+        "title": "Business Rules: Account sign-in and session management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-b5c9ffed",
+        "title": "Business Rules: Account deletion and erasure",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-0a5fe730",
+        "title": "Business Rules: Google sign-in and identity linking",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-9056fbe1",
+        "title": "Business Rules: Owner bootstrap and authentication",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-rules--cap-gen",
+        "title": "Business Rules: General functions",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AccountDeletionOperation-status",
+        "title": "Lifecycle: Account Deletion Request (status)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--AccountDeletionOperation-phase",
+        "title": "Lifecycle: Account Deletion Request (phase)",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--Goal",
+        "title": "Lifecycle: Goal",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--Owner",
+        "title": "Lifecycle: Account Owner",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-lifecycle--Task",
+        "title": "Lifecycle: Task",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-3f0d8680",
+        "title": "Test Scenarios: Goal and task management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-fc749882",
+        "title": "Test Scenarios: Account sign-in and session management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-b5c9ffed",
+        "title": "Test Scenarios: Account deletion and erasure",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-0a5fe730",
+        "title": "Test Scenarios: Google sign-in and identity linking",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-9056fbe1",
+        "title": "Test Scenarios: Owner bootstrap and authentication",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-d0941e68",
+        "title": "Test Scenarios: Account and preferences management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-tests--cap-e4115d2f",
+        "title": "Test Scenarios: Authentication and session management",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      },
+      {
+        "id": "fn-open-questions",
+        "title": "Open Questions",
+        "content": "",
+        "filePaths": [],
+        "importance": "medium",
+        "relatedPages": []
+      }
+    ],
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "System",
+        "pages": [
+          "fn-overview"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-2",
+        "title": "Features",
+        "pages": [
+          "fn-feature--cap-3f0d8680",
+          "fn-feature--cap-fc749882",
+          "fn-feature--cap-b5c9ffed",
+          "fn-feature--cap-0a5fe730",
+          "fn-feature--cap-9056fbe1",
+          "fn-feature--cap-d0941e68",
+          "fn-feature--cap-e4115d2f",
+          "fn-feature--cap-gen"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-3",
+        "title": "Use Cases",
+        "pages": [
+          "fn-uc--UC-AUT-08",
+          "fn-uc--UC-ACC-03",
+          "fn-uc--UC-ACC-02",
+          "fn-uc--UC-AUTH-01",
+          "fn-uc--UC-GOO-01",
+          "fn-uc--UC-AUT-03",
+          "fn-uc--UC-AUT-01",
+          "fn-uc--UC-AUTH-02",
+          "fn-uc--UC-OWN-02",
+          "fn-uc--UC-AUT-02",
+          "fn-uc--UC-GOO-02",
+          "fn-uc--UC-AUT-04",
+          "fn-uc--UC-AUT-05",
+          "fn-uc--UC-AUT-06",
+          "fn-uc--UC-AUT-07",
+          "fn-uc--UC-OWN-01",
+          "fn-uc--UC-ACC-04",
+          "fn-uc--UC-GOA-04",
+          "fn-uc--UC-GOA-05",
+          "fn-uc--UC-GOA-06",
+          "fn-uc--UC-GOA-07",
+          "fn-uc--UC-GOA-08",
+          "fn-uc--UC-ACC-01",
+          "fn-uc--UC-OWN-03",
+          "fn-uc--UC-GOA-02",
+          "fn-uc--UC-GOA-01",
+          "fn-uc--UC-GOA-03",
+          "fn-uc--UC-OTH-01"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-4",
+        "title": "Business Rules",
+        "pages": [
+          "fn-rules--cap-3f0d8680",
+          "fn-rules--cap-fc749882",
+          "fn-rules--cap-b5c9ffed",
+          "fn-rules--cap-0a5fe730",
+          "fn-rules--cap-9056fbe1",
+          "fn-rules--cap-gen"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-5",
+        "title": "Lifecycles",
+        "pages": [
+          "fn-lifecycle--AccountDeletionOperation-status",
+          "fn-lifecycle--AccountDeletionOperation-phase",
+          "fn-lifecycle--Goal",
+          "fn-lifecycle--Owner",
+          "fn-lifecycle--Task"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-6",
+        "title": "Test Scenarios",
+        "pages": [
+          "fn-tests--cap-3f0d8680",
+          "fn-tests--cap-fc749882",
+          "fn-tests--cap-b5c9ffed",
+          "fn-tests--cap-0a5fe730",
+          "fn-tests--cap-9056fbe1",
+          "fn-tests--cap-d0941e68",
+          "fn-tests--cap-e4115d2f"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-7",
+        "title": "Open Questions",
+        "pages": [
+          "fn-open-questions"
+        ],
+        "subsections": null
+      }
+    ],
+    "rootSections": [
+      "section-1",
+      "section-2",
+      "section-3",
+      "section-4",
+      "section-5",
+      "section-6",
+      "section-7"
+    ]
+  },
+  "name": "RadteamBaoDA/Umwelt-OS"
+}

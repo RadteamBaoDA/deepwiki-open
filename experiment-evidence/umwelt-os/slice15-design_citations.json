@@ -1,0 +1,139 @@
+{
+  "wiki": "slice15-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 204845,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 867,
+    "no_range": 112,
+    "range_ok": 755,
+    "with_names": 78,
+    "names_supported": 75
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8708,
+    "names_supported": 0.9615
+  },
+  "problems": [
+    {
+      "page": "component--modules-tasks",
+      "cite": "modules/tasks/__init__.py:1-1",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "__init__",
+        "modules",
+        "tasks"
+      ]
+    },
+    {
+      "page": "key_flows",
+      "cite": "modules/tasks/public.py:443-443",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "Task",
+        "create_task_in_uow"
+      ]
+    },
+    {
+      "page": "key_flows",
+      "cite": "modules/goals/public.py:1240-1251",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "list_deadlines_within"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 227
+    },
+    "overview": {
+      "citations": 69,
+      "no_range": 9,
+      "range_ok": 60,
+      "with_names": 10,
+      "names_supported": 10,
+      "chars": 15440
+    },
+    "index--architecture": {
+      "chars": 340
+    },
+    "architecture": {
+      "citations": 173,
+      "no_range": 15,
+      "range_ok": 158,
+      "chars": 34101
+    },
+    "index--components": {
+      "chars": 1583
+    },
+    "component--core-auth": {
+      "citations": 142,
+      "no_range": 18,
+      "range_ok": 124,
+      "with_names": 18,
+      "names_supported": 18,
+      "chars": 30615
+    },
+    "component--modules-goals": {
+      "citations": 90,
+      "no_range": 10,
+      "range_ok": 80,
+      "chars": 22184
+    },
+    "component--modules-tasks": {
+      "citations": 86,
+      "no_range": 9,
+      "range_ok": 77,
+      "with_names": 12,
+      "names_supported": 11,
+      "chars": 21674
+    },
+    "component--apps-web-modules-account": {
+      "citations": 45,
+      "no_range": 12,
+      "range_ok": 33,
+      "chars": 13652
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 81,
+      "no_range": 11,
+      "range_ok": 70,
+      "chars": 18987
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 52,
+      "no_range": 8,
+      "range_ok": 44,
+      "with_names": 5,
+      "names_supported": 5,
+      "chars": 14528
+    },
+    "index--flows": {
+      "chars": 325
+    },
+    "key_flows": {
+      "citations": 101,
+      "no_range": 10,
+      "range_ok": 91,
+      "with_names": 33,
+      "names_supported": 31,
+      "chars": 25354
+    },
+    "index--operations": {
+      "chars": 145
+    },
+    "configuration": {
+      "citations": 28,
+      "no_range": 10,
+      "range_ok": 18,
+      "chars": 5690
+    }
+  }
+}

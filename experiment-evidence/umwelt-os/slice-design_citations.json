@@ -1,0 +1,139 @@
+{
+  "wiki": "slice-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 148317,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 584,
+    "range_ok": 517,
+    "no_range": 67,
+    "with_names": 22,
+    "names_supported": 18
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8853,
+    "names_supported": 0.8182
+  },
+  "problems": [
+    {
+      "page": "component--apps-web-modules-tasks",
+      "cite": "apps/web/src/modules/tasks/types.ts:1-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "apps",
+        "modules",
+        "src",
+        "tasks",
+        "types",
+        "web"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-tasks",
+      "cite": "apps/web/src/modules/tasks/task-list.tsx:275-342",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskList"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-tasks",
+      "cite": "apps/web/src/modules/tasks/task-list.tsx:169-204",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskList"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-tasks",
+      "cite": "apps/web/src/modules/tasks/task-list.tsx:376-434",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskList"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 218
+    },
+    "overview": {
+      "citations": 51,
+      "range_ok": 51,
+      "chars": 15236
+    },
+    "index--architecture": {
+      "chars": 270
+    },
+    "architecture": {
+      "citations": 78,
+      "range_ok": 78,
+      "chars": 18997
+    },
+    "index--components": {
+      "chars": 1345
+    },
+    "component--core-auth": {
+      "citations": 82,
+      "no_range": 18,
+      "range_ok": 64,
+      "chars": 17427
+    },
+    "component--modules-goals": {
+      "citations": 63,
+      "no_range": 9,
+      "range_ok": 54,
+      "chars": 14402
+    },
+    "component--modules-tasks": {
+      "citations": 57,
+      "no_range": 9,
+      "range_ok": 48,
+      "with_names": 5,
+      "names_supported": 5,
+      "chars": 13856
+    },
+    "component--apps-web-modules-account": {
+      "citations": 63,
+      "no_range": 12,
+      "range_ok": 51,
+      "chars": 18511
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 67,
+      "no_range": 11,
+      "range_ok": 56,
+      "chars": 16454
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 88,
+      "no_range": 8,
+      "range_ok": 80,
+      "with_names": 17,
+      "names_supported": 13,
+      "chars": 19562
+    },
+    "index--flows": {
+      "chars": 232
+    },
+    "key_flows": {
+      "citations": 11,
+      "range_ok": 11,
+      "chars": 5426
+    },
+    "index--operations": {
+      "chars": 160
+    },
+    "configuration": {
+      "citations": 24,
+      "range_ok": 24,
+      "chars": 6221
+    }
+  }
+}

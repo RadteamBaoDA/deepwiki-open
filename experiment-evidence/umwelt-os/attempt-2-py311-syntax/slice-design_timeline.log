@@ -1,0 +1,7 @@
+2026-12-09 19:10:26 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-09 19:10:26 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-09 19:10:46 status=pending pages=0/0 elapsed=20s
+2026-12-09 19:16:46 poll error RemoteDisconnected: Remote end closed connection without response
+2026-12-09 19:17:06 task gone (404); checking the cache
+2026-12-09 19:17:06 finished in 400s with status=pending error=None
+2026-12-09 19:17:06 no wiki cache file was written

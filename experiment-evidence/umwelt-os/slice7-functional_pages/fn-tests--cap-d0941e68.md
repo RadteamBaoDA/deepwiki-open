@@ -1,0 +1,16 @@
+# Test Scenarios: Account and preference self-service
+
+> Coverage is estimated from test names.
+
+## UC-OTH-01: Save user preferences
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-OTH-01-01 | use preferences save: main flow [account/preferences-dialog.tsx:408-408](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/apps/web/src/modules/account/preferences-dialog.tsx#L408-L408) | the postconditions hold | — |
+
+## UC-OTH-02: account deletion intro
+
+| Id | Scenario | Expected | Coverage |
+|---|---|---|---|
+| TS-UC-OTH-02-01 | account deletion intro: main flow [account/account-deletion.tsx:52-52](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/apps/web/src/modules/account/account-deletion.tsx#L52-L52) | the postconditions hold | — |
+

@@ -1,0 +1,282 @@
+{
+  "wiki": "v1-baseline_wiki.json",
+  "engine": "v1",
+  "wiki_type": null,
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "citations": 351,
+    "no_range": 119,
+    "range_ok": 205,
+    "bad_range": 27,
+    "chars": 146022,
+    "pages": 15,
+    "with_names": 25,
+    "names_supported": 23
+  },
+  "distinct_cited_files": 181,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 0.8836,
+    "with_line_range": 0.661,
+    "names_supported": 0.92
+  },
+  "problems": [
+    {
+      "page": "page-1",
+      "cite": "modules/knowledge/documents/_deletion.py:1043-1059",
+      "why": "range outside file (1058 lines)"
+    },
+    {
+      "page": "page-2",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-2",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-3",
+      "cite": "modules/knowledge/documents/_evidence.py:267-279",
+      "why": "range outside file (278 lines)"
+    },
+    {
+      "page": "page-3",
+      "cite": "tests/unit/modules/chat/test_retrieval.py:463-485",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "retrieved_evidence"
+      ]
+    },
+    {
+      "page": "page-3",
+      "cite": "modules/connectors/service/github_hints.py:1155-1201",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "SourceRead"
+      ]
+    },
+    {
+      "page": "page-4",
+      "cite": "scripts/importlinter_contracts.py:93-109",
+      "why": "range outside file (108 lines)"
+    },
+    {
+      "page": "page-4",
+      "cite": "scripts/importlinter_contracts.py:93-109",
+      "why": "range outside file (108 lines)"
+    },
+    {
+      "page": "page-4",
+      "cite": "scripts/importlinter_contracts.py:93-109",
+      "why": "range outside file (108 lines)"
+    },
+    {
+      "page": "page-4",
+      "cite": "scripts/importlinter_contracts.py:93-109",
+      "why": "range outside file (108 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "apps/web/src/modules/dashboard/dashboard-page.tsx:671-718",
+      "why": "range outside file (717 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "modules/dashboard/_crud.py:1119-1141",
+      "why": "range outside file (1140 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "apps/web/src/modules/dashboard/gadgets/github-project-gadget.tsx:269-286",
+      "why": "range outside file (285 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "modules/dashboard/_crud.py:1119-1141",
+      "why": "range outside file (1140 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "apps/web/src/modules/dashboard/dashboard-page.tsx:671-718",
+      "why": "range outside file (717 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "apps/web/src/modules/dashboard/gadgets/github-project-gadget.tsx:269-286",
+      "why": "range outside file (285 lines)"
+    },
+    {
+      "page": "page-6",
+      "cite": "modules/agents/_public/traces.py:208-221",
+      "why": "range outside file (220 lines)"
+    },
+    {
+      "page": "page-6",
+      "cite": "modules/agents/_public/budget.py:311-322",
+      "why": "range outside file (321 lines)"
+    },
+    {
+      "page": "page-7",
+      "cite": "modules/knowledge/documents/_evidence.py:267-279",
+      "why": "range outside file (278 lines)"
+    },
+    {
+      "page": "page-7",
+      "cite": "tests/integration/test_p15_search.py:224-233",
+      "why": "range outside file (232 lines)"
+    },
+    {
+      "page": "page-8",
+      "cite": "modules/ingestion/descriptor.py:68-86",
+      "why": "range outside file (85 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/components/ui/pagination.tsx:92-106",
+      "why": "range outside file (105 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/components/ui/pagination.tsx:92-106",
+      "why": "range outside file (105 lines)"
+    },
+    {
+      "page": "page-10",
+      "cite": "modules/translations/inputs.py:88-108",
+      "why": "range outside file (107 lines)"
+    },
+    {
+      "page": "page-14",
+      "cite": "modules/timeline/_export.py:519-536",
+      "why": "range outside file (535 lines)"
+    },
+    {
+      "page": "page-15",
+      "cite": "modules/tools/mcp_repository.py:1170-1183",
+      "why": "range outside file (1182 lines)"
+    }
+  ],
+  "per_page": {
+    "page-1": {
+      "citations": 19,
+      "no_range": 4,
+      "range_ok": 14,
+      "bad_range": 1,
+      "chars": 7602
+    },
+    "page-2": {
+      "citations": 14,
+      "no_range": 8,
+      "range_ok": 4,
+      "bad_range": 2,
+      "chars": 4265
+    },
+    "page-3": {
+      "citations": 45,
+      "no_range": 8,
+      "range_ok": 36,
+      "with_names": 25,
+      "names_supported": 23,
+      "bad_range": 1,
+      "chars": 15031
+    },
+    "page-4": {
+      "citations": 25,
+      "no_range": 8,
+      "range_ok": 13,
+      "bad_range": 4,
+      "chars": 11596
+    },
+    "page-5": {
+      "citations": 33,
+      "no_range": 8,
+      "bad_range": 6,
+      "range_ok": 19,
+      "chars": 12588
+    },
+    "page-6": {
+      "citations": 22,
+      "no_range": 9,
+      "range_ok": 11,
+      "bad_range": 2,
+      "chars": 10192
+    },
+    "page-7": {
+      "citations": 19,
+      "no_range": 8,
+      "range_ok": 9,
+      "bad_range": 2,
+      "chars": 9652
+    },
+    "page-8": {
+      "citations": 28,
+      "no_range": 9,
+      "range_ok": 18,
+      "bad_range": 1,
+      "chars": 12338
+    },
+    "page-9": {
+      "citations": 20,
+      "no_range": 8,
+      "bad_range": 5,
+      "range_ok": 7,
+      "chars": 8706
+    },
+    "page-10": {
+      "citations": 21,
+      "no_range": 8,
+      "range_ok": 12,
+      "bad_range": 1,
+      "chars": 8833
+    },
+    "page-11": {
+      "citations": 21,
+      "no_range": 8,
+      "range_ok": 13,
+      "chars": 9528
+    },
+    "page-12": {
+      "citations": 29,
+      "no_range": 8,
+      "range_ok": 21,
+      "chars": 12119
+    },
+    "page-13": {
+      "citations": 11,
+      "no_range": 8,
+      "range_ok": 3,
+      "chars": 5297
+    },
+    "page-14": {
+      "citations": 17,
+      "no_range": 8,
+      "range_ok": 8,
+      "bad_range": 1,
+      "chars": 7535
+    },
+    "page-15": {
+      "citations": 27,
+      "no_range": 9,
+      "range_ok": 17,
+      "bad_range": 1,
+      "chars": 10740
+    }
+  }
+}

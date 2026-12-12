@@ -1,0 +1,47 @@
+# Business Rules: Workspace Knowledge Graph and Document Management
+
+## Rules
+
+| Class | Rules |
+|---|---|
+| validation | 16 |
+
+| Id | Statement | Class | Enforced at | Flag |
+|---|---|---|---|---|
+| BR-REL-01 | Relationship confidence has a value limit [relationships/schemas.py:32-32](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L32-L32) | validation | api |  |
+| BR-REL-02 | Relationship evidence may contain at most 100 items [relationships/schemas.py:36-36](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L36-L36) [timeline/schemas.py:274-274](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/timeline/schemas.py#L274-L274) | validation | api |  |
+| BR-REL-03 | Language must match the required format [documents/routes.py:258-258](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/routes.py#L258-L258) [providers/media_movie_sources.py:129-129](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/providers/media_movie_sources.py#L129-L129) | validation | api, domain |  |
+| BR-REL-04 | Owner action reason must contain 1 to 300 characters [relationships/routes.py:100-100](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/routes.py#L100-L100) [knowledge/entity-detail-view.tsx:1120-1120](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/apps/web/src/modules/knowledge/entity-detail-view.tsx#L1120-L1120) | validation | api, domain, ui |  |
+| BR-REL-05 | Relationship reason must be between 1 and 300 characters long [relationships/schemas.py:37-37](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L37-L37) | validation | api |  |
+| BR-REL-06 | Reason must be between 1 and 300 characters long [relationships/routes.py:100-100](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/routes.py#L100-L100) [timeline/schemas.py:257-257](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/timeline/schemas.py#L257-L257) | validation | api |  |
+| BR-REL-07 | Relationship reason must be between 1 and 300 characters long [relationships/schemas.py:37-37](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L37-L37) | validation | api |  |
+| BR-REL-08 | Observation query source ids may contain between 1 and 32 items [dashboard/schemas.py:809-809](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/dashboard/schemas.py#L809-L809) [observations/schemas.py:59-59](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/observations/schemas.py#L59-L59) | validation | api |  |
+| BR-REL-09 | Relationship type must be between 1 and 64 characters long [relationships/schemas.py:30-30](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L30-L30) | validation | api |  |
+| BR-REL-10 | Relationship type must be between 1 and 64 characters long [relationships/schemas.py:30-30](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L30-L30) | validation | api |  |
+| BR-REL-11 | Relationship type must match the required format [relationships/schemas.py:30-30](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L30-L30) | validation | api |  |
+| BR-REL-12 | Version_ids must be unique [documents/schemas.py:682-683](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/schemas.py#L682-L683) | validation | api |  |
+| BR-REL-13 | Version ids may contain between 1 and 100 items [documents/schemas.py:676-676](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/schemas.py#L676-L676) | validation | api |  |
+| BR-REL-14 | Version ids may contain between 1 and 100 items [documents/schemas.py:676-676](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/schemas.py#L676-L676) | validation | api |  |
+| BR-REL-15 | Rejected with "version_ids must be unique" when the list of version IDs contains repeated values [documents/schemas.py:682-683](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/schemas.py#L682-L683) | validation | — |  |
+| BR-REL-16 | Rejected with "Relationship not found" when public.remove_relationship returns a falsy result for the session, relationship_id, reason, scope, and the multi workspace enabled setting [relationships/routes.py:104-111](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/routes.py#L104-L111) | validation | — |  |
+
+## Traceability
+
+| Rule | Code |
+|---|---|
+| BR-REL-01 | `RelationshipCreate.confidence (range)` [relationships/schemas.py:32-32](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L32-L32) |
+| BR-REL-02 | `RelationshipCreate.evidence (max_length)`, `evidence (max_length)` [relationships/schemas.py:36-36](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L36-L36) [timeline/schemas.py:274-274](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/timeline/schemas.py#L274-L274) |
+| BR-REL-03 | `language (pattern)` [documents/routes.py:258-258](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/routes.py#L258-L258) [providers/media_movie_sources.py:129-129](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/providers/media_movie_sources.py#L129-L129) |
+| BR-REL-04 | `reason (max_length)` [relationships/routes.py:100-100](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/routes.py#L100-L100) [knowledge/entity-detail-view.tsx:1120-1120](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/apps/web/src/modules/knowledge/entity-detail-view.tsx#L1120-L1120) [knowledge/entity-review-card.tsx:281-281](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/apps/web/src/modules/knowledge/entity-review-card.tsx#L281-L281) [knowledge/entity-review-card.tsx:321-321](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/apps/web/src/modules/knowledge/entity-review-card.tsx#L321-L321) [timeline/schemas.py:257-257](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/timeline/schemas.py#L257-L257) [knowledge/entity-detail-view.tsx:1080-1080](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/apps/web/src/modules/knowledge/entity-detail-view.tsx#L1080-L1080) [entities/_reads.py:151-152](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/entities/_reads.py#L151-L152) |
+| BR-REL-05 | `RelationshipCreate.reason (max_length)` [relationships/schemas.py:37-37](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L37-L37) |
+| BR-REL-06 | `reason (min_length)` [relationships/routes.py:100-100](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/routes.py#L100-L100) [timeline/schemas.py:257-257](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/timeline/schemas.py#L257-L257) |
+| BR-REL-07 | `RelationshipCreate.reason (min_length)` [relationships/schemas.py:37-37](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L37-L37) |
+| BR-REL-08 | `source_ids (min_length)`, `ObservationQuery.source_ids (min_length)` [dashboard/schemas.py:809-809](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/dashboard/schemas.py#L809-L809) [observations/schemas.py:59-59](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/observations/schemas.py#L59-L59) [documents/routes.py:254-254](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/routes.py#L254-L254) [observations/routes.py:38-38](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/observations/routes.py#L38-L38) |
+| BR-REL-09 | `RelationshipCreate.type (max_length)` [relationships/schemas.py:30-30](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L30-L30) |
+| BR-REL-10 | `RelationshipCreate.type (min_length)` [relationships/schemas.py:30-30](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L30-L30) |
+| BR-REL-11 | `RelationshipCreate.type (pattern)` [relationships/schemas.py:30-30](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/schemas.py#L30-L30) |
+| BR-REL-12 | `version_ids (custom)` [documents/schemas.py:682-683](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/schemas.py#L682-L683) |
+| BR-REL-13 | `version_ids (max_length)` [documents/schemas.py:676-676](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/schemas.py#L676-L676) |
+| BR-REL-14 | `version_ids (min_length)` [documents/schemas.py:676-676](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/schemas.py#L676-L676) |
+| BR-REL-15 | `ProviderSnapshotRequest.unique_version_ids.guard` [documents/schemas.py:682-683](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/documents/schemas.py#L682-L683) |
+| BR-REL-16 | `delete_relationship.not_found` [relationships/routes.py:104-111](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/knowledge/relationships/routes.py#L104-L111) |

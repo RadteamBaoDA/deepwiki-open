@@ -1,0 +1,123 @@
+{
+  "wiki": "slice17-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 213421,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 891,
+    "no_range": 121,
+    "range_ok": 770,
+    "with_names": 82,
+    "names_supported": 81
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8642,
+    "names_supported": 0.9878
+  },
+  "problems": [
+    {
+      "page": "component--apps-web-modules-account",
+      "cite": "apps/web/src/modules/account/account-deletion.tsx:102-102",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "AccountDeletionDialog",
+        "max_length"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 224
+    },
+    "overview": {
+      "citations": 94,
+      "no_range": 12,
+      "range_ok": 82,
+      "with_names": 16,
+      "names_supported": 16,
+      "chars": 19693
+    },
+    "index--architecture": {
+      "chars": 259
+    },
+    "architecture": {
+      "citations": 138,
+      "no_range": 15,
+      "range_ok": 123,
+      "chars": 29906
+    },
+    "index--components": {
+      "chars": 1352
+    },
+    "component--core-auth": {
+      "citations": 143,
+      "no_range": 18,
+      "range_ok": 125,
+      "with_names": 18,
+      "names_supported": 18,
+      "chars": 31641
+    },
+    "component--modules-goals": {
+      "citations": 85,
+      "no_range": 9,
+      "range_ok": 76,
+      "with_names": 11,
+      "names_supported": 11,
+      "chars": 20738
+    },
+    "component--modules-tasks": {
+      "citations": 116,
+      "no_range": 9,
+      "range_ok": 107,
+      "chars": 28349
+    },
+    "component--apps-web-modules-account": {
+      "citations": 45,
+      "no_range": 12,
+      "range_ok": 33,
+      "with_names": 10,
+      "names_supported": 9,
+      "chars": 13647
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 62,
+      "no_range": 14,
+      "range_ok": 48,
+      "chars": 16431
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 54,
+      "no_range": 8,
+      "range_ok": 46,
+      "with_names": 5,
+      "names_supported": 5,
+      "chars": 14841
+    },
+    "index--flows": {
+      "chars": 194
+    },
+    "key_flows": {
+      "citations": 104,
+      "no_range": 13,
+      "range_ok": 91,
+      "chars": 26932
+    },
+    "index--operations": {
+      "chars": 126
+    },
+    "configuration": {
+      "citations": 50,
+      "no_range": 11,
+      "range_ok": 39,
+      "with_names": 22,
+      "names_supported": 22,
+      "chars": 9088
+    }
+  }
+}

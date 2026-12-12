@@ -1,0 +1,135 @@
+{
+  "wiki": "slice5-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 211593,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 901,
+    "no_range": 122,
+    "range_ok": 778,
+    "missing_file": 1,
+    "with_names": 37,
+    "names_supported": 35
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 0.9989,
+    "range_valid": 1.0,
+    "with_line_range": 0.8635,
+    "names_supported": 0.9459
+  },
+  "problems": [
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/summary:core/auth/routes.py:1-1277",
+      "why": "file not in repo"
+    },
+    {
+      "page": "component--modules-tasks",
+      "cite": "modules/tasks/routes.py:39-60",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "api",
+        "tasks"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-goals",
+      "cite": "apps/web/src/modules/goals/goal-form.tsx:157-231",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalForm",
+        "MilestoneEditor"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 257
+    },
+    "overview": {
+      "citations": 93,
+      "no_range": 11,
+      "range_ok": 82,
+      "chars": 19206
+    },
+    "index--architecture": {
+      "chars": 312
+    },
+    "architecture": {
+      "citations": 141,
+      "no_range": 13,
+      "range_ok": 128,
+      "chars": 30213
+    },
+    "index--components": {
+      "chars": 1460
+    },
+    "component--core-auth": {
+      "citations": 150,
+      "no_range": 18,
+      "range_ok": 131,
+      "missing_file": 1,
+      "with_names": 18,
+      "names_supported": 18,
+      "chars": 31151
+    },
+    "component--modules-goals": {
+      "citations": 82,
+      "no_range": 9,
+      "range_ok": 73,
+      "chars": 21323
+    },
+    "component--modules-tasks": {
+      "citations": 106,
+      "no_range": 9,
+      "range_ok": 97,
+      "with_names": 4,
+      "names_supported": 3,
+      "chars": 25260
+    },
+    "component--apps-web-modules-account": {
+      "citations": 56,
+      "no_range": 12,
+      "range_ok": 44,
+      "chars": 15677
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 68,
+      "no_range": 12,
+      "range_ok": 56,
+      "with_names": 11,
+      "names_supported": 10,
+      "chars": 17532
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 52,
+      "no_range": 8,
+      "range_ok": 44,
+      "with_names": 4,
+      "names_supported": 4,
+      "chars": 13939
+    },
+    "index--flows": {
+      "chars": 227
+    },
+    "key_flows": {
+      "citations": 120,
+      "no_range": 16,
+      "range_ok": 104,
+      "chars": 28234
+    },
+    "index--operations": {
+      "chars": 139
+    },
+    "configuration": {
+      "citations": 33,
+      "no_range": 14,
+      "range_ok": 19,
+      "chars": 6663
+    }
+  }
+}

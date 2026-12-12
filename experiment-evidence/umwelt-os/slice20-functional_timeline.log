@@ -1,0 +1,10 @@
+2026-12-11 16:13:42 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-11 16:13:42 copied existing wiki cache to _previous-cache-before-slice20-functional.json; removing only its functional part
+2026-12-11 16:13:42 strip functional: {"message": "Functional wiki for RadteamBaoDA/Umwelt-OS (en) deleted successfully"}
+2026-12-11 16:13:42 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-11 16:14:02 status=understanding pages=0/0 elapsed=20s
+2026-12-11 16:15:19 status=determining_structure pages=0/0 elapsed=96s
+2026-12-11 16:16:29 status=generating pages=49/56 elapsed=167s
+2026-12-11 16:16:39 status=completed pages=56/56 elapsed=177s
+2026-12-11 16:16:39 finished in 177s with status=completed error=None
+2026-12-11 16:16:39 saved 71 pages; engine=None wiki_type=None provider=anthropic model=claude-haiku-5-5

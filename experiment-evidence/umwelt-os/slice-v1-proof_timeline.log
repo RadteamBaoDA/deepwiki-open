@@ -1,0 +1,19 @@
+2026-12-09 20:25:50 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-09 20:25:50 moved existing wiki cache to _previous-cache-before-slice-v1-proof.json
+2026-12-09 20:25:50 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-09 20:26:00 status=determining_structure pages=0/0 elapsed=10s
+2026-12-09 20:26:20 status=generating pages=0/12 elapsed=30s
+2026-12-09 20:26:50 status=generating pages=1/12 elapsed=60s
+2026-12-09 20:27:10 status=generating pages=2/12 elapsed=80s
+2026-12-09 20:27:31 status=generating pages=3/12 elapsed=100s
+2026-12-09 20:27:51 status=generating pages=4/12 elapsed=120s
+2026-12-09 20:28:11 status=generating pages=5/12 elapsed=140s
+2026-12-09 20:28:41 status=generating pages=6/12 elapsed=170s
+2026-12-09 20:28:51 status=generating pages=7/12 elapsed=180s
+2026-12-09 20:29:11 status=generating pages=8/12 elapsed=200s
+2026-12-09 20:29:31 status=generating pages=9/12 elapsed=220s
+2026-12-09 20:29:51 status=generating pages=10/12 elapsed=240s
+2026-12-09 20:30:11 status=generating pages=11/12 elapsed=260s
+2026-12-09 20:30:21 status=completed pages=12/12 elapsed=270s
+2026-12-09 20:30:21 finished in 270s with status=completed error=None
+2026-12-09 20:30:21 saved 12 pages; engine=None wiki_type=None provider=anthropic model=claude-haiku-5-5

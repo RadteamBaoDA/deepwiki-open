@@ -1,0 +1,15 @@
+{
+  "id": "github_RadteamBaoDA_Umwelt-OS",
+  "owner": "RadteamBaoDA",
+  "repo": "Umwelt-OS",
+  "repo_type": "github",
+  "language": "en",
+  "status": "failed",
+  "pages_done": 0,
+  "pages_total": 0,
+  "current_page_ids": [],
+  "error": "extraction aborted: the first 5 model calls all failed",
+  "submitted_at": 1796817917859,
+  "wiki_structure": null,
+  "name": "RadteamBaoDA/Umwelt-OS"
+}

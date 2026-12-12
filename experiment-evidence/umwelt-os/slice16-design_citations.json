@@ -1,0 +1,123 @@
+{
+  "wiki": "slice16-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 207950,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 883,
+    "no_range": 119,
+    "range_ok": 764,
+    "with_names": 33,
+    "names_supported": 31
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8652,
+    "names_supported": 0.9394
+  },
+  "problems": [
+    {
+      "page": "component--apps-web-modules-goals",
+      "cite": "apps/web/src/modules/goals/goal-form.tsx:171-171",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalFields",
+        "progress"
+      ]
+    },
+    {
+      "page": "component--apps-web-modules-goals",
+      "cite": "apps/web/src/modules/goals/goal-form.tsx:401-401",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalForm"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 248
+    },
+    "overview": {
+      "citations": 79,
+      "no_range": 9,
+      "range_ok": 70,
+      "chars": 19392
+    },
+    "index--architecture": {
+      "chars": 244
+    },
+    "architecture": {
+      "citations": 166,
+      "no_range": 10,
+      "range_ok": 156,
+      "with_names": 13,
+      "names_supported": 13,
+      "chars": 34580
+    },
+    "index--components": {
+      "chars": 1463
+    },
+    "component--core-auth": {
+      "citations": 140,
+      "no_range": 19,
+      "range_ok": 121,
+      "chars": 29420
+    },
+    "component--modules-goals": {
+      "citations": 101,
+      "no_range": 9,
+      "range_ok": 92,
+      "chars": 23003
+    },
+    "component--modules-tasks": {
+      "citations": 97,
+      "no_range": 9,
+      "range_ok": 88,
+      "chars": 23928
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 75,
+      "no_range": 11,
+      "range_ok": 64,
+      "with_names": 20,
+      "names_supported": 18,
+      "chars": 18211
+    },
+    "component--apps-web-modules-account": {
+      "citations": 45,
+      "no_range": 12,
+      "range_ok": 33,
+      "chars": 14427
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 48,
+      "no_range": 10,
+      "range_ok": 38,
+      "chars": 13324
+    },
+    "index--flows": {
+      "chars": 207
+    },
+    "key_flows": {
+      "citations": 92,
+      "no_range": 13,
+      "range_ok": 79,
+      "chars": 22475
+    },
+    "index--operations": {
+      "chars": 133
+    },
+    "configuration": {
+      "citations": 40,
+      "no_range": 17,
+      "range_ok": 23,
+      "chars": 6895
+    }
+  }
+}

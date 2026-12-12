@@ -1,0 +1,173 @@
+{
+  "functional": {
+    "engine": "functional",
+    "depth": "comprehensive",
+    "pages": 56,
+    "use_cases": 32,
+    "failed": [],
+    "templates_used": 72,
+    "goal_reasons": {
+      "UC-AUT-08": "generic_actor",
+      "UC-ACC-03": "generic_actor",
+      "UC-ACC-02": "generic_actor",
+      "UC-AUTH-01": "generic_actor",
+      "UC-AUT-03": "generic_actor",
+      "UC-AUT-01": "slot_check",
+      "UC-AUTH-02": "slot_check",
+      "UC-OWN-02": "generic_actor",
+      "UC-AUT-02": "generic_actor",
+      "UC-GOO-02": "generic_actor",
+      "UC-AUT-04": "generic_actor",
+      "UC-AUT-05": "generic_actor",
+      "UC-AUT-06": "generic_actor",
+      "UC-AUT-07": "slot_check",
+      "UC-GOA-04": "generic_actor",
+      "UC-GOA-05": "conditional_effect_entity",
+      "UC-GOA-06": "slot_check",
+      "UC-GOA-07": "conditional_effect_entity",
+      "UC-GOA-08": "conditional_effect_entity",
+      "UC-OWN-03": "generic_actor",
+      "UC-GOA-02": "slot_check",
+      "UC-GOA-01": "no_model_goal",
+      "UC-GOA-03": "generic_actor"
+    },
+    "rule_repairs": 30,
+    "rule_repairs_ok": 21,
+    "phrase_errors": 0,
+    "steps_total": 189,
+    "removed_sentences": 22,
+    "leaks_fixed": 0,
+    "leaks_replaced": 17,
+    "unknowns": {
+      "entity_meaning": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 5
+      },
+      "orphan_entry": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 1
+      },
+      "state_gap": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 11
+      },
+      "ui_only_permission": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 3
+      }
+    },
+    "meter": {
+      "rollup.component": {
+        "calls": 7,
+        "in_total": 7090,
+        "out_total": 7472,
+        "max_in": 1620,
+        "max_out": 1432
+      },
+      "rollup.repo": {
+        "calls": 1,
+        "in_total": 1687,
+        "out_total": 507,
+        "max_in": 1687,
+        "max_out": 507
+      },
+      "brief.capability": {
+        "calls": 21,
+        "in_total": 8113,
+        "out_total": 2026,
+        "max_in": 555,
+        "max_out": 137
+      },
+      "brief.entity": {
+        "calls": 3,
+        "in_total": 1701,
+        "out_total": 873,
+        "max_in": 567,
+        "max_out": 293
+      },
+      "brief.purpose": {
+        "calls": 3,
+        "in_total": 1764,
+        "out_total": 341,
+        "max_in": 588,
+        "max_out": 117
+      },
+      "rule.phrase": {
+        "calls": 10,
+        "in_total": 40167,
+        "out_total": 5479,
+        "max_in": 4888,
+        "max_out": 702
+      },
+      "rule.phrase.repair": {
+        "calls": 7,
+        "in_total": 8440,
+        "out_total": 981,
+        "max_in": 2441,
+        "max_out": 256
+      },
+      "uc.phrase": {
+        "calls": 29,
+        "in_total": 78741,
+        "out_total": 13624,
+        "max_in": 3998,
+        "max_out": 957
+      },
+      "fn.page": {
+        "calls": 9,
+        "in_total": 6625,
+        "out_total": 2288,
+        "max_in": 975,
+        "max_out": 395
+      }
+    },
+    "totals": {
+      "calls": 90,
+      "in_total": 154328,
+      "out_total": 33591
+    },
+    "stats": {
+      "extract_calls": 0,
+      "chunked_files": 13,
+      "partial_files": 0,
+      "extract_degraded": 0,
+      "code_summaries": 3,
+      "facts_kept": 688,
+      "facts_dropped_ungrounded": 10,
+      "facts_dropped_short_quote": 4,
+      "facts_dropped_kind": 4,
+      "functions_kept": 376,
+      "functions_dropped": 1,
+      "extract_truncated": 0,
+      "extract_failed": 0,
+      "extract_empty": 0,
+      "extract_cache_hits": 64,
+      "ranges_extended_py": 17,
+      "ranges_extended_ts": 2,
+      "range_calls_added": 157,
+      "guards_sniffed": 31,
+      "message_constants": 1,
+      "navigation_sniffed": 0,
+      "controls_sniffed": 0,
+      "calls_exact": 131,
+      "calls_inferred": 359,
+      "calls_ambiguous": 23,
+      "calls_unknown": 1421,
+      "entries": 32,
+      "actors": 8,
+      "capabilities": 7,
+      "entities": 6,
+      "external_systems": 0,
+      "glossary_candidates": 0,
+      "removed_sentences": 31,
+      "files": 129,
+      "functions": 376,
+      "facts": 6575,
+      "edges": 503
+    }
+  }
+}

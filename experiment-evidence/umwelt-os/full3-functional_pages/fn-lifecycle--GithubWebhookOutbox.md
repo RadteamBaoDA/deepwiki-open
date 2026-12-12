@@ -1,0 +1,42 @@
+# Lifecycle: GithubWebhookOutbox
+
+## Purpose and Scope
+
+This page describes the stages that a queued GitHub notification moves through and the changes that take it from one stage to the next. [connectors/models.py:551-585](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/models.py#L551-L585)
+
+## States
+
+- complete
+- dispatched
+- needs_attention
+- pending (initial) [connectors/models.py:551-585](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/models.py#L551-L585) [_worker/outbox.py:395-395](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L395-L395) [_worker/outbox.py:107-107](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L107-L107)
+
+## Changes of State
+
+The GitHub webhook outbox can move to complete from any state. [_worker/outbox.py:395-395](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L395-L395) An entry that is pending moves to complete. An entry that has been dispatched moves to complete. An entry that needs attention moves to complete. [_worker/outbox.py:107-107](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L107-L107)
+
+## Rules That Depend on the State
+
+- BR-GEN-3256: Rejected when the outbox entry is missing, or its state is not one of the open states, or its binding cursor differs from the given cursor, or its fanout page differs from the stored page [_worker/outbox.py:92-97](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L92-L97)
+- BR-GEN-3257: Rejected when the outbox entry is missing, or its state is not one of the open states, or its binding cursor differs from the given cursor [_worker/outbox.py:194-198](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L194-L198)
+
+## Diagram
+
+```mermaid
+stateDiagram-v2
+    [*] --> pending
+    state "[any]" as ANY
+    ANY --> complete : BR-GEN-3403
+    dispatched --> complete : BR-GEN-3404
+    needs_attention --> complete : BR-GEN-3404
+    pending --> complete : BR-GEN-3404
+```
+
+## Traceability
+
+| Transition | Code |
+|---|---|
+| BR-GEN-3403 | `any -> complete` [_worker/outbox.py:395-395](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L395-L395) |
+| BR-GEN-3404 | `pending -> complete` [_worker/outbox.py:107-107](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L107-L107) |
+| BR-GEN-3404 | `dispatched -> complete` [_worker/outbox.py:107-107](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L107-L107) |
+| BR-GEN-3404 | `needs_attention -> complete` [_worker/outbox.py:107-107](https://github.com/RadteamBaoDA/Umwelt-OS/blob/main/modules/connectors/_worker/outbox.py#L107-L107) |

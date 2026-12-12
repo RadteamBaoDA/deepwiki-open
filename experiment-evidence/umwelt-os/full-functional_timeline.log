@@ -1,0 +1,97 @@
+2026-12-09 20:35:36 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-09 20:35:36 copied existing wiki cache to _previous-cache-before-full-functional.json; removing only its functional part
+2026-12-09 20:35:36 strip functional: {"message": "Functional wiki for RadteamBaoDA/Umwelt-OS (en) deleted successfully"}
+2026-12-09 20:35:36 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-09 20:37:06 poll error TimeoutError: timed out
+2026-12-09 20:37:36 status=understanding pages=0/0 elapsed=120s
+2026-12-10 09:38:23 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-10 09:38:23 copied existing wiki cache to _previous-cache-before-full-functional.json; removing only its functional part
+2026-12-10 09:38:23 strip functional: {"message": "Functional wiki for RadteamBaoDA/Umwelt-OS (en) deleted successfully"}
+2026-12-10 09:38:23 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-10 09:39:53 poll error TimeoutError: timed out
+2026-12-10 09:40:23 status=understanding pages=0/0 elapsed=120s
+2026-12-10 10:01:13 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-10 10:01:13 copied existing wiki cache to _previous-cache-before-full-functional.json; removing only its functional part
+2026-12-10 10:01:13 strip functional: {"message": "Functional wiki for RadteamBaoDA/Umwelt-OS (en) deleted successfully"}
+2026-12-10 10:01:13 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-10 10:02:23 poll error TimeoutError: timed out
+2026-12-10 10:02:26 poll error RemoteDisconnected: Remote end closed connection without response
+2026-12-10 10:02:56 status=understanding pages=0/0 elapsed=103s
+2026-12-10 10:03:53 status=determining_structure pages=0/0 elapsed=1530s
+2026-12-10 10:03:56 status=determining_structure pages=0/0 elapsed=163s
+2026-12-10 10:04:53 status=completed pages=58/58 elapsed=1590s
+2026-12-10 10:04:53 finished in 1590s with status=completed error=None
+2026-12-10 10:04:53 saved 73 pages; engine=None wiki_type=None provider=anthropic model=claude-haiku-5-5
+2026-12-10 10:04:56 status=completed pages=58/58 elapsed=223s
+2026-12-10 10:04:56 finished in 223s with status=completed error=None
+2026-12-10 10:04:56 saved 73 pages; engine=None wiki_type=None provider=anthropic model=claude-haiku-5-5
+2026-12-10 10:05:00 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-10 10:05:00 copied existing wiki cache to _previous-cache-before-full-functional.json; removing only its functional part
+2026-12-10 10:05:00 strip functional: {"message": "Functional wiki for RadteamBaoDA/Umwelt-OS (en) deleted successfully"}
+2026-12-10 10:05:00 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-10 10:06:30 poll error TimeoutError: timed out
+2026-12-10 10:07:04 status=understanding pages=0/0 elapsed=123s
+2026-12-10 10:07:34 task gone (404); checking the cache
+2026-12-10 10:07:34 finished in 153s with status=understanding error=None
+2026-12-10 10:07:34 saved 15 pages; engine=None wiki_type=None provider=anthropic model=claude-haiku-5-5
+2026-12-10 10:07:42 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-10 10:07:42 copied existing wiki cache to _previous-cache-before-full-functional.json; removing only its functional part
+2026-12-10 10:07:42 strip functional: {"message": "Functional wiki for RadteamBaoDA/Umwelt-OS (en) deleted successfully"}
+2026-12-10 10:07:42 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-10 10:09:12 poll error TimeoutError: timed out
+2026-12-10 10:09:42 status=understanding pages=0/0 elapsed=120s
+2026-12-10 10:25:47 status=determining_structure pages=0/0 elapsed=1084s
+2026-12-10 10:26:47 status=completed pages=59/59 elapsed=1144s
+2026-12-10 10:26:47 finished in 1144s with status=completed error=None
+2026-12-10 10:26:47 saved 74 pages; engine=None wiki_type=None provider=anthropic model=claude-haiku-5-5
+2026-12-10 10:26:54 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-10 10:26:54 copied existing wiki cache to _previous-cache-before-full-functional.json; removing only its functional part
+2026-12-10 10:26:54 strip functional: {"message": "Functional wiki for RadteamBaoDA/Umwelt-OS (en) deleted successfully"}
+2026-12-10 10:26:54 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-10 10:28:24 poll error TimeoutError: timed out
+2026-12-10 10:28:54 status=understanding pages=0/0 elapsed=120s
+2026-12-10 10:33:46 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-10 10:33:46 copied existing wiki cache to _previous-cache-before-full-functional.json; removing only its functional part
+2026-12-10 10:33:46 strip functional: {"message": "Functional wiki for RadteamBaoDA/Umwelt-OS (en) deleted successfully"}
+2026-12-10 10:33:46 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-10 10:34:54 poll error TimeoutError: timed out
+2026-12-10 10:35:09 status=understanding pages=0/0 elapsed=83s
+2026-12-10 11:45:56 poll error TimeoutError: timed out
+2026-12-10 11:50:32 status=determining_structure pages=0/0 elapsed=5018s
+2026-12-10 11:50:32 status=determining_structure pages=0/0 elapsed=4606s
+2026-12-10 11:51:32 status=generating pages=58/59 elapsed=5078s
+2026-12-10 11:51:32 status=generating pages=58/59 elapsed=4666s
+2026-12-10 11:51:50 service default: provider=anthropic model=claude-haiku-5-5
+2026-12-10 11:51:50 copied existing wiki cache to _previous-cache-before-full-functional.json; removing only its functional part
+2026-12-10 11:51:50 strip functional: {"message": "Functional wiki for RadteamBaoDA/Umwelt-OS (en) deleted successfully"}
+2026-12-10 11:51:50 submitted: {"task_id": "github_RadteamBaoDA_Umwelt-OS", "status": "pending", "created": true, "joined": false, "from_cache": false}
+2026-12-10 11:53:02 poll error TimeoutError: timed out
+2026-12-10 11:53:02 poll error TimeoutError: timed out
+2026-12-10 11:53:20 poll error TimeoutError: timed out
+2026-12-10 11:53:35 status=understanding pages=0/0 elapsed=5200s
+2026-12-10 11:53:35 status=understanding pages=0/0 elapsed=4788s
+2026-12-10 11:54:32 status=understanding pages=0/0 elapsed=161s
+2026-12-10 12:03:13 poll error TimeoutError: timed out
+2026-12-10 12:03:13 poll error TimeoutError: timed out
+2026-12-10 12:03:13 poll error TimeoutError: timed out
+2026-12-10 12:03:55 status=determining_structure pages=0/0 elapsed=5409s
+2026-12-10 12:03:55 status=determining_structure pages=0/0 elapsed=5821s
+2026-12-10 12:03:55 status=determining_structure pages=0/0 elapsed=725s
+2026-12-10 12:15:57 poll error TimeoutError: timed out
+2026-12-10 12:15:57 poll error TimeoutError: timed out
+2026-12-10 12:16:27 status=generating pages=183/250 elapsed=6161s
+2026-12-10 12:16:27 status=generating pages=183/250 elapsed=6573s
+2026-12-10 12:16:27 status=generating pages=183/250 elapsed=1477s
+2026-12-10 12:16:57 status=generating pages=209/250 elapsed=6603s
+2026-12-10 12:16:57 status=generating pages=209/250 elapsed=6191s
+2026-12-10 12:16:57 status=generating pages=209/250 elapsed=1507s
+2026-12-10 12:17:27 status=generating pages=228/250 elapsed=6221s
+2026-12-10 12:17:27 status=generating pages=228/250 elapsed=1537s
+2026-12-10 12:17:27 status=generating pages=228/250 elapsed=6633s
+2026-12-10 12:17:57 status=completed pages=250/250 elapsed=1567s
+2026-12-10 12:17:57 status=completed pages=250/250 elapsed=6251s
+2026-12-10 12:17:57 status=completed pages=250/250 elapsed=6663s
+2026-12-10 12:17:57 finished in 1567s with status=completed error=None
+2026-12-10 12:17:57 finished in 6251s with status=completed error=None
+2026-12-10 12:17:57 finished in 6663s with status=completed error=None
+2026-12-10 12:17:58 saved 265 pages; engine=None wiki_type=None provider=anthropic model=claude-haiku-5-5

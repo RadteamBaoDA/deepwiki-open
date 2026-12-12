@@ -1,0 +1,186 @@
+{
+  "functional": {
+    "engine": "functional",
+    "depth": "comprehensive",
+    "pages": 56,
+    "use_cases": 32,
+    "failed": [],
+    "templates_used": 66,
+    "goal_reasons": {
+      "UC-AUT-08": "generic_actor",
+      "UC-ACC-03": "generic_actor",
+      "UC-ACC-02": "generic_actor",
+      "UC-AUTH-01": "generic_actor",
+      "UC-AUT-03": "slot_check",
+      "UC-AUT-01": "generic_actor",
+      "UC-AUTH-02": "generic_actor",
+      "UC-OWN-02": "slot_check",
+      "UC-AUT-02": "generic_actor",
+      "UC-GOO-02": "generic_actor",
+      "UC-AUT-04": "generic_actor",
+      "UC-AUT-05": "generic_actor",
+      "UC-AUT-06": "generic_actor",
+      "UC-AUT-07": "generic_actor",
+      "UC-GOA-04": "generic_actor",
+      "UC-GOA-05": "conditional_effect_entity",
+      "UC-GOA-06": "generic_actor",
+      "UC-GOA-07": "slot_check",
+      "UC-GOA-08": "conditional_effect_entity",
+      "UC-ACC-01": "generic_actor",
+      "UC-OWN-03": "slot_check",
+      "UC-GOA-02": "generic_actor",
+      "UC-GOA-01": "slot_check",
+      "UC-GOA-03": "generic_actor"
+    },
+    "rule_repairs": 34,
+    "rule_repairs_ok": 26,
+    "phrase_errors": 0,
+    "steps_total": 189,
+    "removed_sentences": 12,
+    "leaks_fixed": 0,
+    "leaks_replaced": 12,
+    "unknowns": {
+      "capability_naming": {
+        "open": 1,
+        "resolved": 0,
+        "report_only": 0
+      },
+      "entity_meaning": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 5
+      },
+      "orphan_entry": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 1
+      },
+      "state_gap": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 11
+      },
+      "ui_only_permission": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 3
+      }
+    },
+    "meter": {
+      "rollup.component": {
+        "calls": 7,
+        "in_total": 7090,
+        "out_total": 7743,
+        "max_in": 1620,
+        "max_out": 1831
+      },
+      "rollup.repo": {
+        "calls": 1,
+        "in_total": 1804,
+        "out_total": 433,
+        "max_in": 1804,
+        "max_out": 433
+      },
+      "brief.capability": {
+        "calls": 21,
+        "in_total": 8419,
+        "out_total": 2134,
+        "max_in": 561,
+        "max_out": 124
+      },
+      "brief.entity": {
+        "calls": 3,
+        "in_total": 1701,
+        "out_total": 906,
+        "max_in": 567,
+        "max_out": 307
+      },
+      "brief.purpose": {
+        "calls": 3,
+        "in_total": 1644,
+        "out_total": 270,
+        "max_in": 548,
+        "max_out": 97
+      },
+      "brief.question": {
+        "calls": 1,
+        "in_total": 185,
+        "out_total": 18,
+        "max_in": 185,
+        "max_out": 18
+      },
+      "rule.phrase": {
+        "calls": 10,
+        "in_total": 40448,
+        "out_total": 5505,
+        "max_in": 4982,
+        "max_out": 724
+      },
+      "rule.phrase.repair": {
+        "calls": 9,
+        "in_total": 10042,
+        "out_total": 1321,
+        "max_in": 2311,
+        "max_out": 324
+      },
+      "uc.phrase": {
+        "calls": 29,
+        "in_total": 77178,
+        "out_total": 14004,
+        "max_in": 3997,
+        "max_out": 1152
+      },
+      "fn.page": {
+        "calls": 9,
+        "in_total": 6020,
+        "out_total": 2318,
+        "max_in": 901,
+        "max_out": 419
+      }
+    },
+    "totals": {
+      "calls": 93,
+      "in_total": 154531,
+      "out_total": 34652
+    },
+    "stats": {
+      "extract_calls": 0,
+      "chunked_files": 13,
+      "partial_files": 0,
+      "extract_degraded": 0,
+      "code_summaries": 3,
+      "facts_kept": 688,
+      "facts_dropped_ungrounded": 10,
+      "facts_dropped_short_quote": 4,
+      "facts_dropped_kind": 4,
+      "functions_kept": 376,
+      "functions_dropped": 1,
+      "extract_truncated": 0,
+      "extract_failed": 0,
+      "extract_empty": 0,
+      "extract_cache_hits": 64,
+      "ranges_extended_py": 17,
+      "ranges_extended_ts": 2,
+      "range_calls_added": 157,
+      "guards_sniffed": 31,
+      "message_constants": 1,
+      "navigation_sniffed": 0,
+      "controls_sniffed": 0,
+      "calls_exact": 131,
+      "calls_inferred": 359,
+      "calls_ambiguous": 23,
+      "calls_unknown": 1421,
+      "entries": 32,
+      "actors": 8,
+      "capabilities": 7,
+      "entities": 6,
+      "external_systems": 0,
+      "glossary_candidates": 0,
+      "removed_sentences": 43,
+      "files": 129,
+      "functions": 376,
+      "facts": 6575,
+      "edges": 503
+    }
+  }
+}

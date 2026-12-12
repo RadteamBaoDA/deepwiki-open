@@ -1,0 +1,311 @@
+{
+  "id": "github_RadteamBaoDA_Umwelt-OS",
+  "owner": "RadteamBaoDA",
+  "repo": "Umwelt-OS",
+  "repo_type": "github",
+  "language": "en",
+  "status": "completed",
+  "pages_done": 12,
+  "pages_total": 12,
+  "current_page_ids": [],
+  "error": null,
+  "submitted_at": 1796822750898,
+  "wiki_structure": {
+    "id": "wiki",
+    "title": "Umwelt-OS Wiki",
+    "description": "Umwelt-OS is a personal computing platform with a Python backend organized into domain modules (goals, tasks, knowledge, sources, chat, tools, agents, connectors) and a TypeScript/React web frontend. It covers authentication, account deletion, workspace-scoped data access, and tests for the backend and UI modules. The file tree provided shows only a subset of the repository, focused on auth, goals, tasks, and account UI.",
+    "pages": [
+      {
+        "id": "page-1",
+        "title": "Project Overview",
+        "content": "",
+        "filePaths": [
+          "modules/goals/__init__.py",
+          "modules/tasks/__init__.py",
+          "core/auth/__init__.py"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "page-2",
+          "page-4"
+        ]
+      },
+      {
+        "id": "page-2",
+        "title": "Architecture Overview",
+        "content": "",
+        "filePaths": [
+          "core/auth/public.py",
+          "modules/goals/public.py",
+          "modules/tasks/public.py",
+          "scripts/importlinter_contracts.py"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "page-1",
+          "page-3",
+          "page-8"
+        ]
+      },
+      {
+        "id": "page-3",
+        "title": "Module Boundaries and Descriptors",
+        "content": "",
+        "filePaths": [
+          "modules/goals/descriptor.py",
+          "modules/tasks/descriptor.py",
+          "scripts/importlinter_contracts.py"
+        ],
+        "importance": "medium",
+        "relatedPages": [
+          "page-2",
+          "page-9"
+        ]
+      },
+      {
+        "id": "page-4",
+        "title": "Goals and Milestones",
+        "content": "",
+        "filePaths": [
+          "modules/goals/models.py",
+          "modules/goals/schemas.py",
+          "modules/goals/routes.py",
+          "modules/goals/seed.py",
+          "apps/web/src/modules/goals/goal-detail.tsx",
+          "apps/web/src/modules/goals/goal-progress-bar.ts"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "page-5",
+          "page-6",
+          "page-7"
+        ]
+      },
+      {
+        "id": "page-5",
+        "title": "Tasks and Due Dates",
+        "content": "",
+        "filePaths": [
+          "modules/tasks/models.py",
+          "modules/tasks/schemas.py",
+          "modules/tasks/routes.py",
+          "apps/web/src/modules/tasks/due-label.ts",
+          "apps/web/src/modules/tasks/task-list.tsx"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "page-4",
+          "page-6"
+        ]
+      },
+      {
+        "id": "page-6",
+        "title": "Data Models and Erasure",
+        "content": "",
+        "filePaths": [
+          "modules/goals/models.py",
+          "modules/tasks/models.py",
+          "modules/goals/erasure.py",
+          "modules/tasks/erasure.py"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "page-4",
+          "page-5",
+          "page-11"
+        ]
+      },
+      {
+        "id": "page-7",
+        "title": "Frontend Modules and Components",
+        "content": "",
+        "filePaths": [
+          "apps/web/src/modules/account/user-menu.tsx",
+          "apps/web/src/modules/account/preferences-dialog.tsx",
+          "apps/web/src/modules/goals/goal-list.tsx",
+          "apps/web/src/modules/goals/api.ts",
+          "apps/web/src/modules/tasks/task-form.tsx",
+          "apps/web/src/modules/tasks/api.ts"
+        ],
+        "importance": "medium",
+        "relatedPages": [
+          "page-4",
+          "page-5",
+          "page-12"
+        ]
+      },
+      {
+        "id": "page-8",
+        "title": "Authentication and Session Management",
+        "content": "",
+        "filePaths": [
+          "core/auth/routes.py",
+          "core/auth/service.py",
+          "core/auth/google.py",
+          "core/auth/dependencies.py",
+          "core/auth/recovery.py",
+          "core/auth/models.py"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "page-2",
+          "page-9"
+        ]
+      },
+      {
+        "id": "page-9",
+        "title": "Account Deletion Workflow",
+        "content": "",
+        "filePaths": [
+          "core/auth/deletion_routes.py",
+          "core/auth/deletion_service.py",
+          "core/auth/deletion_worker.py",
+          "core/auth/deletion_cleanup.py",
+          "core/auth/erasure_contracts.py",
+          "apps/web/src/modules/account/deletion-status.tsx"
+        ],
+        "importance": "high",
+        "relatedPages": [
+          "page-6",
+          "page-8"
+        ]
+      },
+      {
+        "id": "page-10",
+        "title": "Deployment and Testing",
+        "content": "",
+        "filePaths": [
+          "tests/unit/modules/goals/test_scope.py",
+          "tests/unit/modules/tasks/test_scope.py",
+          "apps/web/src/modules/account/skin-picker.test.tsx",
+          "apps/web/src/modules/tasks/due-label.test.ts"
+        ],
+        "importance": "medium",
+        "relatedPages": [
+          "page-2",
+          "page-7"
+        ]
+      },
+      {
+        "id": "page-11",
+        "title": "Extending Domain Modules",
+        "content": "",
+        "filePaths": [
+          "modules/goals/descriptor.py",
+          "modules/goals/tools.py",
+          "modules/tasks/tools.py",
+          "modules/goals/seed.py",
+          "modules/tasks/erasure.py"
+        ],
+        "importance": "medium",
+        "relatedPages": [
+          "page-3",
+          "page-6"
+        ]
+      },
+      {
+        "id": "page-12",
+        "title": "Theming and Frontend Customization",
+        "content": "",
+        "filePaths": [
+          "apps/web/src/modules/account/skin-picker.tsx",
+          "apps/web/src/modules/account/skin-picker.css",
+          "apps/web/src/modules/account/accent-picker.tsx",
+          "apps/web/src/modules/goals/goal-skin.css",
+          "apps/web/src/modules/account/appearance-control.tsx"
+        ],
+        "importance": "low",
+        "relatedPages": [
+          "page-7"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Overview",
+        "pages": [
+          "page-1"
+        ],
+        "subsections": [
+          "section-2"
+        ]
+      },
+      {
+        "id": "section-2",
+        "title": "System Architecture",
+        "pages": [
+          "page-2",
+          "page-3"
+        ],
+        "subsections": [
+          "section-3",
+          "section-4"
+        ]
+      },
+      {
+        "id": "section-3",
+        "title": "Core Features",
+        "pages": [
+          "page-4",
+          "page-5"
+        ],
+        "subsections": [
+          "section-5"
+        ]
+      },
+      {
+        "id": "section-4",
+        "title": "Data Management and Flow",
+        "pages": [
+          "page-6"
+        ],
+        "subsections": [
+          "section-6"
+        ]
+      },
+      {
+        "id": "section-5",
+        "title": "Frontend Components",
+        "pages": [
+          "page-7"
+        ],
+        "subsections": [
+          "section-7"
+        ]
+      },
+      {
+        "id": "section-6",
+        "title": "Backend Systems",
+        "pages": [
+          "page-8",
+          "page-9"
+        ],
+        "subsections": [
+          "section-8"
+        ]
+      },
+      {
+        "id": "section-7",
+        "title": "Deployment and Infrastructure",
+        "pages": [
+          "page-10"
+        ],
+        "subsections": null
+      },
+      {
+        "id": "section-8",
+        "title": "Extensibility and Customization",
+        "pages": [
+          "page-11",
+          "page-12"
+        ],
+        "subsections": null
+      }
+    ],
+    "rootSections": [
+      "section-1"
+    ]
+  },
+  "name": "RadteamBaoDA/Umwelt-OS"
+}

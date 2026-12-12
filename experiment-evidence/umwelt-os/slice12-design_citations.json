@@ -1,0 +1,136 @@
+{
+  "wiki": "slice12-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 220638,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 949,
+    "no_range": 121,
+    "range_ok": 828,
+    "with_names": 51,
+    "names_supported": 48
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8725,
+    "names_supported": 0.9412
+  },
+  "problems": [
+    {
+      "page": "key_flows",
+      "cite": "core/auth/deletion_worker.py:136-152",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "AccountDeletionOperation",
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "key_flows",
+      "cite": "core/auth/routes.py:414-414",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "AuthSession",
+        "Owner",
+        "_login_verify"
+      ]
+    },
+    {
+      "page": "key_flows",
+      "cite": "core/auth/recovery.py:77-81",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "Owner",
+        "recover_bootstrap_account_in_uow"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 203
+    },
+    "overview": {
+      "citations": 83,
+      "no_range": 14,
+      "range_ok": 69,
+      "chars": 17546
+    },
+    "index--architecture": {
+      "chars": 216
+    },
+    "architecture": {
+      "citations": 183,
+      "no_range": 18,
+      "range_ok": 165,
+      "chars": 38710
+    },
+    "index--components": {
+      "chars": 1425
+    },
+    "component--core-auth": {
+      "citations": 132,
+      "no_range": 18,
+      "range_ok": 114,
+      "chars": 28007
+    },
+    "component--modules-goals": {
+      "citations": 93,
+      "no_range": 9,
+      "range_ok": 84,
+      "chars": 23518
+    },
+    "component--modules-tasks": {
+      "citations": 116,
+      "no_range": 9,
+      "range_ok": 107,
+      "with_names": 5,
+      "names_supported": 5,
+      "chars": 27897
+    },
+    "component--apps-web-modules-account": {
+      "citations": 51,
+      "no_range": 12,
+      "range_ok": 39,
+      "chars": 15056
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 65,
+      "no_range": 11,
+      "range_ok": 54,
+      "chars": 16488
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 45,
+      "no_range": 8,
+      "range_ok": 37,
+      "chars": 13162
+    },
+    "index--flows": {
+      "chars": 174
+    },
+    "key_flows": {
+      "citations": 138,
+      "no_range": 15,
+      "range_ok": 123,
+      "with_names": 30,
+      "names_supported": 27,
+      "chars": 29988
+    },
+    "index--operations": {
+      "chars": 135
+    },
+    "configuration": {
+      "citations": 43,
+      "no_range": 7,
+      "range_ok": 36,
+      "with_names": 16,
+      "names_supported": 16,
+      "chars": 8113
+    }
+  }
+}

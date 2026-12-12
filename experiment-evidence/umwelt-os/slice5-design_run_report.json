@@ -1,0 +1,416 @@
+{
+  "engine": "v2",
+  "depth": "comprehensive",
+  "pages": 15,
+  "failed": [],
+  "issues": {},
+  "plan": [],
+  "citations_raw": {
+    "total": 751,
+    "valid": 751,
+    "grounded": 751
+  },
+  "citations_final": {
+    "total": 754,
+    "valid": 754,
+    "grounded": 754
+  },
+  "modes": {
+    "page": 1,
+    "section": 9
+  },
+  "removed": {
+    "diagram_edges": 0,
+    "identifiers": 18,
+    "meta_lines": 24
+  },
+  "removed_pages": {
+    "overview": {
+      "diagram_edges": 0,
+      "identifiers": 9,
+      "meta_lines": 4
+    },
+    "architecture": {
+      "diagram_edges": 0,
+      "identifiers": 1,
+      "meta_lines": 2
+    },
+    "component--core-auth": {
+      "diagram_edges": 0,
+      "identifiers": 4,
+      "meta_lines": 1
+    },
+    "component--modules-goals": {
+      "diagram_edges": 0,
+      "identifiers": 3,
+      "meta_lines": 1
+    },
+    "component--apps-web-modules-account": {
+      "diagram_edges": 0,
+      "identifiers": 0,
+      "meta_lines": 4
+    },
+    "component--apps-web-modules-goals": {
+      "diagram_edges": 0,
+      "identifiers": 0,
+      "meta_lines": 2
+    },
+    "component--apps-web-modules-tasks": {
+      "diagram_edges": 0,
+      "identifiers": 0,
+      "meta_lines": 1
+    },
+    "key_flows": {
+      "diagram_edges": 0,
+      "identifiers": 1,
+      "meta_lines": 5
+    },
+    "configuration": {
+      "diagram_edges": 0,
+      "identifiers": 0,
+      "meta_lines": 4
+    }
+  },
+  "removed_units": [
+    {
+      "page": "overview",
+      "check": "meta",
+      "text": "The context does not include build or run commands, so that part only lists the runtime configuration constants defined in code."
+    },
+    {
+      "page": "overview",
+      "check": "meta",
+      "text": "The context does not include build or run commands."
+    },
+    {
+      "page": "overview",
+      "check": "meta",
+      "text": "The `multi_workspace_enabled` flag is referenced in `modules/goals/tools.py`, but its value and default are not in the context."
+    },
+    {
+      "page": "overview",
+      "check": "meta",
+      "text": "The provided context does not name a database, cache, queue, or other external service, so this page does not list any."
+    },
+    {
+      "page": "overview",
+      "check": "identifier",
+      "text": "- `apps/web/` holds the web frontend. Its `src/modules/` folder contains per-module client API wrappers, such as `fetchTasks` and `getGoal`, and React components for goal and proposal screens."
+    },
+    {
+      "page": "overview",
+      "check": "identifier",
+      "text": "| `goals.enabled` | `True` | `modules/goals/descriptor.py` |"
+    },
+    {
+      "page": "overview",
+      "check": "identifier",
+      "text": "| `goals.erasure_order` | `60` | `modules/goals/descriptor.py` |"
+    },
+    {
+      "page": "overview",
+      "check": "identifier",
+      "text": "| `tasks.version` | `1.0.0` | `modules/tasks/descriptor.py` |"
+    },
+    {
+      "page": "overview",
+      "check": "identifier",
+      "text": "- `ui.action:onConfirm` (`taskGoal.delete.goal`) in `goal-detail.tsx` calls goal deletion."
+    },
+    {
+      "page": "overview",
+      "check": "identifier",
+      "text": "- `ui.action:AcceptPlanButton.onClick` and `ui.action:onConfirm` (`confirmAcceptance`) in `proposal-review.tsx` call plan acceptance."
+    },
+    {
+      "page": "overview",
+      "check": "identifier",
+      "text": "- `ui.action:DeleteTaskDialog.confirm` and `ui.action:TaskActions.delete` in `task-detail.tsx` call task deletion."
+    },
+    {
+      "page": "overview",
+      "check": "identifier",
+      "text": "- `ui.action:action:submit` (`change.password`) in `change-password-dialog.tsx` changes the password."
+    },
+    {
+      "page": "overview",
+      "check": "identifier",
+      "text": "- `ui.action:submit` (`title`) in `account-deletion.tsx` submits the account deletion."
+    },
+    {
+      "page": "architecture",
+      "check": "meta",
+      "text": "This page describes how the system is divided and how its parts depend on each other."
+    },
+    {
+      "page": "architecture",
+      "check": "meta",
+      "text": "**Configuration.** Key settings include `CSRF_MAX_AGE_SECONDS` (600), `SESSION_COOKIE` (`bbd_session`), login failure limits (three free failures, a one-hour failure window, and a 900-second maximum back"
+    },
+    {
+      "page": "architecture",
+      "check": "identifier",
+      "text": "The full list with handlers is in the `table:http_endpoints` table on this page, so this section only groups them by resource."
+    },
+    {
+      "page": "component--core-auth",
+      "check": "duplicate",
+      "text": "Most routes are defined in `core/auth/routes.py`, and the account deletion routes are in `core/auth/deletion_routes.py`."
+    },
+    {
+      "page": "component--core-auth",
+      "check": "identifier",
+      "text": "`authorize_owner_write` throws when the CSRF check fails or when the submitted hash does not match the session's `csrf_hash` under a constant-time comparison."
+    },
+    {
+      "page": "component--core-auth",
+      "check": "identifier",
+      "text": "`auth.session_current_check` throws when the current session is missing, belongs to another owner, or has expired."
+    },
+    {
+      "page": "component--core-auth",
+      "check": "identifier",
+      "text": "`auth.actor_account_missing` throws when the acting user's account cannot be found."
+    },
+    {
+      "page": "component--core-auth",
+      "check": "identifier",
+      "text": "`auth.actor_in_lock_set` throws when the acting user is not included in the set of locked identifiers."
+    },
+    {
+      "page": "component--modules-goals",
+      "check": "meta",
+      "text": "The provided material does not list any events published or consumed by this module, nor any outbound HTTP calls to other modules."
+    },
+    {
+      "page": "component--modules-goals",
+      "check": "identifier",
+      "text": "| `goals.accepted_proposals` | max | 1000 |"
+    },
+    {
+      "page": "component--modules-goals",
+      "check": "identifier",
+      "text": "`goal_update_revision_mismatch` and `delete_goal_revision_mismatch` reject a stale `expected_revision`."
+    },
+    {
+      "page": "component--modules-goals",
+      "check": "identifier",
+      "text": "`reconcile_goal_count_guard` also limits locked goals to two."
+    },
+    {
+      "page": "component--apps-web-modules-account",
+      "check": "meta",
+      "text": "The file defines no key symbols."
+    },
+    {
+      "page": "component--apps-web-modules-account",
+      "check": "meta",
+      "text": "The file defines no key symbols."
+    },
+    {
+      "page": "component--apps-web-modules-account",
+      "check": "meta",
+      "text": "This component does not expose any endpoints in the provided context."
+    },
+    {
+      "page": "component--apps-web-modules-account",
+      "check": "meta",
+      "text": "The context does not name any events or other calls this component uses."
+    },
+    {
+      "page": "component--apps-web-modules-goals",
+      "check": "meta",
+      "text": "The context lists these only as consumed contracts, so this component does not expose any endpoints, events, or calls of its own."
+    },
+    {
+      "page": "component--apps-web-modules-goals",
+      "check": "meta",
+      "text": "The provided context shows the calls but not any local store or cache."
+    },
+    {
+      "page": "component--apps-web-modules-tasks",
+      "check": "meta",
+      "text": "The title is required at the UI layer only; the context does not show a server-side check."
+    },
+    {
+      "page": "key_flows",
+      "check": "meta",
+      "text": "This page describes the main user and system flows in the app."
+    },
+    {
+      "page": "key_flows",
+      "check": "meta",
+      "text": "Open question: the provided context does not list the named states for goals, tasks, or deletion requests, so the transitions above are described by the guards and checks that control them."
+    },
+    {
+      "page": "key_flows",
+      "check": "meta",
+      "text": "Before reconciliation, the goals are locked by reading them with `session.scal"
+    },
+    {
+      "page": "key_flows",
+      "check": "meta",
+      "text": "**UI actions.** The account delet"
+    },
+    {
+      "page": "key_flows",
+      "check": "duplicate",
+      "text": "Each flow starts in one of three places: an HTTP endpoint, a web UI action, or a background job."
+    },
+    {
+      "page": "key_flows",
+      "check": "identifier",
+      "text": "A later lookup by receipt uses `read_deletion_operation_by_receipt`."
+    },
+    {
+      "page": "configuration",
+      "check": "meta",
+      "text": "Build and deployment, and environments, are listed in the outline but the provided context does not describe them."
+    },
+    {
+      "page": "configuration",
+      "check": "meta",
+      "text": "The table lists every configuration value the code reads, with its default or literal value where one is shown in the context."
+    },
+    {
+      "page": "configuration",
+      "check": "meta",
+      "text": "The provided context does not describe how the repository is built or deployed."
+    },
+    {
+      "page": "configuration",
+      "check": "meta",
+      "text": "The provided context does not name the environments the configuration is set up for."
+    }
+  ],
+  "removed_units_total": 42,
+  "meter": {
+    "rollup.component": {
+      "calls": 7,
+      "in_total": 7067,
+      "out_total": 7115,
+      "max_in": 1620,
+      "max_out": 1322
+    },
+    "rollup.repo": {
+      "calls": 1,
+      "in_total": 1575,
+      "out_total": 449,
+      "max_in": 1575,
+      "max_out": 449
+    },
+    "brief.capability": {
+      "calls": 21,
+      "in_total": 8437,
+      "out_total": 2120,
+      "max_in": 579,
+      "max_out": 133
+    },
+    "brief.entity": {
+      "calls": 3,
+      "in_total": 1701,
+      "out_total": 877,
+      "max_in": 567,
+      "max_out": 296
+    },
+    "brief.purpose": {
+      "calls": 3,
+      "in_total": 1716,
+      "out_total": 274,
+      "max_in": 572,
+      "max_out": 115
+    },
+    "brief.question": {
+      "calls": 1,
+      "in_total": 151,
+      "out_total": 18,
+      "max_in": 151,
+      "max_out": 18
+    },
+    "plan.A": {
+      "calls": 1,
+      "in_total": 1419,
+      "out_total": 1226,
+      "max_in": 1419,
+      "max_out": 1226
+    },
+    "plan.B": {
+      "calls": 2,
+      "in_total": 11089,
+      "out_total": 492,
+      "max_in": 5595,
+      "max_out": 287
+    },
+    "write.section": {
+      "calls": 44,
+      "in_total": 159981,
+      "out_total": 29940,
+      "max_in": 7947,
+      "max_out": 1486
+    },
+    "write.page": {
+      "calls": 1,
+      "in_total": 6137,
+      "out_total": 932,
+      "max_in": 6137,
+      "max_out": 932
+    },
+    "repair": {
+      "calls": 1,
+      "in_total": 1212,
+      "out_total": 117,
+      "max_in": 1212,
+      "max_out": 117
+    },
+    "write.purpose": {
+      "calls": 9,
+      "in_total": 11718,
+      "out_total": 2035,
+      "max_in": 1724,
+      "max_out": 312
+    }
+  },
+  "totals": {
+    "calls": 94,
+    "in_total": 212203,
+    "out_total": 45595
+  },
+  "stats": {
+    "extract_calls": 0,
+    "chunked_files": 13,
+    "partial_files": 0,
+    "extract_degraded": 0,
+    "code_summaries": 3,
+    "facts_kept": 688,
+    "facts_dropped_ungrounded": 10,
+    "facts_dropped_short_quote": 4,
+    "facts_dropped_kind": 4,
+    "functions_kept": 376,
+    "functions_dropped": 1,
+    "extract_truncated": 0,
+    "extract_failed": 0,
+    "extract_empty": 0,
+    "extract_cache_hits": 64,
+    "ranges_extended_py": 17,
+    "ranges_extended_ts": 2,
+    "range_calls_added": 157,
+    "guards_sniffed": 31,
+    "controls_sniffed": 0,
+    "calls_exact": 131,
+    "calls_inferred": 359,
+    "calls_ambiguous": 23,
+    "calls_unknown": 1421,
+    "entries": 32,
+    "actors": 8,
+    "capabilities": 7,
+    "entities": 6,
+    "external_systems": 0,
+    "glossary_candidates": 0,
+    "removed_sentences": 43,
+    "files": 129,
+    "functions": 376,
+    "facts": 6569,
+    "edges": 503
+  },
+  "failures": {}
+}

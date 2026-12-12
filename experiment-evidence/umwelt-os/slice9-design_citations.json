@@ -1,0 +1,120 @@
+{
+  "wiki": "slice9-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 223172,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 932,
+    "no_range": 126,
+    "range_ok": 806,
+    "with_names": 47,
+    "names_supported": 46
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8648,
+    "names_supported": 0.9787
+  },
+  "problems": [
+    {
+      "page": "component--apps-web-modules-goals",
+      "cite": "apps/web/src/modules/goals/goal-form.tsx:171-171",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalFields",
+        "GoalForm",
+        "progress"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 228
+    },
+    "overview": {
+      "citations": 87,
+      "no_range": 14,
+      "range_ok": 73,
+      "chars": 18004
+    },
+    "index--architecture": {
+      "chars": 234
+    },
+    "architecture": {
+      "citations": 162,
+      "no_range": 16,
+      "range_ok": 146,
+      "with_names": 4,
+      "names_supported": 4,
+      "chars": 35225
+    },
+    "index--components": {
+      "chars": 1506
+    },
+    "component--core-auth": {
+      "citations": 165,
+      "no_range": 18,
+      "range_ok": 147,
+      "with_names": 18,
+      "names_supported": 18,
+      "chars": 35805
+    },
+    "component--modules-goals": {
+      "citations": 97,
+      "no_range": 9,
+      "range_ok": 88,
+      "chars": 24153
+    },
+    "component--modules-tasks": {
+      "citations": 110,
+      "no_range": 9,
+      "range_ok": 101,
+      "chars": 26073
+    },
+    "component--apps-web-modules-account": {
+      "citations": 56,
+      "no_range": 13,
+      "range_ok": 43,
+      "chars": 16551
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 84,
+      "no_range": 11,
+      "range_ok": 73,
+      "with_names": 20,
+      "names_supported": 19,
+      "chars": 19775
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 62,
+      "no_range": 8,
+      "range_ok": 54,
+      "with_names": 5,
+      "names_supported": 5,
+      "chars": 15859
+    },
+    "index--flows": {
+      "chars": 224
+    },
+    "key_flows": {
+      "citations": 74,
+      "no_range": 16,
+      "range_ok": 58,
+      "chars": 22048
+    },
+    "index--operations": {
+      "chars": 167
+    },
+    "configuration": {
+      "citations": 35,
+      "no_range": 12,
+      "range_ok": 23,
+      "chars": 7320
+    }
+  }
+}

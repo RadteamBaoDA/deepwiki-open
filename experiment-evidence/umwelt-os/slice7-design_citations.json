@@ -1,0 +1,166 @@
+{
+  "wiki": "slice7-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 208867,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 879,
+    "no_range": 126,
+    "range_ok": 753,
+    "with_names": 21,
+    "names_supported": 15
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8567,
+    "names_supported": 0.7143
+  },
+  "problems": [
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/dependencies.py:117-118",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session",
+        "_current_session",
+        "is_instance_operator"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/dependencies.py:121-122",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session",
+        "_current_session",
+        "is_instance_operator"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/dependencies.py:129-130",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session",
+        "_current_session",
+        "is_instance_operator"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/dependencies.py:139-140",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session",
+        "_current_session",
+        "is_instance_operator"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/deletion_worker.py:113-119",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_id",
+        "process_account_deletion",
+        "workspace_id"
+      ]
+    },
+    {
+      "page": "component--core-auth",
+      "cite": "core/auth/deletion_worker.py:102-103",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_id",
+        "process_account_deletion",
+        "workspace_id"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 222
+    },
+    "overview": {
+      "citations": 57,
+      "no_range": 8,
+      "range_ok": 49,
+      "chars": 13964
+    },
+    "index--architecture": {
+      "chars": 285
+    },
+    "architecture": {
+      "citations": 158,
+      "no_range": 10,
+      "range_ok": 148,
+      "chars": 31417
+    },
+    "index--components": {
+      "chars": 1340
+    },
+    "component--core-auth": {
+      "citations": 156,
+      "no_range": 21,
+      "range_ok": 135,
+      "with_names": 20,
+      "names_supported": 14,
+      "chars": 32650
+    },
+    "component--modules-goals": {
+      "citations": 87,
+      "no_range": 11,
+      "range_ok": 76,
+      "chars": 21447
+    },
+    "component--modules-tasks": {
+      "citations": 97,
+      "no_range": 9,
+      "range_ok": 88,
+      "chars": 24502
+    },
+    "component--apps-web-modules-account": {
+      "citations": 55,
+      "no_range": 12,
+      "range_ok": 43,
+      "with_names": 1,
+      "names_supported": 1,
+      "chars": 16258
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 54,
+      "no_range": 11,
+      "range_ok": 43,
+      "chars": 14887
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 51,
+      "no_range": 8,
+      "range_ok": 43,
+      "chars": 14676
+    },
+    "index--flows": {
+      "chars": 226
+    },
+    "key_flows": {
+      "citations": 120,
+      "no_range": 18,
+      "range_ok": 102,
+      "chars": 29048
+    },
+    "index--operations": {
+      "chars": 162
+    },
+    "configuration": {
+      "citations": 44,
+      "no_range": 18,
+      "range_ok": 26,
+      "chars": 7783
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "wiki": "slice6-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 208462,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 879,
+    "no_range": 129,
+    "range_ok": 750,
+    "with_names": 8,
+    "names_supported": 8
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8532,
+    "names_supported": 1.0
+  },
+  "problems": [],
+  "per_page": {
+    "index--overview": {
+      "chars": 261
+    },
+    "overview": {
+      "citations": 88,
+      "no_range": 10,
+      "range_ok": 78,
+      "chars": 19958
+    },
+    "index--architecture": {
+      "chars": 256
+    },
+    "architecture": {
+      "citations": 180,
+      "no_range": 17,
+      "range_ok": 163,
+      "chars": 37187
+    },
+    "index--components": {
+      "chars": 1379
+    },
+    "component--core-auth": {
+      "citations": 106,
+      "no_range": 19,
+      "range_ok": 87,
+      "chars": 27053
+    },
+    "component--modules-goals": {
+      "citations": 89,
+      "no_range": 10,
+      "range_ok": 79,
+      "chars": 20070
+    },
+    "component--modules-tasks": {
+      "citations": 107,
+      "no_range": 9,
+      "range_ok": 98,
+      "chars": 25279
+    },
+    "component--apps-web-modules-account": {
+      "citations": 51,
+      "no_range": 12,
+      "range_ok": 39,
+      "with_names": 2,
+      "names_supported": 2,
+      "chars": 14702
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 67,
+      "no_range": 13,
+      "range_ok": 54,
+      "with_names": 6,
+      "names_supported": 6,
+      "chars": 16614
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 52,
+      "no_range": 8,
+      "range_ok": 44,
+      "chars": 14988
+    },
+    "index--flows": {
+      "chars": 235
+    },
+    "key_flows": {
+      "citations": 103,
+      "no_range": 17,
+      "range_ok": 86,
+      "chars": 23638
+    },
+    "index--operations": {
+      "chars": 186
+    },
+    "configuration": {
+      "citations": 36,
+      "no_range": 14,
+      "range_ok": 22,
+      "chars": 6656
+    }
+  }
+}
