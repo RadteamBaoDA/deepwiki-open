@@ -1,0 +1,112 @@
+{
+  "wiki": "slice18-design_wiki.json",
+  "engine": "v2",
+  "wiki_type": "comprehensive",
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "chars": 213964,
+    "pages": 15,
+    "pages_without_citation": 5,
+    "citations": 889,
+    "no_range": 117,
+    "range_ok": 772,
+    "with_names": 5,
+    "names_supported": 4
+  },
+  "distinct_cited_files": 67,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 1.0,
+    "with_line_range": 0.8684,
+    "names_supported": 0.8
+  },
+  "problems": [
+    {
+      "page": "component--apps-web-modules-tasks",
+      "cite": "apps/web/src/modules/tasks/api.ts:29-29",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "fetchTasks"
+      ]
+    }
+  ],
+  "per_page": {
+    "index--overview": {
+      "chars": 287
+    },
+    "overview": {
+      "citations": 74,
+      "no_range": 11,
+      "range_ok": 63,
+      "chars": 18085
+    },
+    "index--architecture": {
+      "chars": 324
+    },
+    "architecture": {
+      "citations": 163,
+      "no_range": 16,
+      "range_ok": 147,
+      "chars": 34268
+    },
+    "index--components": {
+      "chars": 1332
+    },
+    "component--modules-goals": {
+      "citations": 96,
+      "no_range": 9,
+      "range_ok": 87,
+      "chars": 22190
+    },
+    "component--modules-tasks": {
+      "citations": 97,
+      "no_range": 9,
+      "range_ok": 88,
+      "chars": 23011
+    },
+    "component--core-auth": {
+      "citations": 124,
+      "no_range": 18,
+      "range_ok": 106,
+      "chars": 27829
+    },
+    "component--apps-web-modules-goals": {
+      "citations": 70,
+      "no_range": 13,
+      "range_ok": 57,
+      "chars": 19037
+    },
+    "component--apps-web-modules-account": {
+      "citations": 53,
+      "no_range": 13,
+      "range_ok": 40,
+      "chars": 15151
+    },
+    "component--apps-web-modules-tasks": {
+      "citations": 60,
+      "no_range": 8,
+      "range_ok": 52,
+      "with_names": 5,
+      "names_supported": 4,
+      "chars": 15882
+    },
+    "index--flows": {
+      "chars": 201
+    },
+    "key_flows": {
+      "citations": 119,
+      "no_range": 11,
+      "range_ok": 108,
+      "chars": 29365
+    },
+    "index--operations": {
+      "chars": 141
+    },
+    "configuration": {
+      "citations": 33,
+      "no_range": 9,
+      "range_ok": 24,
+      "chars": 6861
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "functional": {
+    "engine": "functional",
+    "depth": "comprehensive",
+    "pages": 56,
+    "use_cases": 32,
+    "failed": [],
+    "templates_used": 77,
+    "goal_reasons": {
+      "UC-AUT-08": "generic_actor",
+      "UC-AUT-01": "slot_check",
+      "UC-OWN-02": "slot_check",
+      "UC-AUT-05": "generic_actor",
+      "UC-AUT-07": "slot_check",
+      "UC-ACC-04": "slot_check",
+      "UC-GOA-07": "conditional_effect_entity",
+      "UC-GOA-08": "conditional_effect_entity",
+      "UC-GOA-01": "slot_check"
+    },
+    "goal_refused": {
+      "UC-AUT-08": "Let a signed-in user with account write access end one of their other sessions so that it can no longer be used.",
+      "UC-AUT-01": "Confirm that a signed-in user's login session is valid, active, and tied to an active account before returning the current session state.",
+      "UC-OWN-02": "Let a visitor find out whether the initial owner setup is complete.",
+      "UC-AUT-05": "Let a signed-in user with account write access end their current login session safely.",
+      "UC-AUT-07": "Let a user with account write access end all of their other active login sessions.",
+      "UC-ACC-04": "Erase the data of disabled accounts with pending deletion requests in resumable stages, so each request ends as complete or failed.",
+      "UC-GOA-07": "A user with workspace write access marks a task's state from the task list, and the system updates the task and its goal progress as needed.",
+      "UC-GOA-08": "Let a user with workspace write access change a task from the Task form and keep the related goal's progress current.",
+      "UC-GOA-01": "A user with workspace write access accepts a plan proposal so that an active goal is updated with its milestones, tasks, and linked entities."
+    },
+    "rule_repairs": 40,
+    "rule_repairs_ok": 35,
+    "phrase_errors": 0,
+    "steps_total": 189,
+    "removed_sentences": 12,
+    "leaks_fixed": 0,
+    "leaks_replaced": 34,
+    "unknowns": {
+      "capability_naming": {
+        "open": 2,
+        "resolved": 0,
+        "report_only": 0
+      },
+      "entity_meaning": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 5
+      },
+      "orphan_entry": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 1
+      },
+      "state_gap": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 11
+      },
+      "ui_only_permission": {
+        "open": 0,
+        "resolved": 0,
+        "report_only": 3
+      }
+    },
+    "meter": {
+      "rollup.component": {
+        "calls": 7,
+        "in_total": 8679,
+        "out_total": 8321,
+        "max_in": 1847,
+        "max_out": 1656
+      },
+      "rollup.repo": {
+        "calls": 1,
+        "in_total": 2066,
+        "out_total": 548,
+        "max_in": 2066,
+        "max_out": 548
+      },
+      "brief.capability": {
+        "calls": 21,
+        "in_total": 8395,
+        "out_total": 2130,
+        "max_in": 567,
+        "max_out": 155
+      },
+      "brief.entity": {
+        "calls": 3,
+        "in_total": 1701,
+        "out_total": 813,
+        "max_in": 567,
+        "max_out": 281
+      },
+      "brief.purpose": {
+        "calls": 3,
+        "in_total": 1689,
+        "out_total": 283,
+        "max_in": 563,
+        "max_out": 104
+      },
+      "brief.question": {
+        "calls": 2,
+        "in_total": 449,
+        "out_total": 36,
+        "max_in": 264,
+        "max_out": 18
+      },
+      "rule.phrase": {
+        "calls": 10,
+        "in_total": 40448,
+        "out_total": 5442,
+        "max_in": 4982,
+        "max_out": 681
+      },
+      "rule.phrase.repair": {
+        "calls": 9,
+        "in_total": 12360,
+        "out_total": 1467,
+        "max_in": 2363,
+        "max_out": 320
+      },
+      "uc.phrase": {
+        "calls": 28,
+        "in_total": 73968,
+        "out_total": 12995,
+        "max_in": 3966,
+        "max_out": 1218
+      },
+      "fn.page": {
+        "calls": 9,
+        "in_total": 6432,
+        "out_total": 2276,
+        "max_in": 917,
+        "max_out": 452
+      }
+    },
+    "totals": {
+      "calls": 93,
+      "in_total": 156187,
+      "out_total": 34311
+    },
+    "stats": {
+      "extract_calls": 0,
+      "chunked_files": 13,
+      "partial_files": 0,
+      "extract_degraded": 0,
+      "code_summaries": 3,
+      "facts_kept": 688,
+      "facts_dropped_ungrounded": 10,
+      "facts_dropped_short_quote": 4,
+      "facts_dropped_kind": 4,
+      "functions_kept": 376,
+      "functions_dropped": 1,
+      "extract_truncated": 0,
+      "extract_failed": 0,
+      "extract_empty": 0,
+      "extract_cache_hits": 64,
+      "ranges_extended_py": 17,
+      "ranges_extended_ts": 2,
+      "range_calls_added": 157,
+      "guards_sniffed": 31,
+      "message_constants": 1,
+      "navigation_sniffed": 0,
+      "controls_sniffed": 0,
+      "calls_exact": 131,
+      "calls_inferred": 359,
+      "calls_ambiguous": 23,
+      "calls_unknown": 1421,
+      "entries": 32,
+      "actors": 8,
+      "capabilities": 7,
+      "entities": 6,
+      "external_systems": 0,
+      "glossary_candidates": 0,
+      "removed_sentences": 40,
+      "files": 129,
+      "functions": 376,
+      "facts": 6575,
+      "edges": 503
+    }
+  }
+}

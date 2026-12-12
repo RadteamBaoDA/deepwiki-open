@@ -1,0 +1,4798 @@
+{
+  "wiki": "slice28-functional_wiki.json",
+  "engine": "v1",
+  "wiki_type": null,
+  "model": "claude-haiku-5-5",
+  "totals": {
+    "citations": 2731,
+    "no_range": 119,
+    "range_ok": 2585,
+    "bad_range": 27,
+    "chars": 691690,
+    "pages": 71,
+    "with_names": 907,
+    "names_supported": 427,
+    "pages_without_citation": 1
+  },
+  "distinct_cited_files": 222,
+  "rates": {
+    "file_exists": 1.0,
+    "range_valid": 0.9897,
+    "with_line_range": 0.9564,
+    "names_supported": 0.4708
+  },
+  "problems": [
+    {
+      "page": "page-1",
+      "cite": "modules/knowledge/documents/_deletion.py:1043-1059",
+      "why": "range outside file (1058 lines)"
+    },
+    {
+      "page": "page-2",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-2",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-3",
+      "cite": "modules/knowledge/documents/_evidence.py:267-279",
+      "why": "range outside file (278 lines)"
+    },
+    {
+      "page": "page-3",
+      "cite": "tests/unit/modules/chat/test_retrieval.py:463-485",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "retrieved_evidence"
+      ]
+    },
+    {
+      "page": "page-3",
+      "cite": "modules/connectors/service/github_hints.py:1155-1201",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "SourceRead"
+      ]
+    },
+    {
+      "page": "page-4",
+      "cite": "scripts/importlinter_contracts.py:93-109",
+      "why": "range outside file (108 lines)"
+    },
+    {
+      "page": "page-4",
+      "cite": "scripts/importlinter_contracts.py:93-109",
+      "why": "range outside file (108 lines)"
+    },
+    {
+      "page": "page-4",
+      "cite": "scripts/importlinter_contracts.py:93-109",
+      "why": "range outside file (108 lines)"
+    },
+    {
+      "page": "page-4",
+      "cite": "scripts/importlinter_contracts.py:93-109",
+      "why": "range outside file (108 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "apps/web/src/modules/dashboard/dashboard-page.tsx:671-718",
+      "why": "range outside file (717 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "modules/dashboard/_crud.py:1119-1141",
+      "why": "range outside file (1140 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "apps/web/src/modules/dashboard/gadgets/github-project-gadget.tsx:269-286",
+      "why": "range outside file (285 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "modules/dashboard/_crud.py:1119-1141",
+      "why": "range outside file (1140 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "apps/web/src/modules/dashboard/dashboard-page.tsx:671-718",
+      "why": "range outside file (717 lines)"
+    },
+    {
+      "page": "page-5",
+      "cite": "apps/web/src/modules/dashboard/gadgets/github-project-gadget.tsx:269-286",
+      "why": "range outside file (285 lines)"
+    },
+    {
+      "page": "page-6",
+      "cite": "modules/agents/_public/traces.py:208-221",
+      "why": "range outside file (220 lines)"
+    },
+    {
+      "page": "page-6",
+      "cite": "modules/agents/_public/budget.py:311-322",
+      "why": "range outside file (321 lines)"
+    },
+    {
+      "page": "page-7",
+      "cite": "modules/knowledge/documents/_evidence.py:267-279",
+      "why": "range outside file (278 lines)"
+    },
+    {
+      "page": "page-7",
+      "cite": "tests/integration/test_p15_search.py:224-233",
+      "why": "range outside file (232 lines)"
+    },
+    {
+      "page": "page-8",
+      "cite": "modules/ingestion/descriptor.py:68-86",
+      "why": "range outside file (85 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/components/ui/pagination.tsx:92-106",
+      "why": "range outside file (105 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/modules/settings/settings-workspace.tsx:1-9",
+      "why": "range outside file (8 lines)"
+    },
+    {
+      "page": "page-9",
+      "cite": "apps/web/src/components/ui/pagination.tsx:92-106",
+      "why": "range outside file (105 lines)"
+    },
+    {
+      "page": "page-10",
+      "cite": "modules/translations/inputs.py:88-108",
+      "why": "range outside file (107 lines)"
+    },
+    {
+      "page": "page-14",
+      "cite": "modules/timeline/_export.py:519-536",
+      "why": "range outside file (535 lines)"
+    },
+    {
+      "page": "page-15",
+      "cite": "modules/tools/mcp_repository.py:1170-1183",
+      "why": "range outside file (1182 lines)"
+    },
+    {
+      "page": "fn-overview",
+      "cite": "goals/api.ts:13-13",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "acceptPlan",
+        "createGoal",
+        "createTask",
+        "deleteGoal",
+        "deleteTask",
+        "updateGoal",
+        "updateTask"
+      ]
+    },
+    {
+      "page": "fn-overview",
+      "cite": "tasks/api.ts:29-29",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "acceptPlan",
+        "createGoal",
+        "createTask",
+        "deleteGoal",
+        "deleteTask",
+        "updateGoal",
+        "updateTask"
+      ]
+    },
+    {
+      "page": "fn-overview",
+      "cite": "tasks/api.ts:34-34",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "acceptPlan",
+        "createGoal",
+        "createTask",
+        "deleteGoal",
+        "deleteTask",
+        "updateGoal",
+        "updateTask"
+      ]
+    },
+    {
+      "page": "fn-overview",
+      "cite": "goals/goal-form.tsx:424-424",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "acceptPlan",
+        "createGoal",
+        "createTask",
+        "deleteGoal",
+        "deleteTask",
+        "updateGoal",
+        "updateTask"
+      ]
+    },
+    {
+      "page": "fn-overview",
+      "cite": "account/change-password-dialog.tsx:39-39",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth_session",
+        "google_start",
+        "google_status",
+        "login",
+        "logout",
+        "reauthenticate",
+        "revoke_other_sessions",
+        "revoke_session"
+      ]
+    },
+    {
+      "page": "fn-overview",
+      "cite": "account/account-deletion.tsx:52-52",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "usePreferencesSave"
+      ]
+    },
+    {
+      "page": "fn-overview",
+      "cite": "account/preferences-dialog.tsx:408-408",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "usePreferencesSave"
+      ]
+    },
+    {
+      "page": "fn-feature--cap-3f0d8680",
+      "cite": "tasks/routes.py:99-99",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "None",
+        "and",
+        "not",
+        "tzinfo",
+        "utcoffset",
+        "value"
+      ]
+    },
+    {
+      "page": "fn-feature--cap-9056fbe1",
+      "cite": "account/change-password-dialog.tsx:39-39",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "useChangePassword"
+      ]
+    },
+    {
+      "page": "fn-feature--cap-d0941e68",
+      "cite": "account/preferences-dialog.tsx:408-408",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "usePreferencesSave"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-08",
+      "cite": "auth/routes.py:1264-1265",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "revoke_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-08",
+      "cite": "auth/routes.py:1266-1267",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "revoke_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-08",
+      "cite": "auth/routes.py:1268-1273",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "revoke_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-08",
+      "cite": "auth/routes.py:1275-1276",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "revoke_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-08",
+      "cite": "auth/routes.py:1264-1265",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "revoke_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-08",
+      "cite": "auth/routes.py:1266-1267",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "revoke_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-08",
+      "cite": "auth/routes.py:1275-1276",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "revoke_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-02",
+      "cite": "auth/deletion_routes.py:146-147",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion_status"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-02",
+      "cite": "auth/deletion_routes.py:146-147",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion_status"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:1026-1026",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_userinfo_valid"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:1025-1025",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_userinfo_valid"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:1054-1062",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_callback"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:1070-1071",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_callback"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:1073-1075",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_callback"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/public.py:71-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "get_active_account"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:478-483",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "get_active_account"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:981-983",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_link_branch"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:985-985",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_link_branch"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:988-988",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_link_branch"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:1008-1011",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_consume_google_state"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/public.py:29-34",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "normalize_account_email"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/public.py:36-37",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "normalize_account_email"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:437-439",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "normalize_account_email"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:487-492",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "normalize_account_email"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/routes.py:429-430",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "normalize_account_email"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-01",
+      "cite": "auth/dependencies.py:57-58",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "normalize_account_email"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-03",
+      "cite": "auth/dependencies.py:117-118",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-03",
+      "cite": "auth/dependencies.py:121-122",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-03",
+      "cite": "auth/dependencies.py:129-130",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-03",
+      "cite": "auth/dependencies.py:132-132",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-03",
+      "cite": "auth/public.py:71-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "get_active_account"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-03",
+      "cite": "auth/dependencies.py:117-118",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-03",
+      "cite": "auth/dependencies.py:121-122",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-03",
+      "cite": "auth/dependencies.py:129-130",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-03",
+      "cite": "auth/dependencies.py:139-140",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/dependencies.py:117-118",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/dependencies.py:121-122",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/dependencies.py:132-132",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/public.py:71-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "get_active_account"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/routes.py:1174-1175",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/routes.py:1180-1180",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/dependencies.py:117-118",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/dependencies.py:121-122",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/routes.py:487-492",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/routes.py:524-532",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/dependencies.py:129-130",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/routes.py:1174-1175",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-01",
+      "cite": "auth/dependencies.py:139-140",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:716-717",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:719-722",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:725-726",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/dependencies.py:132-132",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/public.py:71-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "get_active_account"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:716-717",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:168-173",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_allow_attempt"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/dependencies.py:177-178",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "require_account_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/dependencies.py:117-118",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/dependencies.py:121-122",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/dependencies.py:180-185",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "require_account_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:736-737",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:487-492",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:524-532",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:533-541",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:763-764",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:719-722",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:725-726",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/routes.py:727-730",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/dependencies.py:129-130",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-02",
+      "cite": "auth/dependencies.py:139-140",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_account_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-02",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-02",
+      "cite": "auth/public.py:71-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-02",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-02",
+      "cite": "auth/routes.py:487-492",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-02",
+      "cite": "auth/routes.py:524-532",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOO-02",
+      "cite": "auth/routes.py:533-541",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/routes.py:311-312",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "login"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/routes.py:355-355",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_verify"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/routes.py:366-366",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_verify"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/public.py:71-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_verify"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/routes.py:414-414",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_verify"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/routes.py:311-312",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "login"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/routes.py:168-173",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_allow_attempt"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/routes.py:200-205",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_precheck"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/public.py:29-34",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "normalize_account_email"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/public.py:36-37",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "normalize_account_email"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/routes.py:372-373",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_verify"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-04",
+      "cite": "auth/routes.py:392-402",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_verify"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-05",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-05",
+      "cite": "auth/routes.py:524-532",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-05",
+      "cite": "auth/public.py:71-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "get_active_account"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-05",
+      "cite": "auth/routes.py:533-541",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-05",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-05",
+      "cite": "auth/routes.py:487-492",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-05",
+      "cite": "auth/routes.py:524-532",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-05",
+      "cite": "auth/routes.py:533-541",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-06",
+      "cite": "auth/routes.py:168-173",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_allow_attempt"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-06",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-06",
+      "cite": "auth/public.py:71-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "get_active_account"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-06",
+      "cite": "auth/routes.py:646-646",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reauthenticate"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-06",
+      "cite": "auth/routes.py:168-173",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_allow_attempt"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-06",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-06",
+      "cite": "auth/routes.py:487-492",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-06",
+      "cite": "auth/routes.py:524-532",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-06",
+      "cite": "auth/routes.py:533-541",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-AUT-07",
+      "cite": "auth/routes.py:1244-1249",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "revoke_other_sessions"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/routes.py:259-260",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/routes.py:261-262",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/routes.py:263-264",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/public.py:50-51",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "provision_bootstrap_account_in_uow"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/routes.py:259-260",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/routes.py:261-262",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/routes.py:263-264",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/routes.py:266-267",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/routes.py:168-173",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_allow_attempt"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/public.py:48-49",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "provision_bootstrap_account_in_uow"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-01",
+      "cite": "auth/routes.py:279-280",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:182-184",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "recover_account_deletions"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:87-90",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_service.py:35-36",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:102-103",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_service.py:32-34",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "authorize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:96-96",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_auxiliary.py:73-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "erase_auxiliary_data"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_auxiliary.py:74-76",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "erase_auxiliary_data"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:37-37",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "finalize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:40-40",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "finalize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:41-41",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "finalize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:49-49",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "finalize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:53-53",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "finalize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:54-54",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "finalize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:123-125",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:132-136",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:136-152",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:151-151",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:87-90",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_service.py:35-36",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "authorize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_service.py:38-39",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "authorize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:102-103",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:113-119",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "process_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-04",
+      "cite": "auth/deletion_worker.py:35-36",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "finalize_account_erasure"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-04",
+      "cite": "goals/public.py:400-401",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-04",
+      "cite": "goals/public.py:809-814",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-04",
+      "cite": "goals/public.py:815-820",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-04",
+      "cite": "goals/public.py:829-829",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-04",
+      "cite": "goals/public.py:400-401",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-04",
+      "cite": "goals/public.py:809-814",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-04",
+      "cite": "goals/public.py:815-820",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-04",
+      "cite": "tasks/public.py:990-991",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "detach_goal_tasks"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:795-802",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "goals/public.py:436-447",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:815-816",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:817-822",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:831-832",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:831-831",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:832-832",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "goals/public.py:525-525",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "goals/public.py:300-302",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "goals/public.py:535-537",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:795-802",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/routes.py:43-43",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:815-816",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "goals/public.py:449-450",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:817-822",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/public.py:823-828",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "goals/public.py:529-534",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-05",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/public.py:714-714",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/public.py:300-302",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/public.py:716-722",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/schemas.py:86-87",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalUpdate",
+        "patch_has_mutation"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/public.py:671-672",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalUpdate",
+        "patch_has_mutation"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/schemas.py:88-89",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalUpdate",
+        "patch_has_mutation"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/schemas.py:90-91",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalUpdate",
+        "patch_has_mutation"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/schemas.py:92-97",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalUpdate",
+        "patch_has_mutation"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/public.py:400-401",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/public.py:656-661",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/public.py:662-667",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "tasks/public.py:944-945",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_linked_tasks"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "tasks/public.py:960-965",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_linked_tasks"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "goals/public.py:690-691",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-06",
+      "cite": "tasks/public.py:364-365",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "goals/public.py:436-447",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:516-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_apply_task_patch"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:639-639",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "goals/public.py:525-525",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "goals/public.py:300-302",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "goals/public.py:535-537",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:626-627",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/schemas.py:74-75",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/schemas.py:76-77",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:613-614",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/schemas.py:78-81",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:537-544",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_task_goal_locator"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:43-43",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_task_goal_locator"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:599-600",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_task_goal_locator"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "goals/public.py:449-450",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:555-560",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "goals/public.py:420-421",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "require_active_goal_link"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "require_active_goal_link"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:364-365",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:628-629",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "goals/public.py:529-534",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/public.py:561-566",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-07",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "goals/public.py:436-447",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:516-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_apply_task_patch"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:639-639",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "goals/public.py:525-525",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "goals/public.py:300-302",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "goals/public.py:535-537",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:626-627",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/schemas.py:74-75",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/schemas.py:76-77",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:613-614",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/schemas.py:78-81",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskUpdate",
+        "due_fields_are_exclusive"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:537-544",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_task_goal_locator"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:43-43",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_task_goal_locator"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:599-600",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_task_goal_locator"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "goals/public.py:449-450",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:555-560",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "goals/public.py:420-421",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "require_active_goal_link"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "require_active_goal_link"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:364-365",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:628-629",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "update_task"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "goals/public.py:529-534",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/public.py:561-566",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-08",
+      "cite": "tasks/routes.py:48-48",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_update_revision"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:100-101",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/public.py:71-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:104-110",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:112-113",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:126-126",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:127-127",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:127-127",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:128-128",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:100-101",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/routes.py:168-173",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_allow_attempt"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/routes.py:487-492",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/routes.py:524-532",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/routes.py:533-541",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:104-110",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:112-113",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-ACC-01",
+      "cite": "auth/deletion_routes.py:115-116",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_account_deletion"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "account/change-password-dialog.tsx:39-39",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "useChangePassword"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:168-173",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_allow_attempt"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:670-671",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "change_password"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:672-675",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "change_password"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:676-676",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "change_password"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:677-677",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "change_password"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:680-688",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "change_password"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:168-173",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_allow_attempt"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:487-492",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_auth_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:524-532",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:533-541",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_owner_session"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:670-671",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "change_password"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "auth/routes.py:672-675",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "change_password"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OWN-03",
+      "cite": "account/change-password-dialog.tsx:39-39",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "useChangePassword"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-02",
+      "cite": "goals/public.py:564-581",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-02",
+      "cite": "goals/public.py:548-549",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-02",
+      "cite": "tasks/public.py:364-365",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/schemas.py:194-195",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "PlanProposal",
+        "task_instants_are_aware"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "tasks/public.py:416-421",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_task_in_uow"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "tasks/public.py:438-438",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_task_in_uow"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "tasks/public.py:443-443",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_task_in_uow"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:1089-1089",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept_plan"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/schemas.py:194-195",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "PlanProposal",
+        "task_instants_are_aware"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:1073-1074",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "PlanProposal",
+        "references_fit_proposal_bound"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:400-401",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_lock_goal"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:867-872",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_replay_accepted_plan"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:1016-1019",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_plan_acceptable"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:1020-1025",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_plan_acceptable"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:1026-1031",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_plan_acceptable"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:1032-1033",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_require_plan_acceptable"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:919-920",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:921-925",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:930-938",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "tasks/public.py:364-365",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "goals/public.py:420-421",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "require_active_goal_link"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "tasks/public.py:412-413",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_task_in_uow"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-01",
+      "cite": "tasks/public.py:415-426",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_task_in_uow"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "goals/public.py:436-447",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "tasks/public.py:438-438",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_task_in_uow"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "tasks/public.py:443-443",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_task_in_uow"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "goals/public.py:525-525",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "goals/public.py:300-302",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_task_milestone"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "goals/public.py:449-450",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "lock_owned_goal_links"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "tasks/public.py:364-365",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "goals/public.py:420-421",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "require_active_goal_link"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-GOA-03",
+      "cite": "tasks/routes.py:56-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "require_active_goal_link"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OTH-01",
+      "cite": "account/preferences-dialog.tsx:408-408",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "usePreferencesSave"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OTH-01",
+      "cite": "account/preferences-dialog.tsx:408-408",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "usePreferencesSave"
+      ]
+    },
+    {
+      "page": "fn-uc--UC-OTH-01",
+      "cite": "account/preferences-dialog.tsx:408-408",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "usePreferencesSave"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/tools.py:30-30",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalUpdate",
+        "expected_revision",
+        "min"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/tools.py:23-23",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "GoalUpdate",
+        "expected_revision",
+        "min"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:88-89",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:86-87",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/schemas.py:74-75",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard",
+        "modules",
+        "schemas",
+        "tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:669-670",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_update_title_clear",
+        "goals",
+        "guard",
+        "modules",
+        "schemas",
+        "title_cannot_be_cleared"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:84-85",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_update_title_clear",
+        "goals",
+        "guard",
+        "modules",
+        "schemas",
+        "title_cannot_be_cleared"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:626-627",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_update_title_clear",
+        "goals",
+        "guard",
+        "modules",
+        "schemas",
+        "title_cannot_be_cleared"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/schemas.py:72-73",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard",
+        "modules",
+        "schemas",
+        "tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:548-549",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "new_goal_task_link_guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:364-365",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard",
+        "lookup_error",
+        "validate_entity_references_for_write"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:737-738",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "get_goal_missing"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:809-814",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_goal_revision_mismatch"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:815-820",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_goal_revision_exhausted",
+        "goal_update_revision_exhausted"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:662-667",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_goal_revision_exhausted",
+        "goal_update_revision_exhausted"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:795-802",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task",
+        "task_missing_by_goal"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:921-925",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:690-691",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_reference_limit"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:1073-1074",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "entity_limit"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:206-207",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:432-433",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_ids_limit_guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:497-498",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "reconcile_goal_count_guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:905-906",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds",
+        "guard",
+        "manifest_limit"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:1032-1033",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds",
+        "guard",
+        "manifest_limit"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:55-56",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "new_goal_reference_limit_guard",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:134-136",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:203-204",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:181-182",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:930-938",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/schemas.py:39-40",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard",
+        "modules",
+        "schemas",
+        "tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:57-58",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:196-197",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:942-943",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "id_limit_unique",
+        "validate_linked_tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:916-917",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "id_limit_unique",
+        "linked_task_completion"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:869-870",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accepted_task_results",
+        "manifest_limit"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:537-544",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:613-614",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "due_date_due_at_exclusive"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:944-945",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "tombstones_in_list",
+        "validate_linked_tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:656-661",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_update_revision_mismatch"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:412-413",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_task_in_uow",
+        "guard",
+        "idempotency_scope"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:867-872",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_replay_accepted_plan",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:400-401",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal",
+        "row_missing"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/schemas.py:76-77",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "TaskCreate",
+        "due_fields_are_exclusive",
+        "guard",
+        "modules",
+        "schemas",
+        "tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/schemas.py:78-81",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard",
+        "modules",
+        "schemas",
+        "tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:90-91",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:92-97",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:960-965",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "live_or_tombstone_links",
+        "validate_linked_tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:815-816",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task",
+        "task_missing_after_load",
+        "task_missing_locked",
+        "task_missing_on_get"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:599-600",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task",
+        "task_missing_after_load",
+        "task_missing_locked",
+        "task_missing_on_get"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:680-681",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task",
+        "task_missing_after_load",
+        "task_missing_locked",
+        "task_missing_on_get"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/schemas.py:194-195",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goals",
+        "guard",
+        "modules",
+        "schemas"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:553-554",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:555-560",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:919-920",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_check_plan_bounds",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/schemas.py:30-31",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard",
+        "modules",
+        "schemas",
+        "tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/schemas.py:63-64",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard",
+        "modules",
+        "schemas",
+        "tasks"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:746-747",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "list_tasks",
+        "timezone_invalid"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:449-450",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_link_missing_guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:628-629",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "completed_at_only_for_done"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:671-672",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_update_status_clear"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:438-438",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "calc"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:714-714",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_progress_calculated",
+        "goal_progress_calculation"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "goals/public.py:525-525",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "goal_progress_calculated",
+        "goal_progress_calculation"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:516-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "calc"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-3f0d8680",
+      "cite": "tasks/public.py:832-832",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "delete_task",
+        "revision_increment"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:716-717",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:719-722",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/dependencies.py:139-140",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_inactive",
+        "account_session"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:372-373",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_verify",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:736-737",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:1266-1267",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "current_session_revoke_block"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:565-566",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "retry_rethrow"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:200-205",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_precheck",
+        "lock"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:1264-1265",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "session_id_length"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:1275-1276",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "session_not_deleted"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/dependencies.py:210-217",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "authorize_owner_write",
+        "csrf_invalid",
+        "require_account_write"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/dependencies.py:180-185",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "authorize_owner_write",
+        "csrf_invalid",
+        "require_account_write"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/dependencies.py:117-118",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_session",
+        "token_missing"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/dependencies.py:129-130",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_session",
+        "idle_timeout"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:392-402",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_verify",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:642-645",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "password_incorrect_reauth"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:727-730",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/dependencies.py:121-122",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_session",
+        "row_missing_or_expired"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:725-726",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:763-764",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_start",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-fc749882",
+      "cite": "auth/routes.py:226-226",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_login_record",
+        "backoff_delay"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:102-103",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion",
+        "lock_connection_changed"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_routes.py:115-116",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "accept",
+        "already",
+        "bound",
+        "receipt"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_auxiliary.py:94-95",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "erase_auxiliary_data",
+        "oauth_state_oversized"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_service.py:35-36",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "erasure_scope_not_authorized"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:87-90",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion",
+        "account_or_workspace_missing",
+        "finalize_account_erasure",
+        "guard",
+        "invariant_account_workspace"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:28-31",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion",
+        "account_or_workspace_missing",
+        "finalize_account_erasure",
+        "guard",
+        "invariant_account_workspace"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:35-36",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "finalize_account_erasure",
+        "guard",
+        "owner_missing"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_cleanup.py:68-68",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "table_owner",
+        "unregistered_table"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_cleanup.py:127-128",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "erase_database_stage",
+        "invalid_checkpoint"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_auxiliary.py:80-81",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "erase_auxiliary_data",
+        "scan_cursor_invalid"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_service.py:38-39",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "erasure_workspace_mismatch"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:113-119",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion",
+        "checkpoint_changed"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_cleanup.py:240-240",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "erase_account_data",
+        "unknown_phase"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:54-54",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion_operation",
+        "phase_complete",
+        "transition"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:96-96",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion",
+        "status_running"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:132-136",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion",
+        "status_failed"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:53-53",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion_operation",
+        "status_succeeded",
+        "transition"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_routes.py:127-127",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "core",
+        "deletion_routes",
+        "transition"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-b5c9ffed",
+      "cite": "auth/deletion_worker.py:151-151",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "account_deletion",
+        "retry_backoff"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-0a5fe730",
+      "cite": "auth/routes.py:918-920",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_login_branch",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-0a5fe730",
+      "cite": "auth/routes.py:943-944",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_link_branch",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-0a5fe730",
+      "cite": "auth/routes.py:951-953",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_link_branch",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-0a5fe730",
+      "cite": "auth/routes.py:906-916",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_login_branch",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-0a5fe730",
+      "cite": "auth/routes.py:955-957",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_link_branch",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-0a5fe730",
+      "cite": "auth/routes.py:870-871",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_invitation_branch",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-0a5fe730",
+      "cite": "auth/routes.py:851-853",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_google_invitation_branch",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-9056fbe1",
+      "cite": "auth/routes.py:279-280",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "core",
+        "guard",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-9056fbe1",
+      "cite": "auth/routes.py:670-671",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "core",
+        "guard",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-9056fbe1",
+      "cite": "auth/routes.py:259-260",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-9056fbe1",
+      "cite": "auth/routes.py:263-264",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "create_owner",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-9056fbe1",
+      "cite": "auth/routes.py:672-675",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "password_must_differ"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:371-372",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_identity_incomplete",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/dependencies.py:207-208",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "authorize_owner_write",
+        "core",
+        "create_owner",
+        "guard",
+        "origin_denied",
+        "require_account_write",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:311-312",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "authorize_owner_write",
+        "core",
+        "create_owner",
+        "guard",
+        "origin_denied",
+        "require_account_write",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:261-262",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "authorize_owner_write",
+        "core",
+        "create_owner",
+        "guard",
+        "origin_denied",
+        "require_account_write",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/dependencies.py:177-178",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "authorize_owner_write",
+        "core",
+        "create_owner",
+        "guard",
+        "origin_denied",
+        "require_account_write",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:315-316",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "core",
+        "create_owner",
+        "guard",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:266-267",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "core",
+        "create_owner",
+        "guard",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:278-279",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "actor_account_missing",
+        "auth"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:347-348",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "actor_missing",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:317-318",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "actor_in_lock_set",
+        "auth"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:334-339",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth_session_invalid",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:487-492",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth_session_invalid"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:524-532",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "core",
+        "guard",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "tasks/public.py:156-157",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "owner_missing"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:533-541",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "csrf_invalid"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "tasks/public.py:240-243",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "count_changed",
+        "validate_export_fences"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:340-343",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "csrf_mismatch",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:264-269",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "session_current_check"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:437-439",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "core",
+        "guard",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:382-383",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "google_identity_invalid",
+        "guard",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:241-249",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "admission_session_set",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:197-203",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "authentication_required",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "goals/public.py:247-250",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "count_changed",
+        "validate_export_fences"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:519-520",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "auth",
+        "core",
+        "guard",
+        "routes"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "goals/public.py:173-174",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "owner_kind_limit"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "tasks/public.py:154-155",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "export_page",
+        "owner_kind_limit"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:162-163",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "demo_owner_missing",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/routes.py:168-173",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "_allow_attempt",
+        "throttle"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:232-240",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "admission_account_set",
+        "guard"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "auth/public.py:230-231",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "guard",
+        "multi_workspace_gate_type"
+      ]
+    },
+    {
+      "page": "fn-rules--cap-gen",
+      "cite": "tasks/public.py:1115-1115",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "calculation",
+        "hours_until_due",
+        "rule"
+      ]
+    },
+    {
+      "page": "fn-tests--cap-3f0d8680",
+      "cite": "goals/api.ts:79-79",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "None",
+        "idempotency_key",
+        "not"
+      ]
+    },
+    {
+      "page": "fn-tests--cap-3f0d8680",
+      "cite": "goals/api.ts:79-79",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "None",
+        "idempotency_key",
+        "not"
+      ]
+    },
+    {
+      "page": "fn-tests--cap-fc749882",
+      "cite": "auth/routes.py:1153-1154",
+      "why": "no named identifier in cited lines",
+      "names": [
+        "csrf_is_current"
+      ]
+    }
+  ],
+  "per_page": {
+    "page-1": {
+      "citations": 19,
+      "no_range": 4,
+      "range_ok": 14,
+      "bad_range": 1,
+      "chars": 7602
+    },
+    "page-2": {
+      "citations": 14,
+      "no_range": 8,
+      "range_ok": 4,
+      "bad_range": 2,
+      "chars": 4265
+    },
+    "page-3": {
+      "citations": 45,
+      "no_range": 8,
+      "range_ok": 36,
+      "with_names": 25,
+      "names_supported": 23,
+      "bad_range": 1,
+      "chars": 15031
+    },
+    "page-4": {
+      "citations": 25,
+      "no_range": 8,
+      "range_ok": 13,
+      "bad_range": 4,
+      "chars": 11596
+    },
+    "page-5": {
+      "citations": 33,
+      "no_range": 8,
+      "bad_range": 6,
+      "range_ok": 19,
+      "chars": 12588
+    },
+    "page-6": {
+      "citations": 22,
+      "no_range": 9,
+      "range_ok": 11,
+      "bad_range": 2,
+      "chars": 10192
+    },
+    "page-7": {
+      "citations": 19,
+      "no_range": 8,
+      "range_ok": 9,
+      "bad_range": 2,
+      "chars": 9652
+    },
+    "page-8": {
+      "citations": 28,
+      "no_range": 9,
+      "range_ok": 18,
+      "bad_range": 1,
+      "chars": 12338
+    },
+    "page-9": {
+      "citations": 20,
+      "no_range": 8,
+      "bad_range": 5,
+      "range_ok": 7,
+      "chars": 8706
+    },
+    "page-10": {
+      "citations": 21,
+      "no_range": 8,
+      "range_ok": 12,
+      "bad_range": 1,
+      "chars": 8833
+    },
+    "page-11": {
+      "citations": 21,
+      "no_range": 8,
+      "range_ok": 13,
+      "chars": 9528
+    },
+    "page-12": {
+      "citations": 29,
+      "no_range": 8,
+      "range_ok": 21,
+      "chars": 12119
+    },
+    "page-13": {
+      "citations": 11,
+      "no_range": 8,
+      "range_ok": 3,
+      "chars": 5297
+    },
+    "page-14": {
+      "citations": 17,
+      "no_range": 8,
+      "range_ok": 8,
+      "bad_range": 1,
+      "chars": 7535
+    },
+    "page-15": {
+      "citations": 27,
+      "no_range": 9,
+      "range_ok": 17,
+      "bad_range": 1,
+      "chars": 10740
+    },
+    "fn-overview": {
+      "citations": 56,
+      "range_ok": 56,
+      "with_names": 32,
+      "names_supported": 25,
+      "chars": 11472
+    },
+    "fn-feature--cap-3f0d8680": {
+      "citations": 119,
+      "range_ok": 119,
+      "with_names": 12,
+      "names_supported": 11,
+      "chars": 36255
+    },
+    "fn-feature--cap-fc749882": {
+      "citations": 34,
+      "range_ok": 34,
+      "with_names": 9,
+      "names_supported": 9,
+      "chars": 10087
+    },
+    "fn-feature--cap-b5c9ffed": {
+      "citations": 20,
+      "range_ok": 20,
+      "with_names": 4,
+      "names_supported": 4,
+      "chars": 7560
+    },
+    "fn-feature--cap-0a5fe730": {
+      "citations": 15,
+      "range_ok": 15,
+      "with_names": 2,
+      "names_supported": 2,
+      "chars": 4222
+    },
+    "fn-feature--cap-9056fbe1": {
+      "citations": 19,
+      "range_ok": 19,
+      "with_names": 3,
+      "names_supported": 2,
+      "chars": 4613
+    },
+    "fn-feature--cap-d0941e68": {
+      "citations": 14,
+      "range_ok": 14,
+      "with_names": 1,
+      "chars": 6672
+    },
+    "fn-feature--cap-e4115d2f": {
+      "citations": 9,
+      "range_ok": 9,
+      "with_names": 2,
+      "names_supported": 2,
+      "chars": 1960
+    },
+    "fn-feature--cap-gen": {
+      "citations": 5,
+      "range_ok": 5,
+      "chars": 1119
+    },
+    "fn-uc--UC-AUT-08": {
+      "citations": 24,
+      "range_ok": 24,
+      "with_names": 10,
+      "names_supported": 3,
+      "chars": 5631
+    },
+    "fn-uc--UC-ACC-03": {
+      "citations": 7,
+      "range_ok": 7,
+      "with_names": 2,
+      "names_supported": 2,
+      "chars": 1649
+    },
+    "fn-uc--UC-ACC-02": {
+      "citations": 12,
+      "range_ok": 12,
+      "with_names": 4,
+      "names_supported": 2,
+      "chars": 3039
+    },
+    "fn-uc--UC-AUTH-01": {
+      "citations": 11,
+      "range_ok": 11,
+      "with_names": 4,
+      "names_supported": 4,
+      "chars": 2575
+    },
+    "fn-uc--UC-GOO-01": {
+      "citations": 42,
+      "range_ok": 42,
+      "with_names": 20,
+      "names_supported": 3,
+      "chars": 8404
+    },
+    "fn-uc--UC-AUT-03": {
+      "citations": 27,
+      "range_ok": 27,
+      "with_names": 12,
+      "names_supported": 3,
+      "chars": 6514
+    },
+    "fn-uc--UC-AUT-01": {
+      "citations": 42,
+      "range_ok": 42,
+      "with_names": 20,
+      "names_supported": 6,
+      "chars": 10155
+    },
+    "fn-uc--UC-AUTH-02": {
+      "citations": 6,
+      "range_ok": 6,
+      "with_names": 1,
+      "names_supported": 1,
+      "chars": 1346
+    },
+    "fn-uc--UC-OWN-02": {
+      "citations": 7,
+      "range_ok": 7,
+      "with_names": 1,
+      "names_supported": 1,
+      "chars": 1393
+    },
+    "fn-uc--UC-AUT-02": {
+      "citations": 67,
+      "range_ok": 67,
+      "with_names": 32,
+      "names_supported": 10,
+      "chars": 16197
+    },
+    "fn-uc--UC-GOO-02": {
+      "citations": 41,
+      "range_ok": 41,
+      "with_names": 16,
+      "names_supported": 10,
+      "chars": 9727
+    },
+    "fn-uc--UC-AUT-04": {
+      "citations": 49,
+      "range_ok": 49,
+      "with_names": 19,
+      "names_supported": 7,
+      "chars": 10545
+    },
+    "fn-uc--UC-AUT-05": {
+      "citations": 32,
+      "range_ok": 32,
+      "with_names": 12,
+      "names_supported": 4,
+      "chars": 7520
+    },
+    "fn-uc--UC-AUT-06": {
+      "citations": 40,
+      "range_ok": 40,
+      "with_names": 14,
+      "names_supported": 5,
+      "chars": 9606
+    },
+    "fn-uc--UC-AUT-07": {
+      "citations": 10,
+      "range_ok": 10,
+      "with_names": 3,
+      "names_supported": 2,
+      "chars": 2156
+    },
+    "fn-uc--UC-OWN-01": {
+      "citations": 43,
+      "range_ok": 43,
+      "with_names": 13,
+      "names_supported": 2,
+      "chars": 9308
+    },
+    "fn-uc--UC-ACC-04": {
+      "citations": 66,
+      "range_ok": 66,
+      "with_names": 26,
+      "names_supported": 2,
+      "chars": 14351
+    },
+    "fn-uc--UC-GOA-04": {
+      "citations": 27,
+      "range_ok": 27,
+      "with_names": 10,
+      "names_supported": 2,
+      "chars": 6035
+    },
+    "fn-uc--UC-GOA-05": {
+      "citations": 58,
+      "range_ok": 58,
+      "with_names": 23,
+      "names_supported": 2,
+      "chars": 11535
+    },
+    "fn-uc--UC-GOA-06": {
+      "citations": 57,
+      "range_ok": 57,
+      "with_names": 24,
+      "names_supported": 9,
+      "chars": 14339
+    },
+    "fn-uc--UC-GOA-07": {
+      "citations": 116,
+      "range_ok": 116,
+      "with_names": 40,
+      "names_supported": 9,
+      "chars": 23356
+    },
+    "fn-uc--UC-GOA-08": {
+      "citations": 94,
+      "range_ok": 94,
+      "with_names": 40,
+      "names_supported": 9,
+      "chars": 19637
+    },
+    "fn-uc--UC-ACC-01": {
+      "citations": 60,
+      "range_ok": 60,
+      "with_names": 23,
+      "names_supported": 6,
+      "chars": 14023
+    },
+    "fn-uc--UC-OWN-03": {
+      "citations": 47,
+      "range_ok": 47,
+      "with_names": 18,
+      "names_supported": 3,
+      "chars": 10963
+    },
+    "fn-uc--UC-GOA-02": {
+      "citations": 37,
+      "range_ok": 37,
+      "with_names": 13,
+      "names_supported": 10,
+      "chars": 9177
+    },
+    "fn-uc--UC-GOA-01": {
+      "citations": 90,
+      "range_ok": 90,
+      "with_names": 33,
+      "names_supported": 13,
+      "chars": 22145
+    },
+    "fn-uc--UC-GOA-03": {
+      "citations": 50,
+      "range_ok": 50,
+      "with_names": 19,
+      "names_supported": 8,
+      "chars": 11057
+    },
+    "fn-uc--UC-OTH-01": {
+      "citations": 9,
+      "range_ok": 9,
+      "with_names": 3,
+      "chars": 2592
+    },
+    "fn-rules--cap-3f0d8680": {
+      "citations": 262,
+      "range_ok": 262,
+      "with_names": 139,
+      "names_supported": 74,
+      "chars": 51187
+    },
+    "fn-rules--cap-fc749882": {
+      "citations": 58,
+      "range_ok": 58,
+      "with_names": 34,
+      "names_supported": 13,
+      "chars": 12458
+    },
+    "fn-rules--cap-b5c9ffed": {
+      "citations": 58,
+      "range_ok": 58,
+      "with_names": 29,
+      "names_supported": 10,
+      "chars": 12710
+    },
+    "fn-rules--cap-0a5fe730": {
+      "citations": 38,
+      "range_ok": 38,
+      "with_names": 21,
+      "names_supported": 14,
+      "chars": 7891
+    },
+    "fn-rules--cap-9056fbe1": {
+      "citations": 26,
+      "range_ok": 26,
+      "with_names": 13,
+      "names_supported": 8,
+      "chars": 5303
+    },
+    "fn-rules--cap-gen": {
+      "citations": 208,
+      "range_ok": 208,
+      "with_names": 110,
+      "names_supported": 79,
+      "chars": 40634
+    },
+    "fn-lifecycle--AccountDeletionOperation-status": {
+      "citations": 16,
+      "range_ok": 16,
+      "with_names": 5,
+      "names_supported": 5,
+      "chars": 3419
+    },
+    "fn-lifecycle--AccountDeletionOperation-phase": {
+      "citations": 5,
+      "range_ok": 5,
+      "with_names": 1,
+      "names_supported": 1,
+      "chars": 2232
+    },
+    "fn-lifecycle--Goal": {
+      "citations": 5,
+      "range_ok": 5,
+      "chars": 989
+    },
+    "fn-lifecycle--Owner": {
+      "citations": 11,
+      "range_ok": 11,
+      "with_names": 3,
+      "names_supported": 3,
+      "chars": 2521
+    },
+    "fn-lifecycle--Task": {
+      "citations": 6,
+      "range_ok": 6,
+      "chars": 1453
+    },
+    "fn-tests--cap-3f0d8680": {
+      "citations": 89,
+      "range_ok": 89,
+      "with_names": 2,
+      "chars": 21825
+    },
+    "fn-tests--cap-fc749882": {
+      "citations": 75,
+      "range_ok": 75,
+      "with_names": 5,
+      "names_supported": 4,
+      "chars": 16220
+    },
+    "fn-tests--cap-b5c9ffed": {
+      "citations": 20,
+      "range_ok": 20,
+      "chars": 5142
+    },
+    "fn-tests--cap-0a5fe730": {
+      "citations": 16,
+      "range_ok": 16,
+      "chars": 3694
+    },
+    "fn-tests--cap-9056fbe1": {
+      "citations": 20,
+      "range_ok": 20,
+      "chars": 5036
+    },
+    "fn-tests--cap-d0941e68": {
+      "citations": 2,
+      "range_ok": 2,
+      "chars": 815
+    },
+    "fn-tests--cap-e4115d2f": {
+      "citations": 3,
+      "range_ok": 3,
+      "chars": 944
+    },
+    "fn-open-questions": {
+      "chars": 2260
+    }
+  }
+}
