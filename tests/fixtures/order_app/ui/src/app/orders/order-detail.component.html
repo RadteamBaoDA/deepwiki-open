@@ -1,0 +1,10 @@
+<h2>{{ 'ORDER.DETAIL_TITLE' | translate }}</h2>
+<dl>
+  <dt>{{ 'ORDER.CUSTOMER_NAME' | translate }}</dt>
+  <dd>{{ order.customerName }}</dd>
+  <dt>{{ 'ORDER.QUANTITY' | translate }}</dt>
+  <dd>{{ order.quantity }}</dd>
+</dl>
+<button *ngIf="auth.hasRole('MANAGER')" (click)="approve()">{{ 'ORDER.APPROVE' | translate }}</button>
+<a routerLink="/orders">{{ 'ORDER.BACK' | translate }}</a>
+<p>{{ order.status }}</p>

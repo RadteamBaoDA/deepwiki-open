@@ -28,8 +28,10 @@ from api.services.wiki import (
     list_wiki_cache,
     read_wiki_cache,
     registry,
+    save_wiki_cache,
     WikiTask,
 )
+from api.services.wiki.io import cache_variant, has_functional, strip_functional
 
 logger = get_logger(__name__)
 
@@ -158,6 +160,12 @@ async def read_wiki(
     repo: str = Query(..., description="Repository name"),
     repo_type: str = Query(..., description="Repository type (e.g., github, gitlab)"),
     language: str = Query(..., description="Language of the wiki content"),
+    wiki_type: Optional[str] = Query(
+        None, description="Wiki variant; 'functional' selects the functional wiki cache"
+    ),
+    engine: Optional[str] = Query(
+        None, description="Engine; 'v2' selects the engine v2 developer wiki cache"
+    ),
 ):
     """Retrieve cached wiki data (structure and generated pages) for a repository."""
     supported_langs = configs["lang_config"]["supported_languages"]
@@ -167,7 +175,11 @@ async def read_wiki(
     logger.info(
         f"Attempting to retrieve wiki cache for {owner}/{repo} ({repo_type}), lang: {language}"
     )
-    cached_data = await read_wiki_cache(owner, repo, repo_type, language)
+    cached_data = await read_wiki_cache(
+        owner, repo, repo_type, language, variant=cache_variant(wiki_type, engine)
+    )
+    if cached_data and wiki_type == "functional" and not has_functional(cached_data):
+        cached_data = None  # no functional part yet: the page starts a functional generation
     if cached_data:
         return cached_data
     # Return 200 with null body if not found (frontend expects this behavior)
@@ -184,6 +196,12 @@ async def delete_wiki(
     repo_type: str = Query(..., description="Repository type (e.g., github, gitlab)"),
     language: str = Query(..., description="Language of the wiki content"),
     authorization_code: Optional[str] = Query(None, description="Authorization code"),
+    wiki_type: Optional[str] = Query(
+        None, description="Wiki variant; 'functional' selects the functional wiki cache"
+    ),
+    engine: Optional[str] = Query(
+        None, description="Engine; 'v2' selects the engine v2 developer wiki cache"
+    ),
 ):
     """
     Deletes a specific wiki cache from the file system.
@@ -202,8 +220,30 @@ async def delete_wiki(
         f"Attempting to delete wiki cache for {owner}/{repo} ({repo_type}), lang: {language}"
     )
 
+    if wiki_type == "functional":
+        # Remove only the functional part; the code wiki in the same file stays.
+        try:
+            cache = await read_wiki_cache(owner, repo, repo_type, language)
+            if cache is None:
+                raise HTTPException(status_code=404, detail="Wiki cache not found")
+            if not await save_wiki_cache(
+                owner, repo, repo_type, language, strip_functional(cache)
+            ):
+                raise HTTPException(status_code=500, detail="Failed to update wiki cache")
+        except HTTPException:
+            raise
+        except Exception as e:
+            raise HTTPException(
+                status_code=500, detail=f"Failed to delete wiki cache: {str(e)}"
+            )
+        return {
+            "message": f"Functional wiki for {owner}/{repo} ({language}) deleted successfully"
+        }
+
     try:
-        deleted = await delete_wiki_cache(owner, repo, repo_type, language)
+        deleted = await delete_wiki_cache(
+            owner, repo, repo_type, language, variant=cache_variant(wiki_type, engine)
+        )
     except Exception as e:
         raise HTTPException(
             status_code=500, detail=f"Failed to delete wiki cache: {str(e)}"

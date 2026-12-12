@@ -13,6 +13,7 @@ export type TaskStatusValue =
   | 'indexing'
   | 'determining_structure'
   | 'generating'
+  | 'understanding'
   | 'completed'
   | 'failed';
 
@@ -30,6 +31,8 @@ export interface WikiTaskSubmitRequest {
   excluded_files?: string;
   included_dirs?: string;
   included_files?: string;
+  wiki_type?: 'comprehensive' | 'concise' | 'functional';
+  engine?: 'v1' | 'v2';
 }
 
 export interface WikiTaskSubmitResult {
@@ -91,6 +94,25 @@ function clean(req: WikiTaskSubmitRequest): Record<string, unknown> {
     if (typeof v === 'string' && v === '') continue;
     out[k] = v;
   }
+  return out;
+}
+
+// Read `wiki_type` and `engine` from the page URL. Unknown values are left out
+// so the backend default applies.
+export function wikiVariantFromParams(params: { get(name: string): string | null }): {
+  wiki_type?: 'comprehensive' | 'concise' | 'functional';
+  engine?: 'v1' | 'v2';
+} {
+  const out: {
+    wiki_type?: 'comprehensive' | 'concise' | 'functional';
+    engine?: 'v1' | 'v2';
+  } = {};
+  const wikiType = params.get('wiki_type');
+  if (wikiType === 'comprehensive' || wikiType === 'concise' || wikiType === 'functional') {
+    out.wiki_type = wikiType;
+  }
+  const engine = params.get('engine');
+  if (engine === 'v1' || engine === 'v2') out.engine = engine;
   return out;
 }
 

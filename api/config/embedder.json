@@ -1,10 +1,14 @@
 {
   "embedder": {
     "client_class": "OpenAIClient",
-    "batch_size": 500,
+    "initialize_kwargs": {
+      "api_key": "${OPENROUTER_API_KEY}",
+      "base_url": "https://openrouter.ai/api/v1"
+    },
+    "batch_size": 200,
+    "max_batch_tokens": 80000,
     "model_kwargs": {
-      "model": "text-embedding-3-small",
-      "dimensions": 256,
+      "model": "${EMBEDDING_MODEL}",
       "encoding_format": "float"
     }
   },

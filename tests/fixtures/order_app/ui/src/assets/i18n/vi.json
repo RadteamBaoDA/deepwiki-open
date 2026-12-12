@@ -1,0 +1,19 @@
+{
+  "ORDER": {
+    "LIST_TITLE": "Danh sách đơn hàng",
+    "CREATE_TITLE": "Tạo đơn hàng",
+    "DETAIL_TITLE": "Chi tiết đơn hàng",
+    "CREATE_HINT": "Nhập thông tin đơn hàng",
+    "SEARCH": "Tìm kiếm",
+    "NEW": "Đơn mới",
+    "CREATE": "Tạo đơn",
+    "APPROVE": "Duyệt đơn",
+    "BACK": "Quay lại",
+    "CUSTOMER_NAME": "Tên khách hàng",
+    "QUANTITY": "Số lượng",
+    "CREATED_OK": "Đã tạo đơn hàng",
+    "APPROVED_OK": "Đã duyệt đơn hàng",
+    "CREATE_FAILED": "Không tạo được đơn hàng",
+    "APPROVE_FAILED": "Không duyệt được đơn hàng"
+  }
+}

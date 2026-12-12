@@ -14,6 +14,7 @@ import getRepoUrl from '@/utils/getRepoUrl';
 import {
   submitWikiTask,
   subscribeWikiTask,
+  wikiVariantFromParams,
   type WikiTaskStatusDto,
   type WikiTaskStructureDto,
 } from '@/utils/wikiTask';
@@ -95,14 +96,18 @@ const wikiStyles = `
 `;
 
 // Helper function to generate cache key for localStorage
-const getCacheKey = (owner: string, repo: string, repoType: string, language: string, isComprehensive: boolean = true): string => {
-  return `deepwiki_cache_${repoType}_${owner}_${repo}_${language}_${isComprehensive ? 'comprehensive' : 'concise'}`;
+const getCacheKey = (owner: string, repo: string, repoType: string, language: string, isComprehensive: boolean = true, isV2: boolean = false): string => {
+  return `deepwiki_cache_${repoType}_${owner}_${repo}_${language}_${isComprehensive ? 'comprehensive' : 'concise'}${isV2 ? '_v2' : ''}`;
 };
 
 export default function RepoWikiPage() {
   // Get route parameters and search params
   const params = useParams();
   const searchParams = useSearchParams();
+  const wikiVariant = useMemo(() => wikiVariantFromParams(searchParams), [searchParams]);
+  const isFunctionalWiki = wikiVariant.wiki_type === 'functional';
+  // Engine v2 developer wiki; the functional wiki is its own variant even when engine=v2 is in the URL.
+  const isV2Wiki = !isFunctionalWiki && wikiVariant.engine === 'v2';
 
   // Extract owner and repo from route params
   const owner = params.owner as string;
@@ -281,6 +286,8 @@ export default function RepoWikiPage() {
         language: language,
         comprehensive: isComprehensiveView.toString(),
       });
+      if (isFunctionalWiki) params.set('wiki_type', 'functional');
+      if (isV2Wiki) params.set('engine', 'v2');
       const response = await fetch(`/api/wiki_cache?${params.toString()}`);
 
       if (!response.ok) {
@@ -426,7 +433,7 @@ export default function RepoWikiPage() {
       console.error('Error loading from server cache:', error);
       return false;
     }
-  }, [effectiveRepoInfo, language, isComprehensiveView, messages.loading?.fetchingCache]);
+  }, [effectiveRepoInfo, language, isComprehensiveView, isFunctionalWiki, isV2Wiki, messages.loading?.fetchingCache]);
 
   // Map a backend task structure to the local WikiStructure shape used by the
   // progress UI (importance coercion + default sections/rootSections).
@@ -474,6 +481,8 @@ export default function RepoWikiPage() {
           return messages.loading?.determiningStructure || 'Determining wiki structure...';
         case 'generating':
           return messages.loading?.generatingPages || messages.common?.loading || 'Generating wiki pages...';
+        case 'understanding':
+          return 'Understanding repository...';
         default:
           return messages.common?.loading || 'Loading...';
       }
@@ -495,6 +504,7 @@ export default function RepoWikiPage() {
         excluded_files: modelExcludedFiles || undefined,
         included_dirs: modelIncludedDirs || undefined,
         included_files: modelIncludedFiles || undefined,
+        ...wikiVariant,
       });
 
       // The variant is already generated: load it straight from the cache.
@@ -558,6 +568,7 @@ export default function RepoWikiPage() {
     customSelectedModelState,
     language,
     isComprehensiveView,
+    wikiVariant,
     modelExcludedDirs,
     modelExcludedFiles,
     modelIncludedDirs,
@@ -667,6 +678,8 @@ export default function RepoWikiPage() {
         comprehensive: isComprehensiveView.toString(),
         authorization_code: authCode,
       });
+      if (isFunctionalWiki) params.set('wiki_type', 'functional');
+      if (isV2Wiki) params.set('engine', 'v2');
 
       // Add file filters configuration
       if (modelExcludedDirs) {
@@ -730,7 +743,7 @@ export default function RepoWikiPage() {
     console.log('Refreshing wiki. Server cache will be overwritten upon new generation if not cleared.');
 
     // Clear the localStorage cache (if any remnants or if it was used before this change)
-    const localStorageCacheKey = getCacheKey(effectiveRepoInfo.owner, effectiveRepoInfo.repo, effectiveRepoInfo.type, language, isComprehensiveView);
+    const localStorageCacheKey = getCacheKey(effectiveRepoInfo.owner, effectiveRepoInfo.repo, effectiveRepoInfo.type, language, isComprehensiveView, isV2Wiki);
     localStorage.removeItem(localStorageCacheKey);
 
     // Reset cache loaded flag
@@ -740,7 +753,7 @@ export default function RepoWikiPage() {
     // The server cache was just cleared, so submit a fresh generation task
     // directly. startGeneration() resets all wiki/progress/error state itself.
     await startGeneration();
-  }, [effectiveRepoInfo, language, messages.loading, selectedProviderState, selectedModelState, isCustomSelectedModelState, customSelectedModelState, modelExcludedDirs, modelExcludedFiles, isComprehensiveView, authCode, authRequired, startGeneration]);
+  }, [effectiveRepoInfo, language, messages.loading, selectedProviderState, selectedModelState, isCustomSelectedModelState, customSelectedModelState, modelExcludedDirs, modelExcludedFiles, isComprehensiveView, isFunctionalWiki, isV2Wiki, authCode, authRequired, startGeneration]);
 
   // Start wiki generation when component mounts
   useEffect(() => {
@@ -799,7 +812,8 @@ export default function RepoWikiPage() {
               provider: selectedProviderState,
               model: selectedModelState
             };
-            const response = await fetch(`/api/wiki_cache`, {
+            const cacheQuery = [isFunctionalWiki ? 'wiki_type=functional' : '', isV2Wiki ? 'engine=v2' : ''].filter(Boolean).join('&');
+            const response = await fetch(`/api/wiki_cache${cacheQuery ? `?${cacheQuery}` : ''}`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -820,7 +834,7 @@ export default function RepoWikiPage() {
     };
 
     saveCache();
-  }, [isLoading, error, wikiStructure, generatedPages, effectiveRepoInfo.owner, effectiveRepoInfo.repo, effectiveRepoInfo.type, effectiveRepoInfo.repoUrl, repoUrl, language, isComprehensiveView]);
+  }, [isLoading, error, wikiStructure, generatedPages, effectiveRepoInfo.owner, effectiveRepoInfo.repo, effectiveRepoInfo.type, effectiveRepoInfo.repoUrl, repoUrl, language, isComprehensiveView, isFunctionalWiki, isV2Wiki]);
 
   const handlePageSelect = (pageId: string) => {
     if (currentPageId != pageId) {

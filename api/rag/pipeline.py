@@ -1,4 +1,5 @@
 import os
+from copy import deepcopy
 from pathlib import Path
 
 import adalflow as adal
@@ -14,11 +15,49 @@ from api.config import (
 )
 from api.logger import get_logger
 from api.repository import Repo
+from tqdm import tqdm
 
 logger = get_logger(__name__)
 
 # Maximum token limit for OpenAI embedding models
 MAX_EMBEDDING_TOKENS = 8192
+
+
+class TokenBudgetToEmbeddings(ToEmbeddings):
+    """ToEmbeddings whose batches also respect a per-request token budget.
+
+    Embedding APIs cap total input tokens per request; fixed-count batches of
+    dense code chunks overflow that cap and the failed batch silently loses
+    its vectors.
+    """
+
+    def __init__(self, embedder, batch_size: int, max_batch_tokens: int):
+        super().__init__(embedder=embedder, batch_size=batch_size)
+        self.max_batch_tokens = max_batch_tokens
+
+    def __call__(self, input):
+        output = deepcopy(input)
+        # ponytail: cl100k_base estimate, provider tokenizer differs; keep max_batch_tokens below the real cap
+        enc = tiktoken.get_encoding("cl100k_base")
+        batches, cur, cur_tokens = [], [], 0
+        for i, doc in enumerate(output):
+            n = len(enc.encode(doc.text, disallowed_special=()))
+            if cur and (len(cur) >= self.batch_size or cur_tokens + n > self.max_batch_tokens):
+                batches.append(cur)
+                cur, cur_tokens = [], 0
+            cur.append(i)
+            cur_tokens += n
+        if cur:
+            batches.append(cur)
+
+        for idxs in tqdm(batches, desc="Batch embedding documents"):
+            result = self.embedder(input=[output[i].text for i in idxs])
+            if result.error or not result.data:
+                logger.error(f"Embedding batch of {len(idxs)} chunks failed: {result.error}")
+                continue
+            for i, emb in zip(idxs, result.data):
+                output[i].vector = emb.embedding
+        return output
 
 
 def count_tokens(
@@ -241,7 +280,13 @@ def prepare_data_pipeline(embedder_type: str = None, is_ollama_embedder: bool = 
     embedder = get_embedder(embedder_type=embedder_type)
 
     batch_size = embedder_config.get("batch_size", 500)
-    embedder_transformer = ToEmbeddings(embedder=embedder, batch_size=batch_size)
+    max_batch_tokens = embedder_config.get("max_batch_tokens")
+    if max_batch_tokens:
+        embedder_transformer = TokenBudgetToEmbeddings(
+            embedder=embedder, batch_size=batch_size, max_batch_tokens=max_batch_tokens
+        )
+    else:
+        embedder_transformer = ToEmbeddings(embedder=embedder, batch_size=batch_size)
 
     data_transformer = adal.Sequential(
         splitter, embedder_transformer

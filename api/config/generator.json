@@ -1,5 +1,5 @@
 {
-  "default_provider": "google",
+  "default_provider": "${DEEPWIKI_PROVIDER}",
   "providers": {
     "dashscope": {
       "default_model": "qwen-plus",
@@ -75,7 +75,7 @@
       }
     },
     "openrouter": {
-      "default_model": "openai/gpt-5-nano",
+      "default_model": "${OPENROUTER_MODEL}",
       "supportsCustomModel": true,
       "models": {
         "openai/gpt-5-nano": {
@@ -194,7 +194,21 @@
           "top_p": 0.8
         }
       }
+    },
+    "anthropic": {
+      "default_model": "${ANTHROPIC_MODEL}",
+      "supportsCustomModel": true,
+      "models": {
+        "claude-sonnet-5-5": {
+          "max_tokens": 32000
+        },
+        "claude-opus-5-5": {
+          "max_tokens": 32000
+        },
+        "claude-haiku-5-5": {
+          "max_tokens": 32000
+        }
+      }
     }
   }
 }
-

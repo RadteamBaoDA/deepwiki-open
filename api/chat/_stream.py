@@ -1,3 +1,4 @@
+import os
 from abc import ABC, abstractmethod
 from collections.abc import AsyncIterator
 from typing import TYPE_CHECKING
@@ -337,14 +338,17 @@ class AnthropicChatStreamer(ChatStreamer):
             AWS_SESSION_TOKEN,
         )
 
-        from ..clients.anthropic import AnthropicBedrockClient
+        from ..clients.anthropic import AnthropicBedrockClient, AnthropicClient
 
-        self.client = AnthropicBedrockClient(
-            aws_access_key_id=AWS_ACCESS_KEY_ID,
-            aws_session_token=AWS_SESSION_TOKEN,
-            aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
-            aws_region=AWS_REGION,
-        )
+        if os.environ.get("ANTHROPIC_API_KEY"):
+            self.client = AnthropicClient()
+        else:
+            self.client = AnthropicBedrockClient(
+                aws_access_key_id=AWS_ACCESS_KEY_ID,
+                aws_session_token=AWS_SESSION_TOKEN,
+                aws_secret_access_key=AWS_SECRET_ACCESS_KEY,
+                aws_region=AWS_REGION,
+            )
 
         self.model_kwargs = {
             "model": model,

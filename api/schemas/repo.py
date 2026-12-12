@@ -1,4 +1,6 @@
 from enum import Enum
+from typing import Literal
+
 from pydantic import BaseModel, Field, field_validator
 
 from api.schemas.base import RepoRequestBase
@@ -14,15 +16,26 @@ class WikiTaskRequest(RepoRequestBase):
     owner: str
     repo: str
     comprehensive: bool = Field(True, description="Comprehensive vs concise wiki")
+    engine: Literal["v1", "v2"] = Field("v1", description="Generation engine")
+    wiki_type: Literal["comprehensive", "concise", "functional"] | None = Field(
+        None, description="Wiki type; overrides comprehensive when set"
+    )
 
     @property
     def repo_key(self) -> str:
         return f"{self.type}_{self.owner}_{self.repo}"
 
+    @property
+    def depth(self) -> str:
+        if self.wiki_type in ("comprehensive", "concise"):
+            return self.wiki_type
+        return "comprehensive" if self.comprehensive else "concise"
+
 
 class TaskStatus(str, Enum):
     PENDING = "pending"
     INDEXING = "indexing"
+    UNDERSTANDING = "understanding"
     DETERMINING_STRUCTURE = "determining_structure"
     GENERATING = "generating"
     COMPLETED = "completed"

@@ -1,0 +1,70 @@
+{
+  "files": 21,
+  "components": ["backend/api", "backend/db/migration", "backend/domain", "backend/security", "backend/service", "ui/app", "ui/app/orders", "ui/assets/i18n"],
+  "endpoints": ["GET /api/orders", "POST /api/orders", "POST /api/orders/{id}/approve"],
+  "links": [["OrderApiService.approve", "OrderController.approve"], ["OrderApiService.create", "OrderController.create"], ["OrderApiService.list", "OrderController.list"]],
+  "entries": [
+    {"id": "ui_action:OrderCreateComponent#submit", "write": true, "entities": {"Order": 2}},
+    {"id": "ui_action:OrderDetailComponent#approve", "write": true, "entities": {"Order": 2}},
+    {"id": "ui_action:OrderListComponent#search", "write": false, "entities": {"Order": 1}}
+  ],
+  "labels_in_top3": [["OrderController.approve", "Duyệt đơn"], ["OrderService.approve", "Duyệt đơn"], ["OrderService.approve", "should reject when stock empty"]],
+  "top_thing_label": {"Order": "Đơn hàng"},
+  "test_targets": {"shouldRejectWhenStockEmpty": ["OrderService.approve"]},
+  "actors": [["MANAGER", "human"], ["SALES", "human"]],
+  "capabilities": [{"id": "cap-3b0443a9", "code": "ORD", "primary_entity": "Order",
+    "entries": ["ui_action:OrderCreateComponent#submit", "ui_action:OrderDetailComponent#approve", "ui_action:OrderListComponent#search"]}],
+  "entities": [{"name": "Order", "states": ["APPROVED", "CANCELLED", "PENDING"]}],
+  "external_systems": [["email", "mail"]],
+  "brief_unknowns": [["state_gap", "Order.status:CANCELLED"]],
+  "rules": [
+    {"id": "BR-ORD-01", "class": "validation", "source": "validation", "target": "customername", "constraint": "max_length", "enforced_at": ["db", "ui"], "values": {"db": 30, "ui": 50}, "inconsistency": true},
+    {"id": "BR-ORD-02", "class": "validation", "source": "validation", "target": "customername", "constraint": "required", "enforced_at": ["api", "db", "ui"], "message": "Customer name is required", "inconsistency": false},
+    {"id": "BR-ORD-03", "class": "validation", "source": "validation", "target": "quantity", "constraint": "max", "enforced_at": ["api"], "values": {"api": 100}, "message": "Quantity must be at most 100", "inconsistency": false},
+    {"id": "BR-ORD-04", "class": "validation", "source": "validation", "target": "quantity", "constraint": "min", "enforced_at": ["api"], "values": {"api": 1}, "message": "Quantity must be at least 1", "inconsistency": false},
+    {"id": "BR-ORD-05", "class": "validation", "source": "guard", "message": "Insufficient stock for this order"},
+    {"id": "BR-ORD-06", "class": "state", "source": "guard", "message": "Only pending orders can be approved"},
+    {"id": "BR-ORD-07", "class": "state", "source": "transition", "entity": "Order", "field": "status", "from": ["PENDING"], "to": "APPROVED"},
+    {"id": "BR-ORD-08", "class": "calculation", "source": "calculation", "target": "Order.total"}
+  ],
+  "use_cases": [
+    {"id": "UC-ORD-01", "kind": "command", "handler": "OrderCreateComponent.submit", "actors": ["SALES"], "inputs": ["customerName", "quantity"],
+     "preconditions": [{"kind": "permission", "roles": ["SALES"]}, {"kind": "navigation", "path": ["OrderListComponent", "OrderCreateComponent"]}],
+     "steps": [
+       {"type": "actor_action", "screen": "OrderCreateComponent", "label": "Tạo đơn"},
+       {"type": "validate_input", "rules": ["BR-ORD-01", "BR-ORD-02", "BR-ORD-03", "BR-ORD-04"]},
+       {"type": "calculate", "target": "Order.total", "rule": "BR-ORD-08"},
+       {"type": "write", "entity": "Order", "op": "create"},
+       {"type": "result", "screen": "OrderListComponent", "message": "Đã tạo đơn hàng"}],
+     "exceptions": [
+       {"kind": "validation", "field": "customername", "outcome": "Customer name is required", "no_data_change": true},
+       {"kind": "validation", "field": "quantity", "outcome": "Quantity must be at most 100; Quantity must be at least 1", "no_data_change": true},
+       {"kind": "permission", "outcome": "denied", "no_data_change": true},
+       {"kind": "error_handler", "outcome": "Không tạo được đơn hàng", "no_data_change": false}],
+     "postconditions": [{"kind": "write", "entity": "Order", "op": "create"}]},
+    {"id": "UC-ORD-02", "kind": "command", "handler": "OrderDetailComponent.approve", "actors": ["MANAGER"], "inputs": [],
+     "preconditions": [{"kind": "permission", "roles": ["MANAGER"]}, {"kind": "navigation", "path": ["OrderListComponent", "OrderDetailComponent"]}, {"kind": "state", "entity": "Order", "field": "status", "values": ["PENDING"]}],
+     "steps": [
+       {"type": "actor_action", "screen": "OrderDetailComponent", "label": "Duyệt đơn"},
+       {"type": "check", "rule": "BR-ORD-05"},
+       {"type": "write", "entity": "Order", "op": "update"},
+       {"type": "transition", "entity": "Order", "from": ["PENDING"], "to": "APPROVED"},
+       {"type": "notify", "channel": "email"},
+       {"type": "result", "screen": "OrderListComponent", "message": "Đã duyệt đơn hàng"}],
+     "exceptions": [
+       {"kind": "guard", "rule": "BR-ORD-06", "outcome": "Only pending orders can be approved", "no_data_change": true},
+       {"kind": "guard", "rule": "BR-ORD-05", "outcome": "Insufficient stock for this order", "no_data_change": true},
+       {"kind": "permission", "outcome": "denied", "no_data_change": true},
+       {"kind": "error_handler", "outcome": "Không duyệt được đơn hàng", "no_data_change": false}],
+     "postconditions": [{"kind": "write", "entity": "Order", "op": "update"}, {"kind": "transition", "entity": "Order", "from": ["PENDING"], "to": "APPROVED"}, {"kind": "notify", "channel": "email"}]},
+    {"id": "UC-ORD-03", "kind": "query", "screen": "OrderListComponent", "entity": "Order", "actors": ["User (not determined)"], "entries": ["ui_action:OrderListComponent#search"]}
+  ],
+  "state_machines": [{"entity": "Order", "field": "status", "states": ["PENDING", "APPROVED", "CANCELLED"], "initial": "PENDING",
+    "transitions": [{"from": "PENDING", "to": "APPROVED", "use_cases": ["UC-ORD-02"]}], "final": ["APPROVED", "CANCELLED"], "no_incoming": ["CANCELLED"]}],
+  "permission_matrix": {"roles": ["MANAGER", "SALES"], "allowed": [["MANAGER", "UC-ORD-02"], ["SALES", "UC-ORD-01"]], "ui_only": []},
+  "scenario_counts": {"UC-ORD-01": 7, "UC-ORD-02": 7, "UC-ORD-03": 1},
+  "boundaries": {"UC-ORD-01": {"customername": [[30, "accepted"], [31, "rejected"]], "quantity": [[0, "rejected"], [1, "accepted"], [100, "accepted"], [101, "rejected"]]}},
+  "covered": [["TS-UC-ORD-02-03", "shouldRejectWhenStockEmpty"]],
+  "functional_unknowns": [["rule_inconsistency", "customername:max_length"]],
+  "frame": {"concise_budget": 8, "concise_component_pages": 4, "comprehensive_budget": 16, "comprehensive_component_pages": 7}
+}

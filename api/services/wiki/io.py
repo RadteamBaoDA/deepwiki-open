@@ -9,6 +9,8 @@ from api.schemas import (
     TaskStatus,
     ProcessedProjectEntry,
     WikiCacheData,
+    WikiSection,
+    WikiStructureModel,
     WikiTaskSummary,
     WikiPage,
     aload,
@@ -21,27 +23,166 @@ logger = get_logger(__name__)
 WIKI_CACHE_DIR = os.path.join(deepwiki_root(), "wikicache")
 os.makedirs(WIKI_CACHE_DIR, exist_ok=True)
 WIKI_PREFIX = "deepwiki_cache_"
+WIKI_V2_PREFIX = "deepwiki_v2cache_"
+FN_PREFIX = "fn-"
+FN_ROOT = "fn-root"
+CODE_ROOT = "code-wiki"
 
 
-def get_wiki_cache_path(owner: str, repo: str, repo_type: str, language: str) -> str:
+def _prefix_for(variant: str) -> str:
+    if variant == "v2":
+        return WIKI_V2_PREFIX
+    return WIKI_PREFIX
+
+
+def cache_variant(wiki_type: str | None, engine: str | None) -> str:
+    """Cache variant for a request: engine v2 developer wiki, else the default (one) wiki."""
+    if engine == "v2" and wiki_type != "functional":
+        return "v2"
+    return ""
+
+
+def has_functional(cache: WikiCacheData) -> bool:
+    return any(key.startswith(FN_PREFIX) for key in cache.generated_pages)
+
+
+def _is_fn(item_id: str) -> bool:
+    return item_id.startswith(FN_PREFIX)
+
+
+def _covered_pages(structure: WikiStructureModel) -> set[str]:
+    """Page ids reachable from rootSections through sections and subsections."""
+    by_id = {sec.id: sec for sec in structure.sections or []}
+    seen: set[str] = set()
+    pages: set[str] = set()
+    stack = list(structure.rootSections or [])
+    while stack:
+        sid = stack.pop()
+        if sid in seen or sid not in by_id:
+            continue
+        seen.add(sid)
+        pages.update(by_id[sid].pages)
+        stack.extend(by_id[sid].subsections or [])
+    return pages
+
+
+def strip_functional(cache: WikiCacheData) -> WikiCacheData:
+    """Copy of the cache without its functional part (the inverse of merge_functional)."""
+    s = cache.wiki_structure
+    # merge_functional adds the code-wiki section only when it must hold pages outside any section.
+    merged = s.rootSections is not None and FN_ROOT in s.rootSections
+
+    def gone(item_id: str) -> bool:
+        return _is_fn(item_id) or (merged and item_id == CODE_ROOT)
+
+    sections = None
+    if s.sections is not None:
+        sections = [
+            sec.model_copy(
+                update={
+                    "subsections": None
+                    if sec.subsections is None
+                    else [x for x in sec.subsections if not gone(x)]
+                }
+            )
+            for sec in s.sections
+            if not gone(sec.id)
+        ]
+    structure = s.model_copy(
+        update={
+            "pages": [p for p in s.pages if not _is_fn(p.id)],
+            "sections": sections,
+            "rootSections": None
+            if s.rootSections is None
+            else [x for x in s.rootSections if not gone(x)],
+        }
+    )
+    run_report = cache.run_report
+    if isinstance(run_report, dict) and "functional" in run_report:
+        run_report = {k: v for k, v in run_report.items() if k != "functional"}
+    return cache.model_copy(
+        update={
+            "wiki_structure": structure,
+            "generated_pages": {
+                k: v for k, v in cache.generated_pages.items() if not _is_fn(k)
+            },
+            "functional_model": None,
+            "run_report": run_report,
+        }
+    )
+
+
+def merge_functional(base: WikiCacheData | None, fn: WikiCacheData) -> WikiCacheData:
+    """Add the functional wiki to the repository's wiki as one extra section tree."""
+    fs = fn.wiki_structure
+    fn_sections = [
+        sec.model_copy(update={"id": f"{FN_PREFIX}{sec.id}"}) for sec in fs.sections or []
+    ]
+    fn_root = WikiSection(
+        id=FN_ROOT,
+        title="Functional Specification",
+        pages=[],
+        subsections=[f"{FN_PREFIX}{rid}" for rid in fs.rootSections or []],
+    )
+    if base is None:
+        structure = fs.model_copy(
+            update={"sections": [*fn_sections, fn_root], "rootSections": [FN_ROOT]}
+        )
+        return fn.model_copy(update={"wiki_structure": structure})
+
+    b = strip_functional(base)
+    bs = b.wiki_structure
+    roots = list(bs.rootSections or [])
+    sections = list(bs.sections or [])
+    # Pages outside every section would vanish from the tree: keep them in one code-wiki section.
+    covered = _covered_pages(bs)
+    uncovered = [p.id for p in bs.pages if p.id not in covered]
+    if uncovered:
+        sections.append(WikiSection(id=CODE_ROOT, title="Code Wiki", pages=uncovered))
+        roots.append(CODE_ROOT)
+    structure = bs.model_copy(
+        update={
+            "pages": [*bs.pages, *fs.pages],
+            "sections": [*sections, *fn_sections, fn_root],
+            "rootSections": [*roots, FN_ROOT],
+        }
+    )
+    return b.model_copy(
+        update={
+            "wiki_structure": structure,
+            "generated_pages": {**b.generated_pages, **fn.generated_pages},
+            "functional_model": fn.functional_model,
+            "run_report": {**(base.run_report or {}), "functional": fn.run_report},
+            "brief": b.brief or fn.brief,
+        }
+    )
+
+
+def get_wiki_cache_path(
+    owner: str, repo: str, repo_type: str, language: str, variant: str = ""
+) -> str:
     """Generates the file path for a given wiki cache."""
-    filename = f"{WIKI_PREFIX}{repo_type}_{owner}_{repo}_{language}.json"
+    filename = f"{_prefix_for(variant)}{repo_type}_{owner}_{repo}_{language}.json"
     return os.path.join(WIKI_CACHE_DIR, filename)
 
 
-def wiki_cache_exists(owner: str, repo: str, repo_type: str, language: str) -> bool:
+def wiki_cache_exists(
+    owner: str, repo: str, repo_type: str, language: str, variant: str = ""
+) -> bool:
     return os.path.exists(
-        get_wiki_cache_path(owner, repo=repo, repo_type=repo_type, language=language)
+        get_wiki_cache_path(
+            owner, repo=repo, repo_type=repo_type, language=language, variant=variant
+        )
     )
 
 
 async def read_wiki_cache(
-    owner: str, repo: str, repo_type: str, language: str
+    owner: str, repo: str, repo_type: str, language: str, variant: str = ""
 ) -> WikiCacheData | None:
     """Reads wiki cache data from the file system."""
-    if not wiki_cache_exists(owner, repo, repo_type, language):
+    if not wiki_cache_exists(owner, repo, repo_type, language, variant):
         return None
-    cache_path = get_wiki_cache_path(owner, repo, repo_type, language)
+    cache_path = get_wiki_cache_path(owner, repo, repo_type, language, variant)
     try:
         return await aload(WikiCacheData, cache_path, encoding="utf-8")
     except Exception:
@@ -50,7 +191,12 @@ async def read_wiki_cache(
 
 
 async def save_wiki_cache(
-    owner: str, repo: str, repo_type: str, language: str, wiki_cache: WikiCacheData
+    owner: str,
+    repo: str,
+    repo_type: str,
+    language: str,
+    wiki_cache: WikiCacheData,
+    variant: str = "",
 ) -> bool:
     """Saves wiki cache data to the file system."""
     cache_path = get_wiki_cache_path(
@@ -58,6 +204,7 @@ async def save_wiki_cache(
         repo=repo,
         repo_type=repo_type,
         language=language,
+        variant=variant,
     )
     logger.info(f"Attempting to save wiki cache. Path: {cache_path}")
     try:
@@ -72,12 +219,15 @@ async def save_wiki_cache(
         return False
 
 
-async def delete_wiki_cache(owner: str, repo: str, repo_type: str, language: str):
+async def delete_wiki_cache(
+    owner: str, repo: str, repo_type: str, language: str, variant: str = ""
+):
     cache_path = get_wiki_cache_path(
         owner,
         repo,
         repo_type,
         language,
+        variant,
     )
 
     if not os.path.exists(cache_path):

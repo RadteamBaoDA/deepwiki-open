@@ -53,6 +53,11 @@ class WikiCacheData(BaseModel):
     repo: RepoInfo | None = None
     provider: str | None = None
     model: str | None = None
+    engine: str | None = None  # "v2" for the understanding engine; None for v1 caches
+    wiki_type: str | None = None
+    brief: dict | None = None
+    functional_model: dict | None = None
+    run_report: dict | None = None
 
 
 class WikiCacheRequest(BaseModel):

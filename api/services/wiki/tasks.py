@@ -24,9 +24,11 @@ from api.repository import Repo
 from api.rag import repo_index_exist
 from api.services.research import prepare_repo_index, research_chat
 from api.services.wiki import (
+    read_wiki_cache,
     save_wiki_cache,
     wiki_cache_exists,
 )
+from api.services.wiki.io import cache_variant, has_functional
 from api.services.wiki.content import (
     RepoUrlContext,
     generate_file_url,
@@ -173,12 +175,20 @@ class TaskRegistry:
                     joined=True,
                 )
 
-            if wiki_cache_exists(
-                owner=task.request.owner,
-                repo=task.request.repo,
-                repo_type=task.request.type,
-                language=task.request.language,
-            ):
+            r = task.request
+            if r.wiki_type == "functional":
+                # The functional wiki lives in the default cache, as sections of it.
+                cache = await read_wiki_cache(r.owner, r.repo, r.type, r.language)
+                cached = cache is not None and has_functional(cache)
+            else:
+                cached = wiki_cache_exists(
+                    owner=r.owner,
+                    repo=r.repo,
+                    repo_type=r.type,
+                    language=r.language,
+                    variant=cache_variant(r.wiki_type, r.engine),
+                )
+            if cached:
                 return WikiTaskSubmitResult(
                     task_id=key,
                     status=TaskStatus.COMPLETED,
@@ -211,6 +221,16 @@ registry = TaskRegistry()
 
 async def generate_repo_wiki(task: WikiTask) -> None:
     """Drive one task through the state machine (SPEC.md §7)."""
+    if task.request.engine == "v2" or task.request.wiki_type == "functional":
+        try:
+            from api.services.wiki.understanding.run import run_understanding_task
+
+            await run_understanding_task(task)
+        except Exception as e:  # noqa: BLE001 - an import error must not leave the task pending
+            task.status = TaskStatus.FAILED
+            task.error = str(e) or type(e).__name__
+            logger.exception("Wiki task failed for %s", task.repo_key)
+        return
     r = task.request
     try:
         repo = Repo(r.repo_url, r.type, access_token=r.token)

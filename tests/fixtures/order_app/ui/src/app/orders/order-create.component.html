@@ -1,0 +1,10 @@
+<h2>{{ 'ORDER.CREATE_TITLE' | translate }}</h2>
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>{{ 'ORDER.CUSTOMER_NAME' | translate }}</label>
+  <input formControlName="customerName" />
+  <label>{{ 'ORDER.QUANTITY' | translate }}</label>
+  <input type="number" formControlName="quantity" />
+  <button type="submit">{{ 'ORDER.CREATE' | translate }}</button>
+</form>
+<a routerLink="/orders">{{ 'ORDER.BACK' | translate }}</a>
+<p>{{ 'ORDER.CREATE_HINT' | translate }}</p>

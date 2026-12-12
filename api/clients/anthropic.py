@@ -181,3 +181,23 @@ class AnthropicBedrockClient(ModelClient):
     @classmethod
     def from_dict(cls, data: dict[str, Any]):
         return cls(**data)
+
+
+class AnthropicClient(AnthropicBedrockClient):
+    """Anthropic API (console.anthropic.com) client; reads ANTHROPIC_API_KEY."""
+
+    def __init__(self):
+        ModelClient.__init__(self)
+
+    def init_sync_client(self):
+        from anthropic import Anthropic
+
+        return Anthropic()
+
+    def init_async_client(self):
+        from anthropic import AsyncAnthropic
+
+        return AsyncAnthropic()
+
+    def to_dict(self, exclude: list[str] | None = None) -> dict[str, Any]:
+        return {}

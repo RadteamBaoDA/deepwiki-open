@@ -1,0 +1,11 @@
+<h2>{{ 'ORDER.LIST_TITLE' | translate }}</h2>
+<p>{{ 'ORDER.CREATE_HINT' | translate }}</p>
+<input [(ngModel)]="keyword" name="keyword" />
+<button (click)="search()">{{ 'ORDER.SEARCH' | translate }}</button>
+<a routerLink="/orders/new">{{ 'ORDER.NEW' | translate }}</a>
+<table>
+  <tr *ngFor="let o of orders">
+    <td><a [routerLink]="['/orders', o.id]">{{ o.customerName }}</a></td>
+    <td>{{ o.status }}</td>
+  </tr>
+</table>
