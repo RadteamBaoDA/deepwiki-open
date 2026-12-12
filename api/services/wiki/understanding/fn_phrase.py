@@ -17,7 +17,7 @@ from pydantic import BaseModel
 
 from api.logger import get_logger
 
-from api.services.wiki.understanding.actors import is_generic_actor, mentions_generic_actor
+from api.services.wiki.understanding.actors import is_generic_actor, mentions_generic_actor, neutral_actor
 from api.services.wiki.understanding.branches import _lines
 from api.services.wiki.understanding.fn_calc import calc_parts, clip, code
 from api.services.wiki.understanding.fn_rules import (
@@ -37,7 +37,7 @@ from api.services.wiki.understanding.llm import Run, parse_json_lenient, parse_j
 from api.services.wiki.understanding.model import Brief, Understanding
 from api.services.wiki.understanding.origins import guard_operands, missing_entity, missing_parts
 from api.services.wiki.understanding.reach import Reach
-from api.services.wiki.understanding.textutil import ident_words, join_and
+from api.services.wiki.understanding.textutil import ai_unsupported, ident_words, join_and
 
 PHRASE_PROMPT_MAX = 4000  # H3: the whole prompt, excerpts are dropped first
 EXCERPT_LINES = 5  # +/- source lines around each check or exception
@@ -967,7 +967,8 @@ async def phrase_use_case(run: Run, uc: UseCase, u: Understanding, brief: Brief 
     only_cond = [_entity_name(brief, x) for x in uc.conditional_effects if x != uc.entity]
     title = got.title.strip() if got else ""
     if not (title and slot_check(title, everything, all_states=all_states, all_roles=all_roles)
-            and not any(_mentions(title, n) for n in only_cond) and not mentions_generic_actor(title)):
+            and not any(_mentions(title, n) for n in only_cond) and not mentions_generic_actor(title)
+            and not ai_unsupported(title, " ".join([uc.title, *(v for sl in slots.values() for v in sl.values()), *_excerpts(u, uc).values()]))):   # X12-3
         title = title_fb
     primary = next((s for s in uc.steps if s.type == "write" and uc.entity in _as_items(s.slots.get("entity"))), None)
     firm = [s for s in uc.steps if not s.slots.get("conditional")]   # M4: a conditional step is never the goal
@@ -976,9 +977,13 @@ async def phrase_use_case(run: Run, uc: UseCase, u: Understanding, brief: Brief 
     goal_fb = template_sentence(result, slots[result.id], language) if result else ""
     if not goal_fb or _RAW_CONST.search(re.sub(r"`[^`]*`", "", goal_fb)):
         goal_fb = title_fb.rstrip(".") + "."
-    elif result is not None and result.type == "write" and uc.trigger_mode == "chooses" and action and uc.actors and uc.entity:
+    elif re.search(r"\((?:title|state)\)", goal_fb):   # X12-2: no placeholder
+        goal_fb = (title_fb if not re.search(r"\((?:title|state)\)", title_fb) else uc.title).rstrip(".") + "."
+    elif (result is not None and result.type == "write" and uc.trigger_mode == "chooses" and action and uc.actors and uc.entity
+          and not is_generic_actor(uc.actors[0])):   # X12-2: a generic actor keeps the "The system ..." sentence
         goal_fb = f"{uc.actors[0]} {action[:1].lower() + action[1:]} ({_entity_name(brief, uc.entity)})"   # X4/5: not "The system creates Goal."
-    goal = got.goal.strip() if got else ""
+    goal_fb = re.sub(r"  +", " ", neutral_actor(goal_fb))   # X12-2: an actor step's template names no generic actor
+    goal = neutral_actor(got.goal.strip()) if got else ""   # X12-2: a generic actor in the model goal becomes "the user"
     reason = ""   # N: why the model goal was not used (the run report keeps it)
     if not goal:
         reason = "no_model_goal"
@@ -991,7 +996,8 @@ async def phrase_use_case(run: Run, uc: UseCase, u: Understanding, brief: Brief 
     if reason:
         goal = goal_fb
     return {"title": title, "goal": goal, "steps": steps_out, "exceptions": exc_out,
-            "templates_used": templates_used, "retried": retried, "locked": locked, "error": error, "goal_reason": reason}
+            "templates_used": templates_used, "retried": retried, "locked": locked, "error": error, "goal_reason": reason,
+            "goal_refused": got.goal if reason and got else ""}   # X12-2
 
 
 _MISSING = re.compile(r"(?:not\s+\w[\w.]*|!\s*\w[\w.]*|\w[\w.]*\s*(?:is\s+None|===?\s*(?:None|null|undefined)))")
@@ -1076,10 +1082,16 @@ def rule_missing(u: Understanding | None, r: Rule) -> str:
     if r.missing is None:
         fact = _fact_of(u, r) if r.source == "guard" else None
         reach = Reach(u, set(), u.edges) if fact is not None and u is not None else None
+        if reach and r.condition_text and r.condition_text != fact.attrs.get("condition_text"):   # X12-1: the rule's source form, as in `rule_operands`
+            fact = fact.model_copy(update={"attrs": {**fact.attrs, "condition_text": r.condition_text}})
         r.missing = missing_entity(reach, fact) if reach else ""
         if reach and not r.missing:
             r.missing_op, r.missing_parts = missing_parts(reach, fact)
     return r.missing
+
+
+def _norm_ws(t: str) -> str:
+    return " ".join(t.split())
 
 
 def _not_found(r: Rule, cond: str, tpl: dict) -> str:
@@ -1090,7 +1102,11 @@ def _not_found(r: Rule, cond: str, tpl: dict) -> str:
     if r.missing:
         return tpl["not_found"].format_map(_Slots(entity=r.missing))
     if r.missing_parts:   # X8/4: each part of `a or b`: a bare-local read says what is not found, the others stay code
-        words = [tpl["not_found"].format_map(_Slots(entity=e)) if e else f"`{p.replace(chr(96), chr(39))}`" for p, e in r.missing_parts]
+        parts = r.missing_parts
+        if _norm_ws(f" {r.missing_op} ".join(p for p, _ in parts)) != _norm_ws(cond):   # X12-1: never fewer parts than the condition
+            parts = [(p.strip(), next((e for q, e in r.missing_parts if _norm_ws(q) == _norm_ws(p)), ""))
+                     for p in re.split(rf"\s+{r.missing_op}\s+", cond.strip())]
+        words = [tpl["not_found"].format_map(_Slots(entity=e)) if e else f"`{p.replace(chr(96), chr(39))}`" for p, e in parts]
         return tpl["glue_" + r.missing_op].join(words)
     return ""
 

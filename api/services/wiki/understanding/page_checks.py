@@ -507,10 +507,9 @@ def _follow_cites(md: str, e: int) -> list[tuple[int, int]]:
     return out
 
 
-def _dangling_after(md: str, s: int, e: int) -> tuple[int, int] | None:
-    """Y11-3: the sentence that follows a removed prose sentence on the same line, when it opens with a pronoun or an
-    opener (`It`, `Its`, `Also`, ...): its subject was the removed sentence. None for a table row, list item,
-    heading, fence, Sources line or a removal with nothing after it on its line."""
+def _next_sentence(md: str, s: int, e: int) -> tuple[int, int, str] | None:
+    """The sentence that follows the removed prose sentence (s, e) on the same line, as (start, end, text). None for a
+    table row, list item, heading, fence, Sources line or a removal with nothing after it on its line."""
     ls = md.rfind("\n", 0, s) + 1
     le = md.find("\n", s)
     le = len(md) if le < 0 else le
@@ -525,10 +524,23 @@ def _dangling_after(md: str, s: int, e: int) -> tuple[int, int] | None:
         return None
     ends = [x for x in _sent_ends(line) if x > start]
     stop = ends[0] if ends else len(line)
-    text = line[start:stop].strip()
-    if not _chain_led(text, md[s:e]):
+    return ls + start, ls + stop, line[start:stop].strip()
+
+
+def _dangling_after(md: str, s: int, e: int) -> tuple[int, int] | None:
+    """Y11-3: the sentence that follows a removed prose sentence on the same line, when it opens with a pronoun or an
+    opener (`It`, `Its`, `Also`, ...): its subject was the removed sentence. None for a table row, list item,
+    heading, fence, Sources line or a removal with nothing after it on its line."""
+    nxt = _next_sentence(md, s, e)
+    if nxt is None or not _chain_led(nxt[2], md[s:e]) or _own_follow_up(nxt[2], md[s:e]):   # Z5-1: kept, judged already
         return None
-    return ls + start, ls + stop
+    return nxt[0], nxt[1]
+
+
+def _name_it(x: str, prev: str) -> str:
+    """Z5-1: a kept "It also ..." whose removed antecedent opened with a code-span subject gets that subject for "It"."""
+    m = re.match(r"`[^`\n]+`", prev.lstrip())
+    return m.group(0) + x[2:] if m and re.match(r"It also\b", x) else x
 
 
 def _remove_units(md: str, bad: list[tuple[int, int]], check: str, log: list | None) -> str:
@@ -544,6 +556,7 @@ def _remove_units(md: str, bad: list[tuple[int, int]], check: str, log: list | N
         if md[ls:s].strip() == "" and md[e:le].strip() == "" and line and not _HEADING.match(line)                 and not line.startswith(("|", "```")) and not _LIST_ITEM.match(line) and not _cite_only(line):
             extra.extend(_follow_cites(md, le))
     bad = [*bad, *extra]
+    bad_in = list(bad)
     for s, e in bad:
         _log(log, check, md[s:e].strip())
     chain = [c for c in (_dangling_after(md, s, e) for s, e in bad) if c is not None and c not in bad]
@@ -557,12 +570,18 @@ def _remove_units(md: str, bad: list[tuple[int, int]], check: str, log: list | N
         else:
             merged.append((s, e))
     edits = []
+    for s, e in bad_in:                            # Z5-1: a kept "It also ..." takes the removed sentence's code subject
+        nxt = _next_sentence(md, s, e)
+        subject = re.match(r"`[^`\n]+`", md[s:e].lstrip())
+        if (nxt and subject and _own_follow_up(nxt[2], md[s:e]) and nxt[2].startswith("It also")
+                and not any(c <= nxt[0] < d for c, d in merged)):
+            edits.append((nxt[0], nxt[0] + 2, subject.group(0)))
     for s, e in merged:
         ls = md.rfind("\n", 0, s) + 1
         le = md.find("\n", s)
         le = len(md) if le < 0 else le
-        if md[ls:s].strip() == "" and e <= le:    # removed from the line start: the next text takes no space
-            while e < le and md[e] == " ":
+        if e <= le and (md[ls:s].strip() == "" or (s > 0 and md[s - 1] == " " and md[e:e + 1] == " ")):
+            while e < le and md[e] == " ":         # from the line start, or after a space (Z5-1): no double space
                 e += 1
         edits.append((s, e, ""))
     return apply_edits(md, edits)
@@ -1130,6 +1149,20 @@ def _clean_sentence(sent: str, log: list | None = None) -> str | None:
 _LIST_HEAD = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s+)?")
 
 
+_SAME_AS_PREV = re.compile(r"\b(?:do|does|did) so\b|\bthe same\b|\blikewise\b|\bas well\b")   # X12-4
+
+
+def _own_follow_up(x: str, prev: str) -> bool:
+    """X12-4, Z5-1: "It also ..." after a removed sentence whose subject it names (the same pronoun, or a code span
+    subject) is its own checkable claim, not a dangling one. "does so", "the same", "likewise", "as well" are not."""
+    lead = re.match(r"(It|They)\b", x)
+    if lead is None or _SAME_AS_PREV.search(x):
+        return False
+    pl = re.match(r"(It|They)\b", prev)
+    # Z5-1: after a code-span subject only "It also ..." (an added claim) is its own; "It first/then ..." elaborates the removed one
+    return (pl is not None and pl.group(1) == lead.group(1)) or (prev.lstrip().startswith("`") and re.match(r"(?:It|They) also\b", x) is not None)
+
+
 def _map_sentences(md: str, fn: Callable[[str], str | None], log: list | None = None) -> tuple[str, int]:
     """Y8: apply fn to every sentence of every prose or list line (not headings, tables, fences, Sources lines).
     fn returns the sentence (changed or not) or None to drop it. A line with no sentence left goes. Returns
@@ -1154,8 +1187,12 @@ def _map_sentences(md: str, fn: Callable[[str], str | None], log: list | None = 
         prev_x = ""
         for x in sents:
             if prev_gone and _chain_led(x, prev_x):          # Y13-4: pronoun and opener sentences, every removal path
-                _log(log, "dangling", x)
-                res.append(None)
+                # X12-4: a same-pronoun follow-up ("It also ...") that the check itself keeps is its own true statement
+                if _own_follow_up(x, prev_x) and ((y := fn(x)) is None or y == x):   # a check that drops it logs it itself
+                    res.append(y if y is None else _name_it(y, prev_x))
+                else:
+                    _log(log, "dangling", x)
+                    res.append(None)
             else:
                 res.append(fn(x))
             prev_gone = res[-1] is None
@@ -1271,7 +1308,8 @@ def strip_meta(md: str, log: list | None = None) -> tuple[str, int]:
         partial = False
         prev = ""
         for x in _split_sents(st):
-            if (flag and _chain_led(x, prev)) or (partial and _opener_led(x)):
+            if (flag and _chain_led(x, prev) and not (re.match(r"(?:These|They|It)\b", x) and any(c is not None for c in cleaned))) \
+                    or (partial and _opener_led(x)):   # Z5-1: a kept earlier sentence carries the referent of These/They/It
                 _log(log, "meta", x)
                 cleaned.append(None)
                 partial = False
@@ -2045,10 +2083,10 @@ _RETURNS_ERROR = re.compile(r"\breturns?\s+(?:an?\s+)?error\b", re.I)
 # Y12-2b: also "does not raise an error", "simply stops", "plain return"
 _SILENT_CLAIM = re.compile(
     r"\b(?:silent(?:ly)?|quiet(?:ly)?|nothing is surfaced|simply stops?|plain\s+`?return`?"
-    r"|without (?:(?:throwing|showing|raising|surfacing|displaying)(?:\s+(?:or|and)\s+(?:throwing|showing|raising"
+    r"|without (?:(?:throwing|showing|raising|surfacing|displaying|reporting)(?:\s+(?:or|and)\s+(?:throwing|showing|raising|reporting"
     r"|surfacing|displaying))*\s+)?(?:an? )?(?:error|exception)"
-    r"|(?:does|do|did) not (?:raise|throw)\b|(?:does|do|did) not (?:show|surface) (?:an? )?(?:error|exception))(?!\w)",
-    re.I)   # Z3-2: also "quietly" and "without throwing or showing an error"; "is skipped" alone is true and stays
+    r"|no failure signal|(?:does|do|did) not (?:raise|throw)\b|(?:does|do|did) not (?:show|surface) (?:an? )?(?:error|exception))(?!\w)",
+    re.I)   # Z5-4: "reporting", "no failure signal". Z3-2: also "quietly" and "without throwing or showing an error"; "is skipped" alone is true and stays
 _BLOCK_CALL = re.compile(r"(?<![\w.])(?!(?:if|elif|while|for|return|raise|await|not|and|or)\b)[A-Za-z_][\w.]*\s*\(")
 
 
@@ -2572,6 +2610,84 @@ def check_stored_claims(md: str, u: Understanding | None, log: list | None = Non
     return _map_sentences(md, fix, log)
 
 
+# Z5-5: "the row is removed/deleted" for a function that only sets a deleted_at column and never calls a delete
+_ROW_GONE = re.compile(r"\b(?:row|record|entry)s?\s+(?:is|are|gets?|has been|have been)\s+(?:then\s+|finally\s+)?"
+                       r"(?:removed|deleted|erased)\b|\b(?:removes?|deletes?|erases?)\s+the\s+(?:\w+\s+)?(?:row|record)\b", re.I)
+_SOFT_SET = re.compile(r"\b\w*deleted(?:_at|_on)?\w*\s*=(?!=)|\bdeleted_at\b", re.I)
+_HARD_CALL = re.compile(r"(?<![\w])delete\s*\(|\.delete\b|\bDELETE\s+FROM\b|\bdelete_from\b", re.I)
+_SOFT_WORD = re.compile(r"\bsoft|tombstone|deleted_at|marks?\b[^.]*\bdeleted\b", re.I)
+
+
+def _soft_only(u: Understanding, snap: Snapshot, fids: set[str]) -> bool:
+    """Some definition of the name sets a deleted-style column and no definition calls a delete (a body that cannot be
+    read keeps the claim)."""
+    bodies = [_body(u, snap, f) for f in fids]
+    if not bodies or any(b is None for b in bodies):
+        return False
+    bodies = ["\n".join(x for x in b.split("\n") if not x.lstrip().startswith(("@", "#"))) for b in bodies]   # `@router.delete(...)`
+    return any(_SOFT_SET.search(b) for b in bodies) and not any(_HARD_CALL.search(b) for b in bodies)
+
+
+def check_soft_delete(md: str, u: Understanding | None, snap: Snapshot, log: list | None = None) -> tuple[str, int]:
+    """Z5-5: a clause saying a row "is removed/deleted" in a sentence whose first code span names a function that only
+    sets `deleted_at` (a soft delete) goes. Sentences that say soft, a real delete call and unknown names stay."""
+    if u is None:
+        return md, 0
+    by_name = _fn_index(u)
+
+    def fix(sent: str) -> str | None:
+        if not _ROW_GONE.search(sent) or _SOFT_WORD.search(sent):
+            return sent
+        m = _INLINE.search(sent)
+        fids = by_name.get(m.group(1).strip().removesuffix("()")) if m else None
+        if not fids or not _soft_only(u, snap, fids):
+            return sent
+        label, pieces, end = _split_sentence(sent)
+        return _rebuild(sent, label, pieces, [bool(_ROW_GONE.search(t)) for _, t in pieces], end, "soft_delete", log)
+
+    return _map_sentences(md, fix, log)
+
+
+# Z5-3: "each feature has a web UI module ... and a backend module", true only when every web module folder has a
+# backend module folder of the same name and the other way round (read from the snapshot's paths)
+_EACH_PAIR = re.compile(r"\b(?:each|every)\s+(?:feature|module|domain)\s+(?:has|have|consists of|pairs)\b"
+                        r"[^.;]*?\b(?:web|front-?end|UI)\b[^.;]*?\b(?:back-?end|server)\b[^.;]*", re.I)
+_PAIR_SCOPED = re.compile(r"\b(?:in (?:this|the) (?:view|run|context|snapshot|scope)|in view|indexed)\b", re.I)
+_PAIR_LEAD_END = re.compile(r"\b(?:in which|where|that|as|with|by|so|and|of|the)$", re.I)
+
+
+def _module_sides(snap: Snapshot) -> tuple[set[str], set[str]]:
+    web: set[str] = set()
+    back: set[str] = set()
+    for p in snap:
+        parts = p.split("/")
+        for i, seg in enumerate(parts[:-2]):
+            if seg == "modules":
+                (web if parts[0] == "apps" else back).add(parts[i + 1])
+                break
+    return web, back
+
+
+def check_generalisations(md: str, snap: Snapshot, log: list | None = None) -> tuple[str, int]:
+    """Z5-3: a sentence that says each feature has a web module and a backend module goes (the claim part only when
+    a real lead-in stays) when the snapshot has a web module with no backend module or the reverse."""
+    web, back = _module_sides(snap)
+    if not web or not back or web == back:
+        return md, 0
+
+    def fix(sent: str) -> str | None:
+        m = _EACH_PAIR.search(sent)
+        if m is None or _PAIR_SCOPED.search(sent):
+            return sent
+        lead = sent[:m.start()].rstrip().rstrip(":,;").rstrip()
+        _log(log, "generalisation", sent.strip())
+        if len(lead.split()) < 4 or _PAIR_LEAD_END.search(lead):
+            return None
+        return lead + "."
+
+    return _map_sentences(md, fix, log)
+
+
 # ---- Y8-7: presentation of Sources lines, internal labels, meta phrases ----
 
 _CITE_ONE = re.compile(r"\[[^\[\]\n]*\]\(\)")
@@ -2781,18 +2897,9 @@ def _realign_run(run: list[tuple[str, str]], u: Understanding, after_table: bool
                 best, best_score = p, score
         prev_score = len(names & set(re.findall(r"\w+", run[prev][1]))) if prev is not None else 0
         owner[k] = best if best_score > prev_score else prev
-    # Y14-4: a line moved under a paragraph that keeps its own line, or that gets another line too, would be folded
-    # into that line by merge_sources; such a move is undone, until none is left (a cascade, where every line moves
-    # on to a paragraph that gives its own line away, is fine)
-    while True:
-        stay = {natural[k] for k in owner if owner[k] == natural[k] and natural[k] is not None}
-        count = Counter(v for v in owner.values() if v is not None)
-        bad = [k for k in owner if owner[k] is not None and owner[k] != natural[k]
-               and (owner[k] in stay or count[owner[k]] > 1)]
-        if not bad:
-            break
-        for k in bad:
-            owner[k] = natural[k]
+    # Z5-6: no undo of a move into a paragraph that keeps a line of its own (Y14-4 undid every shift of a run once the
+    # last line had no better paragraph, the overview/architecture case); a line moves only with evidence for its
+    # target (best_score > prev_score), so two lines under one paragraph both cite it and merge_sources joins them
     placed: dict[int, list[str]] = {}
     lead: list[str] = []
     for k, (kind, text) in enumerate(run):
@@ -2854,7 +2961,7 @@ def _label_sentence(sent: str, log: list | None) -> str | None:
     if not _TOKEN_LABEL.search(sent) and not _CITE_LABEL.search(sent):
         return sent
     token = (_TOKEN_LABEL.search(sent) or _CITE_LABEL.search(sent)).group(0).strip()
-    new = re.sub(r"\s+([.,;:])", r"\1", _TOKEN_LABEL.sub("", _CITE_LABEL.sub("", sent))).strip()
+    new = re.sub(r"\s+([.,;:])", r"\1", re.sub(r"\s*\(\s*\)", "", _TOKEN_LABEL.sub("", _CITE_LABEL.sub("", sent)))).strip()   # Z5-2
     if new.strip(" .") == "" or _DANGLING_END.search(new.rstrip(".")):
         _log(log, "label", sent.strip())
         return None

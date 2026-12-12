@@ -30,7 +30,7 @@ from api.services.wiki.understanding.fn_usecases import UseCase, _route_componen
 from api.services.wiki.understanding.labels import screen_name, text_for_key, top_business_label
 from api.services.wiki.understanding.llm import Run
 from api.services.wiki.understanding.model import Brief, Capability, Understanding, Unknown, label
-from api.services.wiki.understanding.textutil import cut_label, ident_words, join_and, placeholders_in_words, route_paths_in_code
+from api.services.wiki.understanding.textutil import ai_unsupported, cut_label, ident_words, join_and, placeholders_in_words, route_paths_in_code
 from api.services.wiki.understanding.validate import PATH, check, parse_citations, remove_bad
 
 FN_SECTIONS = ["System", "Features", "Use Cases", "Business Rules", "Lifecycles", "Test Scenarios", "Open Questions"]
@@ -164,7 +164,7 @@ async def llm_part(run: Run, what: str, digest: str, records: list[tuple[str, li
                 continue
             refs = [int(n) for n in re.findall(r"\[E(\d+)\]", sent)]
             valid = list(dict.fromkeys(n for n in refs if 1 <= n <= len(records)))
-            if not valid or (vocab is not None and _foreign(core, pool, vocab)):
+            if not valid or ai_unsupported(core, pool) or (vocab is not None and _foreign(core, pool, vocab)):   # X12-3
                 removed += 1
                 continue
             labels = [lb for n in valid for lb in records[n - 1][1]]

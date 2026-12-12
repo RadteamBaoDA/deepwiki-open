@@ -19,7 +19,7 @@ from api.services.wiki.understanding.page_checks import (
     ONE_SUBJECT, _log, apply_edits, check_call_pairs, check_caller_claims, check_diagrams, check_endpoint_counts, check_exclusive,
     check_guard_exits, check_identifiers, check_listed_symbols, check_raise_claims, check_stored_claims,
     check_triggers, check_unused_paths, check_verb_families, check_way_claims, drop_duplicate_sentences, merge_sources,
-    check_export_claims, check_file_attribution, check_table_counts, collapse_blank_runs, realign_sources, repoint_citations, strip_internal_labels, strip_meta, strip_raw_labels, strip_sources_prose, tidy_after_removal)
+    check_export_claims, check_file_attribution, check_generalisations, check_soft_delete, check_table_counts, collapse_blank_runs, realign_sources, repoint_citations, strip_internal_labels, strip_meta, strip_raw_labels, strip_sources_prose, tidy_after_removal)
 from api.services.wiki.understanding.writer import finish_answer, norm_title, strip_fence
 
 PATH = r"(?:[^\[\]\s:()]|\[[^\[\]\s]*\]|\([^()\[\]\s:]*\))+"       # RR6: (group) segments of Next.js routes
@@ -374,6 +374,8 @@ def _clean_page(md: str, page: Slot, snap: Snapshot, allowed: set[str], page_key
         md, _ = check_table_counts(md, u, units)                        # Z3-3
         md, _ = check_export_claims(md, u, snap, units)                 # Z3-4
         md, _ = check_file_attribution(md, u, snap, units)              # Z4-3
+        md, _ = check_soft_delete(md, u, snap, units)                   # Z5-5
+        md, _ = check_generalisations(md, snap, units)                  # Z5-3
     md, n = check_call_pairs(md, u, snap, units)
     acc["identifiers"] += n
     md, n = check_diagrams(md, page.files, u, snap, units)

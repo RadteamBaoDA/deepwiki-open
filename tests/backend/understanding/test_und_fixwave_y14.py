@@ -153,6 +153,7 @@ def test_4_sources_line_under_a_table_with_no_paragraph_after_it_stays():
 
 
 def test_4_paragraph_line_is_not_moved_into_a_later_paragraph_that_has_its_own_line():   # audit modules-goals
+    # Z5-6: superseded; a line whose cites sit only in the next paragraph now moves there (its twin there merges)
     text = "def g_one(x):\n    return x\n\ndef h_one(x):\n    return x\n"
     u, _ = world({"app/g.py": text}, fns=[("app/g.py", "g_one", 1, 2), ("app/g.py", "h_one", 4, 5)])
     md = ("Intro paragraph about the page.\n\n"
@@ -162,6 +163,7 @@ def test_4_paragraph_line_is_not_moved_into_a_later_paragraph_that_has_its_own_l
           "The function `h_one` returns its output.\n\n"
           "Sources: [app/g.py:4-5]()\n")
     out, n = pc.realign_sources(md, u)
-    assert out == md and n == 0
     merged, m = pc.merge_sources(out)
-    assert merged == md and m == 0
+    assert merged == ("Intro paragraph about the page.\n\nThe function `g_one` returns its input.\n\n"
+                      "Sources: [app/g.py:1-2]()\n\nThe function `h_one` returns its output.\n\n"
+                      "Sources: [app/g.py:4-5]()\n")

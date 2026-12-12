@@ -211,7 +211,7 @@ def test_3c_compound_subject_true_for_each_name_is_kept():
 def test_4_pronoun_after_a_sentence_removed_by_a_map_sentences_check_goes():   # audit core-auth :170, tasks :116
     u, snap = world({"m/t.py": ROWS_TEXT}, [("m/t.py", "create_row", 1, 3)])
     md = ("`create_row` reconciles goal links. It first calls `_admit` with a lock. "
-          "It then clears each goal id. This component also keeps rows.\n")
+          "It then does the same for each goal id. This component also keeps rows.\n")
     log = []
     out, n = pc.check_verb_families(md, u, snap, log)
     assert out.strip() == "This component also keeps rows."          # the page subject is exempt (Y12)

@@ -97,3 +97,14 @@ def is_generic_actor(name: str) -> bool:
 
 def mentions_generic_actor(text: str) -> bool:
     return _GENERIC_WORDS.search(text) is not None
+
+
+_ARTICLE_GENERIC = re.compile(r"(?i)\b(?:(?:an?|the)\s+)?(" + _GENERIC_WORDS.pattern[len(r"(?i)\b(?:"):-len(r")\b")] + r")\b")
+
+
+def neutral_actor(text: str) -> str:
+    """X12-2: a generic actor name in a sentence ("A user with write access", "Visitor", "external client") becomes "the user" / "the client"."""
+    def sub(m: re.Match) -> str:
+        word = "the client" if re.match(r"(?i)external\s+client", m.group(1)) else "the user"
+        return word.capitalize() if m.start() == 0 or text[:m.start()].rstrip().endswith((".", "!", "?")) else word
+    return _ARTICLE_GENERIC.sub(sub, text)

@@ -99,7 +99,7 @@ def test_3_names_defined_elsewhere_remove_the_sentence():   # audit core-auth :6
 def test_3_continuation_sentence_and_class_name():   # "It also contains ..." (sentences 2-4)
     u, snap = _auth()
     md = ("`core/auth/routes.py` holds the entry points. It also contains the session type `AccountSessionRef`. "
-          "It also defines `login`.\n")
+          "It also does so for `login`.\n")
     out, n = pc.check_file_attribution(md, u, snap)
     assert "AccountSessionRef" not in out and "`login`" not in out   # the second goes with the first (dangling)
 

@@ -203,3 +203,13 @@ def cut_label(text: str, limit: int) -> str:
 def is_constant_name(name: Any) -> bool:
     """X4/2d: an UPPER_SNAKE constant or config name (`SESSION_COOKIE`): never an entity."""
     return bool(re.fullmatch(r"_?[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+", str(name or "").strip()))
+
+
+_AI_PHRASES = r"artificial intelligence|machine[- ]learning|language model"
+_AI_CLAIM = re.compile(rf"\bAI\b|\bLLM\b|(?i:{_AI_PHRASES})")   # "AI" stays case-sensitive: Vietnamese "ai" is "who"
+_AI_EVIDENCE = re.compile(rf"\bAI\b|{_AI_PHRASES}|openai|anthropic|model_gateway|llm", re.I)
+
+
+def ai_unsupported(sentence: str, evidence: str) -> bool:
+    """X12-3: the sentence says AI / LLM / machine learning and no code-sourced text says so."""
+    return bool(_AI_CLAIM.search(sentence)) and not _AI_EVIDENCE.search(evidence)

@@ -244,12 +244,12 @@ async def test_x4_5_a_ui_use_case_goal_is_actor_label_entity_not_the_system_crea
     class Run:
         async def call(self, *a, **k):
             raise RuntimeError("down")
-    steps = [Step(id="S1", type="actor_action", slots={"actor": "User", "label": "Create goal"}),
+    steps = [Step(id="S1", type="actor_action", slots={"actor": "Member", "label": "Create goal"}),
              Step(id="S2", type="write", slots={"entity": "Goal", "op": "create"})]
     uc = UseCase(id="UC-1", kind="command", cap="X", entries=[], title="Create goal", trigger={"label": "Create goal"},
-                 trigger_mode="chooses", actors=["User"], entity="Goal", steps=steps)
+                 trigger_mode="chooses", actors=["Member"], entity="Goal", steps=steps)
     out = await phrase_use_case(Run(), uc, Understanding(root="."), None, "en")
-    assert out["goal"] == "User create goal (Goal)"
+    assert out["goal"] == "Member create goal (Goal)"
     api = uc.model_copy(update={"trigger_mode": None, "trigger": {}})
     assert (await phrase_use_case(Run(), api, Understanding(root="."), None, "en"))["goal"] == "The system creates Goal."
 

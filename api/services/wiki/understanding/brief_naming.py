@@ -30,6 +30,7 @@ from api.services.wiki.understanding.model import (
     Unknown,
 )
 from api.services.wiki.understanding.textutil import (
+    ai_unsupported,
     bm25_scores,
     ident_words,
     jaccard,
@@ -292,6 +293,14 @@ def _permission_actors(u: Understanding, cap: Capability) -> set[str]:
     return out
 
 
+def _cap_evidence(u: Understanding, cap: Capability) -> str:
+    """X12-3: the code-sourced text of a capability: name, description, entry lines, screen texts (no model-written purposes)."""
+    entries = {e.id: e for e in u.entries}
+    lines = [cap.name, cap.description] + [_entry_line(u, entries[i], "") for i in cap.entries if i in entries]
+    lines += [str(f.attrs.get("text") or f.attrs.get("key") or "") for f in u.facts_of("ui.text") if f.attrs.get("screen") in set(cap.screens)]
+    return "\n".join(lines)
+
+
 def verify_sentence(sentence: str, refs: dict[str, Any], *, u: Understanding, cap: Capability | None) -> bool:
     """FA-BRF-20..23: every ref exists, tech claims have evidence, numbers are explained, names are in scope.
 
@@ -306,6 +315,12 @@ def verify_sentence(sentence: str, refs: dict[str, Any], *, u: Understanding, ca
         if not any(f.kind in kinds or tech in f.quote.lower() for f in u.facts):
             return False
     cited_set = set(cited)
+    pool = "\n".join(_cap_evidence(u, v) if isinstance(v, Capability) else str(v) for v in (refs[r] for r in cited_set)
+                     if cap is None or isinstance(v, Capability))   # a capability's E items carry model-written purposes: its code text is used
+    if cap is not None:
+        pool += "\n" + _cap_evidence(u, cap)
+    if ai_unsupported(body, pool):   # X12-3: "AI-proposed plans" with no AI in the code
+        return False
     allowed = {len(cited_set)}
     for r in cited_set:
         v = refs[r]

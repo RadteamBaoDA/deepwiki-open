@@ -72,6 +72,7 @@ async def generate_functional(run: Run, root: str, *, depth: str, repo_name: str
     titles: dict[str, str] = {}
     goals: dict[str, str] = {}
     goal_reasons: dict[str, str] = {}   # N: why the model goal was replaced by the template
+    goal_refused: dict[str, str] = {}   # X12-2: the model goal that was refused
     templates_used = 0
     phrase_errors += sum(1 for out in outs if out.get("error"))
     for uc, out in zip(commands, outs, strict=True):
@@ -80,6 +81,8 @@ async def generate_functional(run: Run, root: str, *, depth: str, repo_name: str
         goals[uc.id] = out["goal"]
         if out.get("goal_reason"):
             goal_reasons[uc.id] = out["goal_reason"]
+            if out.get("goal_refused"):
+                goal_refused[uc.id] = out["goal_refused"]   # X12-2
         templates_used += out["templates_used"]
     for uc in ucs:
         if uc.kind == "query":  # query use cases have no model phrasing: templates only
@@ -152,6 +155,7 @@ async def generate_functional(run: Run, root: str, *, depth: str, repo_name: str
         "failed": [p.key for p in pages if p.issues],
         "templates_used": templates_used,
         "goal_reasons": goal_reasons,
+        "goal_refused": goal_refused,   # X12-2
         "rule_repairs": run.counters["rule_repairs"],
         "rule_repairs_ok": run.counters["rule_repairs_ok"],
         "phrase_errors": phrase_errors,
