@@ -14,9 +14,10 @@ from api.services.wiki.understanding.context import Context
 from api.services.wiki.understanding.files import Snapshot
 from api.services.wiki.understanding.frame import OutlineSection, Slot
 from api.services.wiki.understanding.llm import Run
+from api.services.wiki.understanding.verify import verify_batch
 from api.services.wiki.understanding.model import Understanding
 from api.services.wiki.understanding.page_checks import (
-    ONE_SUBJECT, _log, apply_edits, check_call_pairs, check_caller_claims, check_diagrams, check_endpoint_counts, check_exclusive,
+    ONE_SUBJECT, _log, _map_sentences, apply_edits, check_call_pairs, check_caller_claims, check_diagrams, check_endpoint_counts, check_exclusive,
     check_guard_exits, check_identifiers, check_listed_symbols, check_raise_claims, check_stored_claims,
     check_triggers, check_unused_paths, check_verb_families, check_way_claims, drop_duplicate_sentences, merge_sources,
     check_export_claims, check_file_attribution, check_generalisations, check_soft_delete, check_table_counts, collapse_blank_runs, realign_sources, repoint_citations, strip_internal_labels, strip_meta, strip_raw_labels, strip_sources_prose, tidy_after_removal)
@@ -327,13 +328,28 @@ def count_citations(md: str, snap: Snapshot, allowed: set[str]) -> dict[str, int
 
 
 def _clean(md: str, page: Slot, snap: Snapshot, allowed: set[str], page_keys: set[str],
-           u: Understanding | None = None, acc: dict[str, int] | None = None, *, whole_repo: bool = True) -> str:
+           u: Understanding | None = None, acc: dict[str, int] | None = None, *, whole_repo: bool = True,
+           tables: dict[str, str] | None = None) -> str:
     # Y12-4a: a component page has one subject: "Its ..." there never leans on the sentence before it
     scope = getattr(page, "scope", None) or ""
     one = getattr(page, "doc_type", None) == "component" and bool(scope) and "," not in scope
     token = ONE_SUBJECT.set(one)
     try:
-        return _clean_page(md, page, snap, allowed, page_keys, u, acc, whole_repo=whole_repo)
+        # Isolate code-built tables from prose cleanup, including identifier heuristics.
+        protected = {}
+        for i, table in enumerate((tables or {}).values()):
+            if table and table in md:
+                marker = f"<!-- generated-table-{i} -->"
+                while marker in md:
+                    marker = marker.replace(" -->", "- -->")
+                md = md.replace(table, marker, 1)
+                protected[marker] = table
+        text = _clean_page(md, page, snap, allowed, page_keys, u, acc, whole_repo=whole_repo)
+        for marker, table in protected.items():
+            text = text.replace(marker, table)
+        if protected:
+            text, _ = check_table_counts(text, u, acc["units"] if acc else None, tables=tables)
+        return text
     finally:
         ONE_SUBJECT.reset(token)
 
@@ -441,6 +457,63 @@ def _mermaid_as_text(md: str) -> str:
     return _MERMAID.sub(repl, md)
 
 
+async def _verify_page(run: Run, text: str, snap: Snapshot, u: Understanding | None,
+                       allowed: set[str], units: list) -> str:
+    """Check 41. Never turn an unverified model rewrite into published content."""
+    by_name = {}
+    for fn in u.functions.values() if u else ():
+        by_name.setdefault(fn.name, []).append(fn)
+    chunks = []
+    for chunk in _chunks(text):
+        sentences = []
+
+        def collect(sentence):
+            sentences.append(sentence)
+            return sentence
+
+        _map_sentences(chunk, collect)
+        rows = []
+        cursor = 0
+        for i, sentence in enumerate(sentences, 1):
+            pos = chunk.find(sentence, cursor)
+            if pos < 0:
+                continue
+            cursor = pos + len(sentence)
+            # A repeated sentence can refer to different sources. Leave it undecided.
+            if chunk.count(sentence) != 1 or sentence.startswith("<!--"):
+                continue
+            start = chunk.rfind("\n", 0, pos) + 1
+            line, _, rest = chunk[start:].partition("\n")
+            source_line = rest.lstrip().split("\n", 1)[0]
+            context = sentence if parse_citations(sentence, snap) else line
+            if source_line.startswith("Sources:"):
+                context += "\n" + source_line
+            sources = {}
+            for c in parse_citations(context, snap):
+                if c.a and all(check(c, snap, allowed)):
+                    sources[f"{c.path}:{c.a}-{c.b}"] = "\n".join(snap[c.path].lines[c.a-1:c.b])
+            for name in dict.fromkeys(re.findall(r"\b[A-Za-z_]\w*\b", sentence)):
+                matches = by_name.get(name, [])
+                if len(matches) != 1:
+                    continue
+                fn = matches[0]
+                sf = snap.get(fn.path)
+                if sf and not sf.skipped and 1 <= fn.start <= fn.end <= len(sf.lines):
+                    sources[f"{fn.path}:{fn.start}-{fn.end}"] = "\n".join(sf.lines[fn.start-1:fn.end])
+            rows.append({"id": i, "sentence": sentence, "sources": sources})
+        removed = {sentences[i-1] for i in await verify_batch(run, rows)}
+
+        def keep(sentence):
+            if sentence in removed:
+                _log(units, "verify", sentence)
+                return None
+            return sentence
+
+        chunks.append(_map_sentences(chunk, keep, units)[0] if removed else chunk)
+    out = "".join(chunks)
+    return tidy_after_removal(out, units, before=text) if out != text else text
+
+
 async def validate_page(run: Run, md: str, page: Slot, ctx: Context, snap: Snapshot, page_keys: set[str], *,
                         depth: str, write_missing: WriteMissing, u: Understanding | None = None,
                         whole_repo: bool = True) -> Validation:
@@ -450,12 +523,16 @@ async def validate_page(run: Run, md: str, page: Slot, ctx: Context, snap: Snaps
     allowed = ctx.allowed
     counts_raw = _counts(md, snap, allowed)
     acc = {"meta": 0, "identifiers": 0, "edges": 0, "units": [], "rewrites": []}
-    text = _clean(md, page, snap, allowed, page_keys, u, acc, whole_repo=whole_repo)
+    text = _clean(md, page, snap, allowed, page_keys, u, acc, whole_repo=whole_repo, tables=ctx.tables)
     problems = _scan(text, snap, allowed)
     missing = missing_sections(text, page, run.settings.language)
     if problems or missing:
-        text = await _repair_round(run, text, page, allowed, problems, missing, write_missing)
-        text = _clean(text, page, snap, allowed, page_keys, u, acc, whole_repo=whole_repo)
+        text = await _repair_round(run, text, page, allowed, problems, missing, write_missing, tables=ctx.tables)
+        text = _clean(text, page, snap, allowed, page_keys, u, acc, whole_repo=whole_repo, tables=ctx.tables)
+        problems = _scan(text, snap, allowed)
+        missing = missing_sections(text, page, run.settings.language)
+    if run.settings.verify_pass:
+        text = await _verify_page(run, text, snap, u, allowed, acc["units"])
         problems = _scan(text, snap, allowed)
         missing = missing_sections(text, page, run.settings.language)
     cite_titles = [_title(c) for i, c in enumerate(_chunks(text))
@@ -481,11 +558,13 @@ async def _repair_answer(run: Run, prompt: str) -> str:
 
 async def _repair_round(run: Run, text: str, page: Slot, allowed: set[str],
                         problems: dict[int, list[tuple[str, str]]], missing: list[str],
-                        write_missing: WriteMissing) -> str:
+                        write_missing: WriteMissing, *, tables: dict[str, str] | None = None) -> str:
     chunks = _chunks(text)
     jobs = []
     for i, probs in problems.items():
         draft = chunks[i]
+        for table in (tables or {}).values():
+            draft = draft.replace(table, "")
         prompt = REPAIR_PROMPT.format(
             problems="\n".join(msg for _, msg in probs),
             labels="\n".join(_labels(allowed, draft)),
@@ -498,7 +577,11 @@ async def _repair_round(run: Run, text: str, page: Slot, allowed: set[str],
 
     new_chunks = list(chunks)
     for (i, _), answer in zip(jobs, answers):
-        new_chunks[i] = _section_text(_title(chunks[i]) or "", answer, chunks[i])
+        if answer.strip():
+            new_chunks[i] = _section_text(_title(chunks[i]) or "", answer, chunks[i])
+            for table in (tables or {}).values():
+                if table in chunks[i] and table not in new_chunks[i]:
+                    new_chunks[i] += table + "\n\n"
     order = {s.title: k for k, s in enumerate(page.outline)}
     for title, answer in zip(missing, written):
         piece = _section_text(title, answer, "")

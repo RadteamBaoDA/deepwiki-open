@@ -915,6 +915,11 @@ def check_identifiers(md: str, u: Understanding | None, snap: Snapshot,
             continue
         if known_at(tok, m.start()):
             continue
+        assignment = re.fullmatch(r"([A-Za-z_]\w*)=([\w.-]+)", tok)
+        if assignment:
+            key, value = map(re.escape, assignment.groups())
+            if re.search(rf"""\b{key}(?:[ \t]*:[ \t]*\w+)?[ \t]*=[ \t]*(?:(["']){value}\1|{value}(?![\w.-]))""", text):
+                continue
         if _REGEX_SPAN.search(m.group(1)) and md[md.rfind("\n", 0, m.start()) + 1:].lstrip().startswith("|"):
             continue                                # Y12-4b: a regex in a table cell is a pattern, not a name
         unit = _unit(md, m.start())
@@ -2750,6 +2755,8 @@ def strip_raw_labels(md: str, log: list | None = None) -> tuple[str, int]:
         changed += 1
         _log(log, "label", " ".join(t for _, _, t in edits))
         body = apply_edits(ln, [(s, e, "") for s, e, _ in edits]).strip()
+        # Inline raw labels can leave a bare Sources: suffix. Keep the preceding prose.
+        body = re.sub(r"(?<=[.!?])\s+Sources:\s*[,;]*$", "", body)
         if body == "" or body == "Sources:" or re.fullmatch(r"(?:[-*+]|\d+[.)])", body):
             continue
         out.append(ln[: len(ln) - len(ln.lstrip())] + body)
@@ -2780,6 +2787,14 @@ def strip_sources_prose(md: str, log: list | None = None, snap: Snapshot | None 
                 continue
             out.append(ln)
             continue
+        # A pure list of snapshot ranges is evidence, never manufacture links from prose.
+        tokens = st.removeprefix("Sources:").strip().split()
+        if snap and tokens and all(
+            re.fullmatch(r"[^:\s\[\]]+:\d+(?:-\d+)?", t) and t.rsplit(":", 1)[0] in snap
+            for t in tokens
+        ):
+            st = "Sources: " + ", ".join(f"[{t}]()" for t in tokens)
+            changed += 1
         st = _SELF_LINK.sub(lambda m: f"[{m.group(1)}]()" if _own_link(snap, m.group(1), m.group(2)) else m.group(0), st)
         st = _BARE_CITE.sub(r"[\1]()", st)   # a `[path:a-b]` without `()` is a citation, not prose
         cites = _CITE_ONE.findall(st)
@@ -3215,17 +3230,60 @@ def _table_rows(md: str) -> list[tuple[int, int, str]]:
     return out
 
 
-def check_table_counts(md: str, u: Understanding | None, log: list | None = None) -> tuple[str, int]:
+_GENERATED_COUNT = re.compile(
+    r"^(?:(?:this|the) (?:section|table|component|module|page) "
+    r"(?:has|lists|shows|contains|defines|exposes|provides) |there (?:is|are) )?"
+    r"(?:exactly |all )?(zero|\d+|" + "|".join(_NUM_WORDS) + r") (functions?|endpoints?|guards?|rows?)\b", re.I)
+
+
+def _generated_counts(md: str, tables: dict[str, str], log: list | None) -> tuple[str, int]:
+    """Compare a direct total only with the same section's intact, code-generated table."""
+    nouns = {"function_table": "function", "endpoint_table": "endpoint",
+             "guard_table": "guard", "table:http_endpoints": "endpoint"}
+    lines = md.split("\n")
+    starts = [0] + [i for i, kind in enumerate(_line_kinds(lines))
+                    if i and kind == "heading" and lines[i].startswith("## ")] + [len(lines)]
+    out = []
+    changed = 0
+    for start, end in zip(starts, starts[1:]):
+        section = "\n".join(lines[start:end])
+        counts = {}
+        for pid, text in tables.items():
+            noun = nouns.get(pid, nouns.get(pid.split(":")[0]))
+            if noun and text and text in section:
+                counts[noun] = len(text.splitlines()) - 2
+        if len(counts) == 1:
+            counts["row"] = next(iter(counts.values()))
+
+        def fix(sent: str) -> str | None:
+            m = _GENERATED_COUNT.match(sent.strip())
+            if m and not re.match(r"\s+(?:of|from|in|out of|among|per)\b", sent.strip()[m.end():], re.I):
+                expected = counts.get(m[2].lower().rstrip("s"))
+                if expected is not None and (_num(m[1]) or 0) != expected:
+                    _log(log, "table_count", sent)
+                    return None
+            return sent
+
+        if counts:
+            section, n = _map_sentences(section, fix, log)
+            changed += n
+        out.append(section)
+    return "\n".join(out), changed
+
+
+def check_table_counts(md: str, u: Understanding | None, log: list | None = None, *,
+                       tables: dict[str, str] | None = None) -> tuple[str, int]:
     """Z3-3: a sentence "<Entity> is read/written in N places" whose N equals the data-row count of a table of the page
     that mentions the entity is a claim about the code taken from the table. It is removed unless the data.effect
     facts of that entity (distinct file and line) give exactly N. An entity with no effect fact is not judged."""
+    md, removed = _generated_counts(md, tables, log) if tables else (md, 0)
     if u is None:
-        return md, 0
+        return md, removed
     effects = [f for f in u.facts if f.kind == "data.effect" and f.attrs.get("entity")]
     entities = {str(f.attrs["entity"]).lower(): str(f.attrs["entity"]) for f in effects}
-    tables = _table_rows(md)
-    if not entities or not tables:
-        return md, 0
+    rows_on_page = _table_rows(md)
+    if not entities or not rows_on_page:
+        return md, removed
 
     def fix(sent: str) -> str | None:
         m = _COUNT_CLAIM.match(sent.strip())
@@ -3236,7 +3294,7 @@ def check_table_counts(md: str, u: Understanding | None, log: list | None = None
         ent = entities.get(subj.lower())
         if ent is None:
             return sent
-        if not any(rows == n and ent.lower() in text for _, rows, text in tables):
+        if not any(rows == n and ent.lower() in text for _, rows, text in rows_on_page):
             return sent
         ops = _VERB_OPS[m.group("verb").lower()]
         if len({(f.path, f.start) for f in effects if f.attrs["entity"] == ent and f.attrs.get("op") in ops}) == n:
@@ -3244,7 +3302,8 @@ def check_table_counts(md: str, u: Understanding | None, log: list | None = None
         _log(log, "table_count", sent)
         return None
 
-    return _map_sentences(md, fix, log)
+    md, n = _map_sentences(md, fix, log)
+    return md, removed + n
 
 
 # Z4-3 (audit slice17, core-auth :69): "<file> defines/contains/declares/provides X, Y ..." against where X, Y are defined
@@ -3270,6 +3329,8 @@ def check_file_attribution(md: str, u: Understanding | None, snap: Snapshot, log
         if path is None:
             return sent
         rest = re.split(r",?\s+(?:which|that|where|whose|when|while|because|so|set by|used by|called by)\b", m.group("rest"))[0]
+        # Re-exports may be defined in another module. Only test the definition clause.
+        rest = re.split(r",?\s+(?:and\s+)?(?:it\s+)?(?:lazily\s+)?re-exports?\b", rest, flags=re.I)[0]
         for t in (x.group(1).strip().removesuffix("()") for x in _INLINE.finditer(rest)):
             if not re.fullmatch(r"[A-Za-z_]\w*", t):
                 continue

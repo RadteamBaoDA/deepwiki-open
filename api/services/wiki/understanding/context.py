@@ -36,6 +36,10 @@ class Context:
     symbols_included: int
     symbols_total: int
     items: list[tuple[int, str, str]] = field(default_factory=list)
+    code_first: bool = True
+    tables: dict[str, str] = field(default_factory=dict)
+    table_sections: dict[str, str] = field(default_factory=dict)
+    covered_sections: set[str] = field(default_factory=set)
 
 
 SUMMARY_SOURCES = 5        # labels shown per summary; only shown labels are citable

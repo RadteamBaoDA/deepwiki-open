@@ -28,6 +28,7 @@ from api.services.wiki.understanding.fn_rules import (
     build_state_machines,
     is_collection,
     norm_target,
+    site_operands,
     validation_text,
 )
 from api.services.wiki.understanding.fn_usecases import UCException, UseCase
@@ -35,7 +36,7 @@ from api.services.wiki.understanding.guards import excerpt
 from api.services.wiki.understanding.labels import screen_name, top_business_label
 from api.services.wiki.understanding.llm import Run, parse_json_lenient, parse_json_truncated, role_of, tok
 from api.services.wiki.understanding.model import Brief, Understanding
-from api.services.wiki.understanding.origins import guard_operands, missing_entity, missing_parts
+from api.services.wiki.understanding.origins import missing_entity, missing_parts
 from api.services.wiki.understanding.reach import Reach
 from api.services.wiki.understanding.textutil import ai_unsupported, ident_words, join_and
 
@@ -1052,6 +1053,7 @@ def _transition_statement(r: Rule, u: Understanding, language: str) -> str:
 
 
 _RAISES = re.compile(r"^\S.*\) raises [\w.]+(?: or [\w.]+)*$")   # X11/2: guards.py `_except_form`
+_ROW_LOCK = re.compile(r"(?i)\b(?:row[- ]lock(?:s|ed|ing)?|locked (?:row|read)|under (?:a |the )?lock)\b|khóa (?:dòng|hàng)")
 _SUPPLIED = re.compile(r"(?i)\b(?:supplied|given|provided|(?:in|with) the request)\b")
 
 
@@ -1061,12 +1063,7 @@ def rule_operands(u: Understanding | None, r: Rule) -> dict[str, tuple[str, bool
         fact = _fact_of(u, r) if r.source == "guard" else None
         r.operands = {}
         if fact is not None and u is not None:
-            reach = Reach(u, set(), u.edges)
-            # Z2/2: the recorded condition is the extraction's words and may not parse (`... returns no live task`);
-            # the rule's own condition is the source form, so it is tried first
-            if r.condition_text and r.condition_text != fact.attrs.get("condition_text"):
-                r.operands = guard_operands(reach, fact.model_copy(update={"attrs": {**fact.attrs, "condition_text": r.condition_text}}))
-            r.operands = r.operands or guard_operands(reach, fact)
+            r.operands = site_operands(Reach(u, set(), u.edges), fact, r.condition_text)
     return r.operands
 
 
@@ -1385,6 +1382,8 @@ async def _phrase_batch(run: Run, batch: list[Rule], language: str,
             return "no sentence"
         if _STATE_LIST.search(text):
             return "a list of states is not a sentence"
+        if r.source == "guard" and _ROW_LOCK.search(text) and not any(locked for _, locked in rule_operands(u, r).values()):
+            return "the guard operands have no evidence of a row lock"
         if r.source == "guard" and _says_supplied(text, rule_operands(u, r)):   # X6/4
             return "says a value is supplied, given or in the request, but it is read from the database"
         if r.source == "guard" and (word := _drops_qualifier(text, r.condition_text)):   # X11/1

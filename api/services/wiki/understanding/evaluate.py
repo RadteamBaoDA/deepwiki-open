@@ -453,6 +453,8 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--model", default=None)
     p.add_argument("--context-window", type=int, default=32768)
     p.add_argument("--language", default="en")
+    p.add_argument("--no-code-first", action="store_true")
+    p.add_argument("--verify-pass", action="store_true")
     p.add_argument("--out", default=None)
     return p
 
@@ -479,7 +481,8 @@ async def main(argv: list[str] | None = None, *, llm_factory: Callable[[], LLM] 
         p.error("unknown --targets or --engines value")
 
     factory = llm_factory or (lambda: GeneratorLLM(args.provider, args.model))
-    settings = Settings(context_window=args.context_window, language=args.language)
+    settings = Settings(context_window=args.context_window, language=args.language,
+                        code_first=not args.no_code_first, verify_pass=args.verify_pass)
     reason = await _preflight(factory, settings)
     if reason:
         print(f"model not reachable ({reason})", file=sys.stderr)
@@ -488,7 +491,8 @@ async def main(argv: list[str] | None = None, *, llm_factory: Callable[[], LLM] 
     out = Path(args.out) if args.out else Path(deepwiki_root()) / "wikicache" / "experiment" / time.strftime(
         "%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
-    report: dict[str, Any] = {"_meta": {"context_window": args.context_window, "language": args.language}}
+    report: dict[str, Any] = {"_meta": {"context_window": args.context_window, "language": args.language,
+                                  "code_first": settings.code_first, "verify_pass": settings.verify_pass}}
     for name in targets:
         ctx = _Ctx(_target(name), settings, factory, out, args.provider, args.model)
         report[name] = await _run_target(ctx, engines)

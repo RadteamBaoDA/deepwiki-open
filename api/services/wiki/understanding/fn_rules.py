@@ -13,7 +13,7 @@ from api.services.wiki.understanding.graph import class_facts
 from api.services.wiki.understanding.labels import text_for_key
 from api.services.wiki.understanding.lifecycle import scan_field
 from api.services.wiki.understanding.model import Brief, Fact, Understanding, Unknown
-from api.services.wiki.understanding.origins import transition_from
+from api.services.wiki.understanding.origins import guard_operands, transition_from
 from api.services.wiki.understanding.reach import Reach
 from api.services.wiki.understanding.textutil import ident_words, norm_name, norm_ws
 
@@ -403,15 +403,30 @@ def _stated_condition(recorded: str | None, forms: list[str]) -> str | None:
     return recorded if have is not None and want is not None and want > have else src
 
 
+def site_operands(reach: Reach, fact: Fact, condition: str | None) -> dict[str, tuple[str, bool]]:
+    """Prefer the source condition when the recorded one is prose (Z2/2)."""
+    if condition and condition != fact.attrs.get("condition_text"):
+        source = fact.model_copy(update={"attrs": {**fact.attrs, "condition_text": condition}})
+        if ops := guard_operands(reach, source):
+            return ops
+    return guard_operands(reach, fact)
+
+
 def _guard_rules(u: Understanding, facts: list[Fact]) -> list[Rule]:
     facts = [f for f in facts if not caught_types(f)]
     roles = {f.key for f in u.facts_of("auth.role")}
-    groups: dict[tuple[str, str, str], list[Fact]] = defaultdict(list)
+    groups: dict[tuple, list[Fact]] = defaultdict(list)
+    reach = Reach(u, set(), u.edges)
     for f in facts:
-        cond = norm_ws(str(f.attrs.get("condition_text") or "")).lower()
-        groups[(cond, str(f.attrs.get("message") or ""), _site_status(u, f))].append(f)   # X5/2a: another status is another rule
+        recorded = norm_ws(str(f.attrs.get("condition_text") or ""))
+        form, source = guard_form(u.root, f.path, f.start, f.end)
+        stated = (_stated_condition(recorded, [source]) if form else recorded) or recorded
+        # NW5: identical conditions can refer to different reads. Resolve before picking a representative.
+        origins = tuple(sorted(site_operands(reach, f, stated).items()))
+        groups[(recorded.lower(), str(f.attrs.get("message") or ""), _site_status(u, f),
+                stated, form, origins)].append(f)
     out: list[Rule] = []
-    for (cond, msg, _status), fs in sorted(groups.items()):
+    for (cond, msg, _status, stated, form, origins), fs in sorted(groups.items()):
         subjects = sorted({str(s) for f in fs for s in f.attrs.get("subjects") or []})
         if any(STATUS_RE.search(s) for s in subjects):
             cls = "state"
@@ -422,15 +437,10 @@ def _guard_rules(u: Understanding, facts: list[Fact]) -> list[Rule]:
         code = msg if is_code(msg) else None
         whens = {branch_when(u.root, f.path, f.start, fn.start, str(f.attrs.get("condition_text") or ""))
                  if (fn := u.functions.get(f.fn or "")) is not None else "" for f in fs}
-        forms = sorted({guard_form(u.root, f.path, f.start, f.end) for f in fs})   # P2: direction from the source
-        kinds = {k for k, _ in forms}
-        form = next(iter(kinds)) if len(kinds) == 1 and "" not in kinds else ""
-        recorded = norm_ws(str(fs[0].attrs.get("condition_text") or "")) or None
-        stated = _stated_condition(recorded, [c for _, c in forms if c]) if form else recorded   # X10/2
         out.append(Rule(
             when=whens.pop() if len(whens) == 1 else "",   # O4: only when every fact sits in the same branch
             cls=cls, source="guard", merge_key=f"{cond}|{msg}", message=None if code else (msg or None), code=code,
-            condition_text=stated or recorded,
+            condition_text=stated or None, operands=dict(origins),
             negated=form == "hold", form=form or "unknown",
             subjects=subjects, facts=sorted(f.id for f in fs), statement=(None if code else msg) or cond))
     return out
@@ -551,7 +561,10 @@ def _site_key(u: Understanding | None, r: Rule) -> tuple:
     from api.services.wiki.understanding.fn_usecases import _norm_cond   # fn_usecases imports this module
     cond = _norm_cond(r.condition_text or "") if r.condition_text else None
     statuses = {st for fid in r.facts if (f := u.fact(fid)) is not None and (st := _site_status(u, f))}
-    return (cond if cond is not None else norm_ws(r.condition_text or "").lower(), frozenset(statuses))
+    # Preserve receiver normalization for ordinary guards. A database read (including which
+    # operand is locked) is site-specific evidence and cannot be borrowed by another guard.
+    reads = tuple(sorted((k, locked) for k, (origin, locked) in (r.operands or {}).items() if origin == "db"))
+    return (cond if cond is not None else norm_ws(r.condition_text or "").lower(), frozenset(statuses), r.form, reads)
 
 
 _OWNER_SUFFIX = re.compile(r"(?:Create|Update|Patch|Read|Request|Response|Payload|Body|Input|Out|In|Base|Schema|Model)$")

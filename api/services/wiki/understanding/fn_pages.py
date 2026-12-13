@@ -22,7 +22,7 @@ from api.services.wiki.understanding.fn_diagrams import (
     system_overview,
     use_case_flow,
 )
-from api.services.wiki.understanding.fn_matrix import PermissionMatrix, Scenario
+from api.services.wiki.understanding.fn_matrix import PermissionMatrix, Scenario, related_tests
 from api.services.wiki.understanding.fn_mock import build_mock, mock_table, render_html
 from api.services.wiki.understanding.fn_phrase import field_label, _mentions, _tpl, _vocab, conditional_effect_text, then_clause, trigger_label, trigger_text
 from api.services.wiki.understanding.fn_rules import Rule, StateMachine, render_state_diagram, state_dependent_rules
@@ -785,8 +785,9 @@ class PageBuilder:
         return "\n".join(lines) + "\n"
 
     async def tests_page(self, cap: Capability) -> str:
-        lines = ["> The Coverage column lists the tests whose names match a scenario. A cell with — means no test was linked here; "
-                 "it does not say that none exists.", ""]   # W4: never a claim that something is not covered
+        lines = ["> The Coverage column lists the tests whose names match a scenario. "
+                 "Coverage is estimated from names and resolved calls without checking assertions or running tests. "
+                 "A dash (—) means coverage is unknown. It does not say that none exists.", ""]
         for uc in self.uc_by_cap.get(cap.code, []):
             scs = self.scen.get(uc.id, [])
             if not scs:
@@ -797,6 +798,12 @@ class PageBuilder:
                 lines.append(f"| {s.id} | {cell(s.title)} {cites(self.uc_ev[uc.id])} | {cell(s.expected)} "
                              f"| {self.coverage_text(s)} |")
             lines.append("")
+            linked = {key for s in scs for key in s.covered_by}
+            other = [t for t in related_tests(uc, self.tests.values()) if t.key not in linked]
+            if other:
+                lines += ["### Related tests with no scenario match", ""]
+                lines += [f"- {cell(t.attrs.get('name') or t.key)} {cites([t.label])}" for t in other]
+                lines.append("")
             for s in scs:
                 if s.kind == "boundary":
                     lines += [f"### {cell(s.title)}", "", "| Value | Result |", "|---|---|"]

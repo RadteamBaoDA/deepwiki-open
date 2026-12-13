@@ -4,6 +4,7 @@ Pure code, no model call. Titles, "given" and "expected" texts come from the sce
 (PC-25: en and vi, any other language uses en). Coverage uses `Scenario.words`, which are built from the model
 data, never from the templates, so coverage does not depend on the language.
 """
+from collections.abc import Iterable
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
@@ -11,7 +12,7 @@ from pydantic import BaseModel, Field
 from api.services.wiki.understanding.fn_phrase import _target_label, _tpl, trigger_label
 from api.services.wiki.understanding.fn_rules import Rule, build_state_machines, norm_target
 from api.services.wiki.understanding.fn_usecases import UseCase, rules_for_inputs
-from api.services.wiki.understanding.model import Understanding
+from api.services.wiki.understanding.model import Fact, Understanding
 from api.services.wiki.understanding.textutil import STOPWORDS, ident_words, jaccard, overlap, stem, text_words
 
 NO_ROLE_STATEMENT = "No role restriction found in code"
@@ -228,15 +229,24 @@ def scenario_words(s: Scenario, uc: UseCase, rules: list[Rule]) -> set[str]:
     return {stem(w) for w in (x.lower() for x in s.words) if w not in STOPWORDS}
 
 
+def related_tests(uc: UseCase, tests: Iterable[Fact]) -> list[Fact]:
+    """Resolved call targets establish relevance independently of scenario name similarity."""
+    reach = set(uc.reach)
+    if uc.handler:
+        reach.add(uc.handler)
+    return sorted((t for t in tests if not reach.isdisjoint(t.attrs.get("targets") or [])),
+                  key=lambda t: (t.path, t.start, t.key))
+
+
 def mark_coverage(u: Understanding, ucs: list[UseCase], scenarios: dict[str, list[Scenario]]) -> None:
-    """FA-TST-02 v1.1: a test marks at most one scenario of each use case it reaches."""
-    tests = sorted((f for f in u.facts if f.kind == "test.case"), key=lambda f: (f.path, f.start))
+    """FA-TST-02: a test marks at most one scenario of each use case it reaches."""
+    tests = u.facts_of("test.case")
     for uc in ucs:
-        reach = set(uc.reach)
-        for test in tests:
-            if not reach & set(test.attrs.get("targets") or []):
-                continue
-            raw = [str(w).lower() for w in test.attrs.get("words") or []]
+        for s in scenarios.get(uc.id, []):
+            s.covered_by.clear()
+        for test in related_tests(uc, tests):
+            words = test.attrs.get("words") or ident_words(str(test.attrs.get("name") or ""))
+            raw = [str(w).lower() for w in words]
             negative = any(stem(w) in NEGATIVE_STEMS for w in raw)
             test_words = {stem(w) for w in raw if w not in STOPWORDS}
             best = None

@@ -19,8 +19,8 @@ from api.services.wiki.understanding.model import Understanding
 from api.services.wiki.understanding.planner import plan_wiki
 from api.services.wiki.understanding.understand import understand
 from api.services.wiki.understanding.validate import (
-    count_citations, dedupe_sections, parse_citations, validate_page)
-from api.services.wiki.understanding.writer import DEPTH_LIMITS, SYSTEM_PAGE, fact_shower, write_page, write_section
+    check, count_citations, dedupe_sections, parse_citations, validate_page)
+from api.services.wiki.understanding.writer import DEPTH_LIMITS, SYSTEM_PAGE, fact_shower, prepare_tables, write_page, write_section
 
 logger = get_logger(__name__)
 PLACEHOLDER = "Error generating content: {}"  # same text as the v1 placeholder
@@ -101,6 +101,9 @@ async def _write_content_page(run: Run, page: Slot, u: Understanding, snap, dept
     digest = scope_digest(u.brief.digest if u.brief else "", u)
     ctx = assemble(page, u, snap, run.settings, fixed_tokens=_fixed_tokens(page, run.settings.language, depth),
                    whole_repo=whole_repo)
+    ctx.code_first = run.settings.code_first
+    if ctx.code_first:
+        prepare_tables(page, ctx, u, snap, whole_repo=whole_repo)
     related = [(by_key[k].title, k) for k in page.related if k in by_key]
     show = fact_shower(u, snap)     # Y5-1: the writer sees real names only
     wr = await write_page(run, page, ctx, digest, depth, related, show=show)
@@ -109,12 +112,19 @@ async def _write_content_page(run: Run, page: Slot, u: Understanding, snap, dept
 
     assigned = {g: s.title for s in page.outline for g in s.generated}
     parts = render_parts(page.generated, u, snap)
-    # I3: code-written parts are trusted (AC-14), their labels are allowed, and the G2 counts are the
-    # writer's: raw is taken before the insert, final leaves out the citations of the parts.
-    gen_cites = [c for t in parts.values() for c in parse_citations(t)]
+    parts.update(ctx.tables)
+    assigned.update(ctx.table_sections)
+    # Validate generated ranges separately. They must never widen the writer's allowed evidence.
+    for key, part in list(parts.items()):
+        if part.startswith("|"):
+            if any(not check(c, snap, set())[0] for c in parse_citations(part)):
+                del parts[key]
+                ctx.tables.pop(key, None)
+                wr.issues.append("invalid_generated_range:" + key)
+            else:
+                ctx.tables[key] = part
     raw_writer = count_citations(wr.md, snap, ctx.allowed)
-    ctx.allowed.update(f"{c.path}:{c.a}-{c.b}" for c in gen_cites if c.a is not None)
-    md = dedupe_sections(insert(wr.md, parts, assigned))
+    md = insert(dedupe_sections(wr.md), parts, assigned)
 
     async def write_missing(sec):
         return await write_section(run, page, ctx, digest, depth, sec, show=show)
@@ -122,7 +132,10 @@ async def _write_content_page(run: Run, page: Slot, u: Understanding, snap, dept
     v = await validate_page(run, md, page, ctx, snap, page_keys, depth=depth, write_missing=write_missing, u=u,
                             whole_repo=whole_repo)
     issues = [*wr.issues, *v.issues]
-    final = {k: max(0, n - len(gen_cites)) for k, n in v.counts_final.items()}
+    writer_text = v.md
+    for table in ctx.tables.values():
+        writer_text = writer_text.replace(table, "", 1)
+    final = count_citations(writer_text, snap, ctx.allowed)
     removed = {"diagram_edges": v.diagram_edges_removed, "identifiers": v.unknown_identifiers_removed,
                "meta_lines": v.meta_lines_removed}
     if v.failed:
@@ -217,6 +230,9 @@ async def generate_v2(run: Run, root: str, *, depth: str, repo_name: str, url_ct
         "rewritten_units": rewritten_units_report([o for _, o in results]),   # Y5-1
         "pre_check_pages": pre_check_report(results),
         "truncated_tails": run.tails,   # Y8-7f: the cut tails of all pages, {page, text} (text up to 300 chars)
+        "code_first": run.settings.code_first,
+        "verify": {"enabled": run.settings.verify_pass, **{
+            k: run.counters["verify." + k] for k in ("supported", "contradicted", "not_decidable")}},
         "meter": run.meter.summary(),
         "totals": run.meter.totals(),
         "stats": u.stats,

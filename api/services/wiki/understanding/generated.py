@@ -1,13 +1,15 @@
-"""A8 code-generated parts: component diagram, HTTP endpoint table, insert into a page.
+"""A8 code-generated parts: component diagram, function, guard and endpoint tables, page insertion.
 
 Pure code, no model call. The same input gives byte-identical text.
 """
 import re
-from collections import Counter
+from collections import Counter, defaultdict
+from html import escape
 
+from api.services.wiki.understanding.context import _test_only
 from api.services.wiki.understanding.files import Snapshot, component_dir
-from api.services.wiki.understanding.model import Understanding
-from api.services.wiki.understanding.page_checks import import_pairs, resolved_calls
+from api.services.wiki.understanding.model import Fact, Understanding, label
+from api.services.wiki.understanding.page_checks import _guard_exit, import_pairs, resolved_calls
 
 GENERATED_DESC = {
     "component_diagram": "diagram of components and the calls between them",
@@ -70,15 +72,93 @@ def component_diagram(u: Understanding, snap: Snapshot) -> str:
     return "```mermaid\n" + "\n".join(lines) + "\n```"
 
 
-def endpoint_table(u: Understanding, files: set[str] | None = None) -> str:
-    facts = sorted((f for f in u.facts_of("contract.http.provides") if files is None or f.path in files),
-                   key=lambda f: f.key)
+def _cell(value: object, *, code: bool = False) -> str:
+    text = " ".join(str(value or "").splitlines()).strip()
+    if not text:
+        return "\u2014"
+    text = text.replace("|", r"\|")
+    if code:
+        fence = "`" * (1 + max((len(m) for m in re.findall(r"`+", text)), default=0))
+        pad = " " if text.startswith("`") or text.endswith("`") else ""
+        return f"{fence}{pad}{text}{pad}{fence}"
+    return escape(text, quote=False).replace("[", r"\[").replace("`", r"\`")
+
+
+def _owner(f: Fact, u: Understanding) -> str | None:
+    if f.fn in u.functions:
+        return f.fn
+    if f.kind == "contract.http.provides":
+        # Route decorators can precede the function's range.
+        name = f.attrs.get("handler")
+        matches = [g.id for g in u.functions.values() if g.path == f.path and name in (g.name, g.qualified)]
+        if len(matches) == 1:
+            return matches[0]
+    return None
+
+
+def function_table(ids: list[str], u: Understanding, snap: Snapshot, *, whole_repo: bool = True) -> str:
+    fns = [u.functions[i] for i in sorted(set(ids)) if i in u.functions]
+    if not fns:
+        return ""
+    callers = Counter(dst for src, dst in resolved_calls(u, snap) if src != dst)
+    kinds = defaultdict(set)
+    paths = {fn.path for fn in fns}
+    for f in u.facts:
+        if f.path not in paths:
+            continue
+        if f.kind == "contract.http.provides":
+            kinds[_owner(f, u)].add("route")
+        elif f.kind == "rule.guard":
+            kinds[f.fn].add("guard")
+        elif f.kind == "data.effect":
+            op = f.attrs.get("op")
+            if op in ("read", "create", "update", "delete", "write"):
+                kinds[f.fn].add("read" if op == "read" else "write")
+    rows = ["| Name | Kind | Callers | Source |", "|---|---|---|---|"]
+    memo = {}
+    for fn in fns:
+        kind = next((k for k in ("route", "guard", "write", "read") if k in kinds[fn.id]), "helper")
+        count = str(callers[fn.id] or "no callers found")
+        if whole_repo and _test_only(fn, u, snap, memo):
+            count += " (used only by tests)"
+        rows.append(f"| {_cell(fn.qualified or fn.name, code=True)} | {kind} | {count} | "
+                    f"[{label(fn.path, fn.start, fn.end)}]() |")
+    return "\n".join(rows)
+
+
+def guard_table(facts: list[Fact], snap: Snapshot) -> str:
     if not facts:
         return ""
-    rows = ["| Method | Path | Handler | Source |", "|---|---|---|---|"]
-    for f in facts:
-        rows.append(f"| {f.attrs.get('method', '').upper()} | {f.attrs.get('path', '')} | "
-                    f"{f.attrs.get('handler', '')} | [{f.label}]() |")
+    rows = ["| Condition | Exit | Message | Source |", "|---|---|---|---|"]
+    for f in sorted(facts, key=lambda x: (x.path, x.start, x.end, x.id)):
+        outcome = f.attrs.get("outcome")
+        direct = _guard_exit(f, snap)
+        exit_kind = {"throw": "raise", "raise": "raise", "return_error": "return", "return": "return",
+                     "redirect": "redirect"}.get(str(outcome))
+        if direct and outcome != "redirect":
+            exit_kind = direct[0]
+        cond = _cell(f.attrs.get("condition_text"), code=True)
+        rows.append(f"| {cond} | {_cell(exit_kind)} | {_cell(f.attrs.get('message'))} | [{f.label}]() |")
+    return "\n".join(rows)
+
+
+def endpoint_table(u: Understanding, files: set[str] | None = None) -> str:
+    facts = sorted((f for f in u.facts_of("contract.http.provides") if files is None or f.path in files),
+                   key=lambda f: (f.key, f.label))
+    if not facts:
+        return ""
+    guards = defaultdict(set)
+    for g in u.facts_of("rule.guard"):
+        if g.fn:
+            guards[g.fn].add(g.id)
+    ids = [sorted(guards.get(_owner(f, u), ())) for f in facts]
+    show_ids = files is not None or any(ids)
+    rows = (["| Method | Path | Handler | Guard IDs | Source |", "|---|---|---|---|---|"] if show_ids else
+            ["| Method | Path | Handler | Source |", "|---|---|---|---|"])
+    for f, linked in zip(facts, ids):
+        extra = f"{_cell(', '.join(linked))} | " if show_ids else ""
+        rows.append(f"| {_cell(f.attrs.get('method')).upper()} | {_cell(f.attrs.get('path'))} | "
+                    f"{_cell(f.attrs.get('handler'))} | {extra}[{f.label}]() |")
     return "\n".join(rows)
 
 

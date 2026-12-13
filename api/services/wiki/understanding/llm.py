@@ -29,6 +29,7 @@ STEP_ROLES: dict[str, str] = {
     "plan.B": "planner",
     **{s: "writer" for s in ("write.page", "write.section", "write.purpose", "write.continue", "fn.page")},
     "repair": "repair",
+    "verify": "repair",
 }
 
 REPAIR_JSON = (
@@ -88,6 +89,8 @@ class Settings:
     min_chars: int = 800
     retries: int = 2
     language: str = "en"
+    code_first: bool = True
+    verify_pass: bool = False
 
     def __post_init__(self) -> None:
         if self.context_window < 16384:
@@ -110,7 +113,10 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
-        kw: dict[str, int] = {}
+        kw = {
+            "verify_pass": os.environ.get("DEEPWIKI_UND_VERIFY_PASS", "").lower() in ("1", "true"),
+            "code_first": os.environ.get("DEEPWIKI_UND_CODE_FIRST", "").lower() not in ("0", "false"),
+        }
         if v := os.environ.get("DEEPWIKI_UND_CONTEXT_WINDOW"):
             kw["context_window"] = int(v)
         if v := os.environ.get("DEEPWIKI_UND_PARALLEL"):

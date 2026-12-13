@@ -12,11 +12,11 @@ from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
 from api.services.wiki.prompts import language_name
-from api.services.wiki.understanding.context import Context, render
+from api.services.wiki.understanding.context import Context, _page_facts, render
 from api.services.wiki.understanding.extract import FACT_KINDS
 from api.services.wiki.understanding.files import Snapshot
 from api.services.wiki.understanding.frame import OutlineSection, Slot
-from api.services.wiki.understanding.generated import GENERATED_DESC
+from api.services.wiki.understanding.generated import GENERATED_DESC, endpoint_table, function_table, guard_table
 from api.services.wiki.understanding.llm import PAGE, Run, tok
 from api.services.wiki.understanding.model import Understanding
 from api.services.wiki.understanding.page_checks import fn_name, real_name
@@ -187,11 +187,10 @@ def dedupe_mermaid(md: str) -> str:
     return _MERMAID_RE.sub(keep_first, md)
 
 
-def assign_items(items: list[tuple[int, str, str]], outline: list[OutlineSection]) -> dict[str, list[str]]:
-    got: dict[str, list[str]] = {s.title: [] for s in outline}
+def _assign(items: list[tuple[int, str, str]], outline: list[OutlineSection]):
     cands = [s for s in outline if s.title != PURPOSE]
     if not cands:
-        return got
+        return
     cand_words = [text_words(s.title + " " + s.purpose) for s in cands]
     for block, name, text in items:
         if block in _SHARED_BLOCKS:
@@ -204,8 +203,84 @@ def assign_items(items: list[tuple[int, str, str]], outline: list[OutlineSection
             scores = bm25_scores(text_words(name + " " + text[:300]), cand_words)
             best = max(range(len(cands)), key=lambda i: (scores[i], -i))
             target = cands[best]
-        got[target.title].append(text)
+        yield target.title, block, name, text
+
+
+def assign_items(items: list[tuple[int, str, str]], outline: list[OutlineSection]) -> dict[str, list[str]]:
+    got = {s.title: [] for s in outline}
+    for title, _, _, text in _assign(items, outline):
+        got[title].append(text)
     return got
+
+
+def prepare_tables(page: Slot, ctx: Context, u: Understanding, snap: Snapshot, *, whole_repo: bool = True) -> None:
+    """Use A7 assignments, including selected facts and symbols that overflowed A6's prompt budget."""
+    ctx.tables.clear()
+    ctx.table_sections.clear()
+    ctx.covered_sections.clear()
+    items = list(ctx.items)
+    selected = {(b, name) for b, name, _ in items}
+    items.extend((4, sid, "") for sid in page.symbols if (4, sid) not in selected)
+    guards = {}
+    keys = set(page.scope.split(",")) if page.scope else set()
+    files = {p for p, meta in u.files.items() if meta.component in keys}
+    if keys and not files:
+        files = {path for path, sf in snap.items() if sf.component in keys}
+    for f in _page_facts(page, u):
+        if f.kind != "rule.guard" or (keys and f.path not in files):
+            continue
+        guards.setdefault(f.id, []).append(f)
+        if (2, f.id) not in selected:
+            items.append((2, f.id, ""))
+            selected.add((2, f.id))
+    groups = {s.title: [] for s in page.outline}
+    for title, block, name, _ in _assign(items, page.outline):
+        groups[title].append((block, name))
+    for idx, sec in enumerate(page.outline):
+        group = groups[sec.title]
+        ids = [name for b, name in group if b == 4 and name in u.functions]
+        gids = dict.fromkeys(name for b, name in group if b == 2 and name in guards)
+        parts = {"function_table": function_table(ids, u, snap, whole_repo=whole_repo),
+                 "guard_table": guard_table([g for gid in gids for g in guards[gid]], snap)}
+        if "table:http_endpoints" in sec.generated:
+            parts["table:http_endpoints"] = endpoint_table(u)
+        elif keys and "contract.http.provides" in sec.uses:
+            parts["endpoint_table"] = endpoint_table(u, files)
+        for kind, text in parts.items():
+            if text:
+                pid = kind if kind in sec.generated else f"{kind}:{idx}"
+                ctx.tables[pid] = text
+                ctx.table_sections[pid] = sec.title
+        if any(parts.values()) and all(
+            (b == 4 and name in ids) or (b == 2 and (name in gids or (
+                name.startswith("contract.http.provides:") and
+                (parts.get("endpoint_table") or parts.get("table:http_endpoints")))))
+            for b, name in group
+        ):
+            ctx.covered_sections.add(sec.title)
+
+
+def _place_tables(md: str, ctx: Context, outline: list[OutlineSection]) -> str:
+    """The template owns marker placement, even when the writer translated a heading."""
+    if not md or not ctx.tables:
+        return md
+    for pid in ctx.tables:
+        md = md.replace(f"<!-- gen:{pid} -->", "")
+    lines = md.splitlines()
+    heads = [h for h in _heads(lines) if h[1] == 2]
+    placed = set()
+    for i, (_, _, title) in reversed(list(enumerate(heads))):
+        target = next((s.title for s in outline if norm_title(s.title) == norm_title(title)), None)
+        if target is None and len(heads) == len(outline):
+            target = outline[i].title
+        if target in placed:
+            continue
+        placed.add(target)
+        markers = [f"<!-- gen:{pid} -->" for pid, t in ctx.table_sections.items() if t == target]
+        if markers:
+            end = heads[i + 1][0] if i + 1 < len(heads) else len(lines)
+            lines[end:end] = ["", "\n\n".join(markers), ""]
+    return "\n".join(lines)
 
 
 def page_system(depth: str, language: str) -> str:
@@ -259,7 +334,16 @@ def build_page_prompt(page: Slot, ctx: Context, digest: str, depth: str, languag
                              digest)
     outline = "\n".join(f"- {s.title}: {s.purpose}" for s in page.outline)
     rel = "\n".join(f"- [{t}]({k})" for t, k in related)
-    gen = "\n".join(f"{g}: {GENERATED_DESC.get(g, g)}" for g in page.generated)
+    ids = section.generated if section else page.generated
+    descriptions = [f"{g}: {GENERATED_DESC.get(g, g)}" for g in ids
+                    if g not in ctx.tables and g != "table:http_endpoints"]
+    for pid, title in ctx.table_sections.items():
+        if section is None or title == section.title:
+            name = "endpoint_table" if pid == "table:http_endpoints" else pid.split(":")[0]
+            descriptions.append(f"{title}: {name} {ctx.tables[pid].splitlines()[0]}")
+    if not ctx.code_first:
+        descriptions = [f"{g}: {GENERATED_DESC.get(g, g)}" for g in page.generated]
+    gen = "\n".join(descriptions)
     parts = [
         system,
         f"<shared>\n{shared}\n</shared>",
@@ -269,6 +353,13 @@ def build_page_prompt(page: Slot, ctx: Context, digest: str, depth: str, languag
         f"<related_pages>\n{rel}\n</related_pages>",
         f"<generated>\n{gen}\n</generated>",
     ]
+    if ctx.code_first and (section or descriptions):
+        parts.append("Write at most 3 sentences per section plus at most 2 per generated part. "
+                     "Do not restate counts, rows or call order shown by generated parts. "
+                     "Do not claim exclusivity unless explicitly stated by a fact.")
+        for title in sorted(ctx.covered_sections):
+            if section is None or title == section.title:
+                parts.append(f"{title}: write only one lead-in sentence.")
     if section is None:
         parts.append(f"<context>\n{context}\n</context>")
     else:
@@ -390,6 +481,11 @@ async def finish_answer(run: Run, system: str, md: str, raw: str, max_tokens: in
         cont = await run.call(prompt, step="write.continue", max_tokens=max_tokens)
         md = _join_continuation(md, cont)
         issues.append("continued")
+    # A cut after the opening parenthesis loses only punctuation. Validation still
+    # checks the original path and range. Never complete a partial path or number.
+    if re.search(r"(?m)^Sources: (?:\[[^\]\n]+\]\(\)[, ]+)*\[[^\]\n]+:\d+-\d+\]\(\s*\Z", md):
+        md = md.rstrip() + ")"
+        issues.append("source_link_closed")
     if not ends_complete(md):
         cut, changed = cut_tail(md)
         if changed:
@@ -454,7 +550,7 @@ async def write_page(run: Run, page: Slot, ctx: Context, digest: str, depth: str
         titles = [x.title for x in page.outline]
         md, issues = await _guarded(run, prompt, "write.page", max_tokens, system=sys_text,
                                     clean=lambda m: clean_page(m, page.title, titles))
-        return WriteResult(md=md, mode="page", issues=issues)
+        return WriteResult(md=_place_tables(md, ctx, page.outline), mode="page", issues=issues)
 
     sec_tokens = min(run.settings.out("writer"), SECTION_OUT)
     sys_text = page_system(depth, run.settings.language)
@@ -483,7 +579,7 @@ async def write_page(run: Run, page: Slot, ctx: Context, digest: str, depth: str
 
     joined = "\n\n".join(texts[s.title].strip() for s in page.outline if texts.get(s.title, "").strip())
     md = dedupe_mermaid(joined + "\n") if joined else ""
-    return WriteResult(md=md, mode="section", issues=issues)
+    return WriteResult(md=_place_tables(md, ctx, page.outline), mode="section", issues=issues)
 
 
 async def write_section(run: Run, page: Slot, ctx: Context, digest: str, depth: str,

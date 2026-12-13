@@ -205,11 +205,14 @@ def is_constant_name(name: Any) -> bool:
     return bool(re.fullmatch(r"_?[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+", str(name or "").strip()))
 
 
-_AI_PHRASES = r"artificial intelligence|machine[- ]learning|language model"
-_AI_CLAIM = re.compile(rf"\bAI\b|\bLLM\b|(?i:{_AI_PHRASES})")   # "AI" stays case-sensitive: Vietnamese "ai" is "who"
-_AI_EVIDENCE = re.compile(rf"\bAI\b|{_AI_PHRASES}|openai|anthropic|model_gateway|llm", re.I)
+_AI_PHRASES = (r"\b(?:artificial intelligence|machine[- ]learning|language model|"
+               r"ai[- ‐‑](?:proposed|assisted)|(?:proposed|assisted) by ai)\b")
+_AI_CLAIM = re.compile(rf"\bAI\b|\bLLM\b|(?i:{_AI_PHRASES})")  # Vietnamese "ai" means "who"
+# Match complete provider tokens and identifier components such as llm_client and OpenAIClient.
+_AI_EVIDENCE = re.compile(rf"{_AI_CLAIM.pattern}|(?<![^\W_])(?i:openai|anthropic|model_gateway|llm)(?=[A-Z]|[\W_]|$)")
 
 
 def ai_unsupported(sentence: str, evidence: str) -> bool:
     """X12-3: the sentence says AI / LLM / machine learning and no code-sourced text says so."""
+    sentence = re.sub(r"""`[^`\n]+`|(["'])(?:AI|LLM)\1""", "", sentence)
     return bool(_AI_CLAIM.search(sentence)) and not _AI_EVIDENCE.search(evidence)
